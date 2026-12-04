@@ -1,0 +1,28 @@
+name = "EyringKramer"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["EyringKramer"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+# Mathlib is pinned to the commit used by the Tau Ceti manifest at
+# TauCetiProject/TauCeti@72647cba95b45d0d968c14bea470c636713f30ba (2026-12-01).
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+
+# Tau Ceti: its manifest pins the same Mathlib commit as above.
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "1fb0789b2d6f20cffded6f99a9f4739c45dbb791"
+
+[[lean_lib]]
+name = "EyringKramer"
+globs = ["EyringKramer", "EyringKramer.+"]

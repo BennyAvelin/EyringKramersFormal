@@ -1,0 +1,6 @@
+{
+  "lean_toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "module_system": true,
+  "tauceti": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791"
+}

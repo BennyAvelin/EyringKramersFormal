@@ -1,0 +1,3524 @@
+{
+  "schema_version": 1,
+  "manifest_state": "AUTHOR_APPROVED",
+  "seal_limits": {
+    "max_body_lines": 3,
+    "max_body_bytes": 240
+  },
+  "anchors": [
+    {
+      "id": "def-CapCoeff_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.capCoeff"
+      },
+      "contract": {
+        "id": "def-CapCoeff",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/CapCoeff.lean",
+      "export": "EyringKramer.capCoeff",
+      "abi_sha256": "56b08ffa0250261ad6c1d0c050137c08365446728dd26344d8cf5e7b42f44e6f",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorData.lean",
+          "sha256": "29fe5314ec0d24dc2cf7dfd60184ceb0b146ab04dc8dbd8772d5a30989a81c85"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorField.lean",
+          "sha256": "1def222afe7c437f2680bd1b444a074e240ac818e098203b562877590308cefd"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/GaussMean.lean",
+          "sha256": "2b32d99065671f9cae5facb334a864de1e16fb4157ce1ef4c3d7e462c903c07c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsCorrectorSeq.lean",
+          "sha256": "5921e2265c575aa75eadb938d621f08b2485909fe4a17933a3f509e4f8f9b84c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/OuOperator.lean",
+          "sha256": "d69cabba06f58d0380925c0c7f25850fb74ffcd2360bfd2c379991f9f432a531"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WeightPoly.lean",
+          "sha256": "66323ad2d5e3b703e87b9823435c9f8508ea9961cfb7869e8b0b35f449bcfb79"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-CapCoeff",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "20ea0111e2d1e1124082a3054f638685489ec795da5e13147848d695987d59c8"
+    },
+    {
+      "id": "def-Capacity_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.capacity"
+      },
+      "contract": {
+        "id": "def-Capacity",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/Capacity.lean",
+      "export": "EyringKramer.capacity",
+      "abi_sha256": "5635a3c7e1e5534897fa303207539fa89a1dcedf64b79aa2b492079039a11b07",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Gibbs.lean",
+          "sha256": "e820d38f5996b83134ec0ed90a26e88b58dc4bbf6fb4a1aebbbf495365be7ce7"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsSmoothBoundedDomain.lean",
+          "sha256": "e3a016b9c7c83f704ab41f69bdddd3b95cef985be7c2ded3b3d7b11fa9167a03"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsWeakGradient.lean",
+          "sha256": "eb98d2b363fc4a1f9ae252e6d16998e66d5e5d03474d7b36c08c959d54d36ffa"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Terminals.lean",
+          "sha256": "436e391bca2c93f8aac5d2d50ba9a2f59aaa9d6deeb64123f69cf560b5f48c02"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellA.lean",
+          "sha256": "b0d9aaa75d2de80078e258bfba28209ffc28544a31747833432e9e31a74b45b2"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellB.lean",
+          "sha256": "2b62788c37450ad44fee83e22c51b233d24acce78c7423c6ea766236a8a652b2"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-Capacity",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "e72509f59ea706cd29329c888ba1bab215cc5beff211e8584b3d81c43cee2a08"
+    },
+    {
+      "id": "def-CorrectorData_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.CorrectorData"
+      },
+      "contract": {
+        "id": "def-CorrectorData",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/CorrectorData.lean",
+      "export": "EyringKramer.CorrectorData",
+      "abi_sha256": "9de2c942b3caa8d92a8691b8040d5d3964a25efd1ae37e59c20d64295a82f473",
+      "definition_closure": [],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-CorrectorData",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "29fe5314ec0d24dc2cf7dfd60184ceb0b146ab04dc8dbd8772d5a30989a81c85"
+    },
+    {
+      "id": "def-CorrectorField_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.correctorField"
+      },
+      "contract": {
+        "id": "def-CorrectorField",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/CorrectorField.lean",
+      "export": "EyringKramer.correctorField",
+      "abi_sha256": "8988f38538784d797fbae8a03c2acf292127a80b4be9da0814fc2701a5ca8bc1",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorData.lean",
+          "sha256": "29fe5314ec0d24dc2cf7dfd60184ceb0b146ab04dc8dbd8772d5a30989a81c85"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-CorrectorField",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "1def222afe7c437f2680bd1b444a074e240ac818e098203b562877590308cefd"
+    },
+    {
+      "id": "def-EKPotential_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.EKPotential"
+      },
+      "contract": {
+        "id": "def-EKPotential",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+      "export": "EyringKramer.EKPotential",
+      "abi_sha256": "2f522f9d1e92f332bd573d8b53cfc8c1ac001c83f1b44a8896f8002a84473f53",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-EKPotential",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+    },
+    {
+      "id": "def-EkTime_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.ekTime"
+      },
+      "contract": {
+        "id": "def-EkTime",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/EkTime.lean",
+      "export": "EyringKramer.ekTime",
+      "abi_sha256": "1291b264ca4939ba8a0b767e3e2cd0be34f943d6ba197eafb31b0aaca3219348",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
+          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleLam.lean",
+          "sha256": "d3bee0e6e0d74f29abee63b16fafdd0f607b245c714ce488cb0fc1198c007e63"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleProj.lean",
+          "sha256": "a2fb006dbeeb986518451e66710154e65d10f9de509c5de3c9b50c363a6bc841"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-EkTime",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "e0aab7f930146b975d07f6be82565c18955db20e493eea7a6dbb11142438f3da"
+    },
+    {
+      "id": "def-GaussMean_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.gaussMean"
+      },
+      "contract": {
+        "id": "def-GaussMean",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/GaussMean.lean",
+      "export": "EyringKramer.gaussMean",
+      "abi_sha256": "c07573ef29ad80036aac644de2e4e8c095b0ea2ee311ae4dd63911b40845a18d",
+      "definition_closure": [],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-GaussMean",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "2b32d99065671f9cae5facb334a864de1e16fb4157ce1ef4c3d7e462c903c07c"
+    },
+    {
+      "id": "def-Gibbs_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.gibbs"
+      },
+      "contract": {
+        "id": "def-Gibbs",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/Gibbs.lean",
+      "export": "EyringKramer.gibbs",
+      "abi_sha256": "55a8ad0db67059d06df9e0d3b260346304aa77451f908e799c5892537a20d040",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-Gibbs",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "e820d38f5996b83134ec0ed90a26e88b58dc4bbf6fb4a1aebbbf495365be7ce7"
+    },
+    {
+      "id": "def-HessianMatrix_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.hessianMatrix"
+      },
+      "contract": {
+        "id": "def-HessianMatrix",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+      "export": "EyringKramer.hessianMatrix",
+      "abi_sha256": "7310aa9ef80eb8985d21df98e7fc9e5de9324cc28968c72b035d5b5cf8380517",
+      "definition_closure": [],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-HessianMatrix",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+    },
+    {
+      "id": "def-IsC1Hypersurface_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.IsC1Hypersurface"
+      },
+      "contract": {
+        "id": "def-IsC1Hypersurface",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/IsC1Hypersurface.lean",
+      "export": "EyringKramer.IsC1Hypersurface",
+      "abi_sha256": "6b4a931c6c9c6b07e7b5c25d12e437e9a5a71847848ae1fc863bc9f4aa3c2dc5",
+      "definition_closure": [],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-IsC1Hypersurface",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "6b85486e96f857ff262ecc7ebfc8fee802852b6f0f2b1456cc0fe8aa76351321"
+    },
+    {
+      "id": "def-IsCorrectorSeq_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.IsCorrectorSeq"
+      },
+      "contract": {
+        "id": "def-IsCorrectorSeq",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/IsCorrectorSeq.lean",
+      "export": "EyringKramer.IsCorrectorSeq",
+      "abi_sha256": "69faff0cb0b919f935f3080cfa4f1788d3e71a7f322d54394599f107c6aeeb92",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorData.lean",
+          "sha256": "29fe5314ec0d24dc2cf7dfd60184ceb0b146ab04dc8dbd8772d5a30989a81c85"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/OuOperator.lean",
+          "sha256": "d69cabba06f58d0380925c0c7f25850fb74ffcd2360bfd2c379991f9f432a531"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-IsCorrectorSeq",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "5921e2265c575aa75eadb938d621f08b2485909fe4a17933a3f509e4f8f9b84c"
+    },
+    {
+      "id": "def-IsEKPotential_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.IsEKPotential"
+      },
+      "contract": {
+        "id": "def-IsEKPotential",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+      "export": "EyringKramer.IsEKPotential",
+      "abi_sha256": "64d5566d100d7330c11ad640e22fa9fc4d7553409e7bf8afd8183444cffccd19",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-IsEKPotential",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+    },
+    {
+      "id": "def-IsMeanHittingTime_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.IsMeanHittingTime"
+      },
+      "contract": {
+        "id": "def-IsMeanHittingTime",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/IsMeanHittingTime.lean",
+      "export": "EyringKramer.IsMeanHittingTime",
+      "abi_sha256": "dafca1ff1983c0eccd4674cb7255eb540c7b0618dbe9a2e1a0abef143ffa6e4e",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsNonnegPoissonSolution.lean",
+          "sha256": "be41058637e271b2c4cfb877fe89b7afbab8c6ff36a0baa23a9190ef8e99fed5"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsSmoothBoundedDomain.lean",
+          "sha256": "e3a016b9c7c83f704ab41f69bdddd3b95cef985be7c2ded3b3d7b11fa9167a03"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Terminals.lean",
+          "sha256": "436e391bca2c93f8aac5d2d50ba9a2f59aaa9d6deeb64123f69cf560b5f48c02"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellA.lean",
+          "sha256": "b0d9aaa75d2de80078e258bfba28209ffc28544a31747833432e9e31a74b45b2"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellB.lean",
+          "sha256": "2b62788c37450ad44fee83e22c51b233d24acce78c7423c6ea766236a8a652b2"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-IsMeanHittingTime",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "876c49796d2a39c7a7d06cf27e14e2e548dd32d05b6bec2389d1d9d1c449cb88"
+    },
+    {
+      "id": "def-IsNonnegPoissonSolution_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.IsNonnegPoissonSolution"
+      },
+      "contract": {
+        "id": "def-IsNonnegPoissonSolution",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/IsNonnegPoissonSolution.lean",
+      "export": "EyringKramer.IsNonnegPoissonSolution",
+      "abi_sha256": "90e8bb921c19a1f2987c8457c139d4bd602b1f426b5eda3fcb6ad7bd02a811fa",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsSmoothBoundedDomain.lean",
+          "sha256": "e3a016b9c7c83f704ab41f69bdddd3b95cef985be7c2ded3b3d7b11fa9167a03"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Terminals.lean",
+          "sha256": "436e391bca2c93f8aac5d2d50ba9a2f59aaa9d6deeb64123f69cf560b5f48c02"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellA.lean",
+          "sha256": "b0d9aaa75d2de80078e258bfba28209ffc28544a31747833432e9e31a74b45b2"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellB.lean",
+          "sha256": "2b62788c37450ad44fee83e22c51b233d24acce78c7423c6ea766236a8a652b2"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-IsNonnegPoissonSolution",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "be41058637e271b2c4cfb877fe89b7afbab8c6ff36a0baa23a9190ef8e99fed5"
+    },
+    {
+      "id": "def-IsPiecewiseC1_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.IsPiecewiseC1"
+      },
+      "contract": {
+        "id": "def-IsPiecewiseC1",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/IsPiecewiseC1.lean",
+      "export": "EyringKramer.IsPiecewiseC1",
+      "abi_sha256": "ee8609a555f3a23ce0bde7b97a33bc4eb9e224f6fcc6d780c2a6368e2372f7db",
+      "definition_closure": [],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-IsPiecewiseC1",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "4ebb45e40eaf8227a1141311c447fb8e9561f6645087743a4afdac5389ade68d"
+    },
+    {
+      "id": "def-IsSmoothBoundedDomain_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.IsSmoothBoundedDomain"
+      },
+      "contract": {
+        "id": "def-IsSmoothBoundedDomain",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/IsSmoothBoundedDomain.lean",
+      "export": "EyringKramer.IsSmoothBoundedDomain",
+      "abi_sha256": "7a82e97cf5e63658c74411ea07583948cf7f32510693d9bbcb3209c7783c5224",
+      "definition_closure": [],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-IsSmoothBoundedDomain",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "e3a016b9c7c83f704ab41f69bdddd3b95cef985be7c2ded3b3d7b11fa9167a03"
+    },
+    {
+      "id": "def-IsWeakGradient_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.IsWeakGradient"
+      },
+      "contract": {
+        "id": "def-IsWeakGradient",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/IsWeakGradient.lean",
+      "export": "EyringKramer.IsWeakGradient",
+      "abi_sha256": "d97a29d9a216a7997fd043a9ed427961c8252658c2a50a39feb3e3b0074166ac",
+      "definition_closure": [],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-IsWeakGradient",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "eb98d2b363fc4a1f9ae252e6d16998e66d5e5d03474d7b36c08c959d54d36ffa"
+    },
+    {
+      "id": "def-Jet_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.jet"
+      },
+      "contract": {
+        "id": "def-Jet",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/Jet.lean",
+      "export": "EyringKramer.jet",
+      "abi_sha256": "b31baa74df7b99affb5101cf4c78d63c9b5f6e0dfb306403652f525ee9569406",
+      "definition_closure": [],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-Jet",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "dca0e701d674af2831cc4851a208b5aef6d5f5b31738ee41166ba97f92f98325"
+    },
+    {
+      "id": "def-MassBall_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.MassBall"
+      },
+      "contract": {
+        "id": "def-MassBall",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/MassBall.lean",
+      "export": "EyringKramer.MassBall",
+      "abi_sha256": "e91ee99ec5604e77c38a024d49264d38357fd696dc120047e624ff1b000014ea",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellA.lean",
+          "sha256": "b0d9aaa75d2de80078e258bfba28209ffc28544a31747833432e9e31a74b45b2"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-MassBall",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "9e58d5fc39d87de23f6e1fa0cfedcbf936566bb525375f6ab766a4d442ed3f80"
+    },
+    {
+      "id": "def-MassCoeff_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.massCoeff"
+      },
+      "contract": {
+        "id": "def-MassCoeff",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/MassCoeff.lean",
+      "export": "EyringKramer.massCoeff",
+      "abi_sha256": "c8599500a9257f3f1f706ed710cfe268d00289e97aa3996f4f2813e47efc5b41",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/GaussMean.lean",
+          "sha256": "2b32d99065671f9cae5facb334a864de1e16fb4157ce1ef4c3d7e462c903c07c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WeightPoly.lean",
+          "sha256": "66323ad2d5e3b703e87b9823435c9f8508ea9961cfb7869e8b0b35f449bcfb79"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-MassCoeff",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "0e8c5921b509e434fc6068955afee20a9df22b26ece7c846e63f22c1a91df278"
+    },
+    {
+      "id": "def-MinCut_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.minCut"
+      },
+      "contract": {
+        "id": "def-MinCut",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/MinCut.lean",
+      "export": "EyringKramer.minCut",
+      "abi_sha256": "0053fa050570a9382a8a436760cf53e34d1b8f4fcd4a0824e2a7fb02952e6e0a",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsC1Hypersurface.lean",
+          "sha256": "6b85486e96f857ff262ecc7ebfc8fee802852b6f0f2b1456cc0fe8aa76351321"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsPiecewiseC1.lean",
+          "sha256": "4ebb45e40eaf8227a1141311c447fb8e9561f6645087743a4afdac5389ade68d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsSmoothBoundedDomain.lean",
+          "sha256": "e3a016b9c7c83f704ab41f69bdddd3b95cef985be7c2ded3b3d7b11fa9167a03"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SeparatingSurfaces.lean",
+          "sha256": "4a0ed0aa567560b0eec0fbbf1099c7b4d369ee84b8e0cc302c9f97244f246dff"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Terminals.lean",
+          "sha256": "436e391bca2c93f8aac5d2d50ba9a2f59aaa9d6deeb64123f69cf560b5f48c02"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellA.lean",
+          "sha256": "b0d9aaa75d2de80078e258bfba28209ffc28544a31747833432e9e31a74b45b2"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellB.lean",
+          "sha256": "2b62788c37450ad44fee83e22c51b233d24acce78c7423c6ea766236a8a652b2"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-MinCut",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "0bd746a727f6b3c404f2d125a92bcdfa9fc47ab4ac2021bf27b9ad4e1b293dc2"
+    },
+    {
+      "id": "def-OuOperator_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.ouOperator"
+      },
+      "contract": {
+        "id": "def-OuOperator",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/OuOperator.lean",
+      "export": "EyringKramer.ouOperator",
+      "abi_sha256": "a86e5177df9c552cd498d1a7c18503cb9815dd052497ab64d4b9046d59cf11a7",
+      "definition_closure": [],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-OuOperator",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "d69cabba06f58d0380925c0c7f25850fb74ffcd2360bfd2c379991f9f432a531"
+    },
+    {
+      "id": "def-QuarticPotential_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.quarticPotential"
+      },
+      "contract": {
+        "id": "def-QuarticPotential",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/QuarticPotential.lean",
+      "export": "EyringKramer.quarticPotential",
+      "abi_sha256": "ca8a5abbdb2ed370cda8e8390fdb1c087f5737ba95e54a0b1dd27c16aa801ad1",
+      "definition_closure": [],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-QuarticPotential",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "3c24991f8c18cee4c857d5a9e98aecea888fbf83d97f2cc327751ce03c4c7d83"
+    },
+    {
+      "id": "def-SaddleAbsHessian_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.saddleAbsHessian"
+      },
+      "contract": {
+        "id": "def-SaddleAbsHessian",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/SaddleAbsHessian.lean",
+      "export": "EyringKramer.saddleAbsHessian",
+      "abi_sha256": "cb70155b383e61c275ed9e8bf0292a0975932884a45ec43e317f3c2b6dbf8099",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
+          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleLam.lean",
+          "sha256": "d3bee0e6e0d74f29abee63b16fafdd0f607b245c714ce488cb0fc1198c007e63"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleProj.lean",
+          "sha256": "a2fb006dbeeb986518451e66710154e65d10f9de509c5de3c9b50c363a6bc841"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-SaddleAbsHessian",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "59e395f02fc20cfe94e76ce07f1bfd38f27ff1b2f39727fe984af6a127c1c7f4"
+    },
+    {
+      "id": "def-SaddleAxis_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.saddleAxis"
+      },
+      "contract": {
+        "id": "def-SaddleAxis",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
+      "export": "EyringKramer.saddleAxis",
+      "abi_sha256": "0446aef72f32696cc0bd07b00203700e2e92f12d364b29f3e62c3d28a9574de1",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleProj.lean",
+          "sha256": "a2fb006dbeeb986518451e66710154e65d10f9de509c5de3c9b50c363a6bc841"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-SaddleAxis",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+    },
+    {
+      "id": "def-SaddleCorrectorData_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.saddleCorrectorData"
+      },
+      "contract": {
+        "id": "def-SaddleCorrectorData",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/SaddleCorrectorData.lean",
+      "export": "EyringKramer.saddleCorrectorData",
+      "abi_sha256": "d41920870aae445a02722d0ff7f4f7a1066a815b83aab0063a13f8aa0a1963d2",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorData.lean",
+          "sha256": "29fe5314ec0d24dc2cf7dfd60184ceb0b146ab04dc8dbd8772d5a30989a81c85"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Jet.lean",
+          "sha256": "dca0e701d674af2831cc4851a208b5aef6d5f5b31738ee41166ba97f92f98325"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAbsHessian.lean",
+          "sha256": "59e395f02fc20cfe94e76ce07f1bfd38f27ff1b2f39727fe984af6a127c1c7f4"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
+          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleLam.lean",
+          "sha256": "d3bee0e6e0d74f29abee63b16fafdd0f607b245c714ce488cb0fc1198c007e63"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleProj.lean",
+          "sha256": "a2fb006dbeeb986518451e66710154e65d10f9de509c5de3c9b50c363a6bc841"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-SaddleCorrectorData",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "a439ee7f702a788de064808ab7db694e384a4e091ea9bf301f216f6a075542e8"
+    },
+    {
+      "id": "def-SaddleI_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.saddleI"
+      },
+      "contract": {
+        "id": "def-SaddleI",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/SaddleI.lean",
+      "export": "EyringKramer.saddleI",
+      "abi_sha256": "0feb0c91a10db67ad1cef1e28c2a406482c3f8e0b9a55c6b907bc7bf5a78c502",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
+          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleLam.lean",
+          "sha256": "d3bee0e6e0d74f29abee63b16fafdd0f607b245c714ce488cb0fc1198c007e63"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleProj.lean",
+          "sha256": "a2fb006dbeeb986518451e66710154e65d10f9de509c5de3c9b50c363a6bc841"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-SaddleI",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "59153c5bd0cf5edf5c98277f366367edb0873a175a628ddf13efde01d7e73f8b"
+    },
+    {
+      "id": "def-SaddleK_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.saddleK"
+      },
+      "contract": {
+        "id": "def-SaddleK",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/SaddleK.lean",
+      "export": "EyringKramer.saddleK",
+      "abi_sha256": "79f3c255c4153f3345be270868c7993df4635eb63b1580bc0e07fbb848b57724",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
+          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleI.lean",
+          "sha256": "59153c5bd0cf5edf5c98277f366367edb0873a175a628ddf13efde01d7e73f8b"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleLam.lean",
+          "sha256": "d3bee0e6e0d74f29abee63b16fafdd0f607b245c714ce488cb0fc1198c007e63"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleProj.lean",
+          "sha256": "a2fb006dbeeb986518451e66710154e65d10f9de509c5de3c9b50c363a6bc841"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleZ.lean",
+          "sha256": "ec5912290901174315ab2371d51509b31c3e9aa0bc2b628ca94239b523828eae"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-SaddleK",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "95f9c6cf5eb256144ea8e1e84274ee4596ec8fa4819c37504f5fea94ba031410"
+    },
+    {
+      "id": "def-SaddleLam_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.saddleLam"
+      },
+      "contract": {
+        "id": "def-SaddleLam",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/SaddleLam.lean",
+      "export": "EyringKramer.saddleLam",
+      "abi_sha256": "6f28cfc5a5536627afe13b21326abb2d10537787ddcf13995aea2ba0cfede7b8",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
+          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleProj.lean",
+          "sha256": "a2fb006dbeeb986518451e66710154e65d10f9de509c5de3c9b50c363a6bc841"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-SaddleLam",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "d3bee0e6e0d74f29abee63b16fafdd0f607b245c714ce488cb0fc1198c007e63"
+    },
+    {
+      "id": "def-SaddleProj_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.saddleProj"
+      },
+      "contract": {
+        "id": "def-SaddleProj",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/SaddleProj.lean",
+      "export": "EyringKramer.saddleProj",
+      "abi_sha256": "9938f67f01c2a0b92425699b83b92e1f679e008cc8c53ef771a5a6fbe83db9a0",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-SaddleProj",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "a2fb006dbeeb986518451e66710154e65d10f9de509c5de3c9b50c363a6bc841"
+    },
+    {
+      "id": "def-SaddleZ_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.saddleZ"
+      },
+      "contract": {
+        "id": "def-SaddleZ",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/SaddleZ.lean",
+      "export": "EyringKramer.saddleZ",
+      "abi_sha256": "dffa25abab843b1896cec6ef0a929f4ebd6c21ee27079c74c84ceb20cfe5744b",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
+          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleProj.lean",
+          "sha256": "a2fb006dbeeb986518451e66710154e65d10f9de509c5de3c9b50c363a6bc841"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-SaddleZ",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "ec5912290901174315ab2371d51509b31c3e9aa0bc2b628ca94239b523828eae"
+    },
+    {
+      "id": "def-SeparatingSurfaces_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.separatingSurfaces"
+      },
+      "contract": {
+        "id": "def-SeparatingSurfaces",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/SeparatingSurfaces.lean",
+      "export": "EyringKramer.separatingSurfaces",
+      "abi_sha256": "a8b715dda8d7d1dc450993b0785ddf37fd784fa94a496a7643e86f1b20b1a0b9",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/IsC1Hypersurface.lean",
+          "sha256": "6b85486e96f857ff262ecc7ebfc8fee802852b6f0f2b1456cc0fe8aa76351321"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsPiecewiseC1.lean",
+          "sha256": "4ebb45e40eaf8227a1141311c447fb8e9561f6645087743a4afdac5389ade68d"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-SeparatingSurfaces",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "4a0ed0aa567560b0eec0fbbf1099c7b4d369ee84b8e0cc302c9f97244f246dff"
+    },
+    {
+      "id": "def-Terminals_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.Terminals"
+      },
+      "contract": {
+        "id": "def-Terminals",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/Terminals.lean",
+      "export": "EyringKramer.Terminals",
+      "abi_sha256": "9641ebd74e1eed5ffb3150a5ca2bbc0b49c5769d1eb481f158e408f09f5556fe",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsSmoothBoundedDomain.lean",
+          "sha256": "e3a016b9c7c83f704ab41f69bdddd3b95cef985be7c2ded3b3d7b11fa9167a03"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellA.lean",
+          "sha256": "b0d9aaa75d2de80078e258bfba28209ffc28544a31747833432e9e31a74b45b2"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellB.lean",
+          "sha256": "2b62788c37450ad44fee83e22c51b233d24acce78c7423c6ea766236a8a652b2"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-Terminals",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "436e391bca2c93f8aac5d2d50ba9a2f59aaa9d6deeb64123f69cf560b5f48c02"
+    },
+    {
+      "id": "def-TimeCoeff_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.timeCoeff"
+      },
+      "contract": {
+        "id": "def-TimeCoeff",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/TimeCoeff.lean",
+      "export": "EyringKramer.timeCoeff",
+      "abi_sha256": "16f4dcca7c7cfd1ee41f5ec7bf60c70d58a0b6f808b4c78211e815ee8913833f",
+      "definition_closure": [],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-TimeCoeff",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "dac1ecd4bb8477c11f1e15559e43dc9c4f64f6fd54e28d357a3b2c771ab2c7b2"
+    },
+    {
+      "id": "def-WeightPoly_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.weightPoly"
+      },
+      "contract": {
+        "id": "def-WeightPoly",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/WeightPoly.lean",
+      "export": "EyringKramer.weightPoly",
+      "abi_sha256": "ce5510248d4ebab915a9a7d33f7f16e0bf15c0f95b858a1b5bb1a1cb4f45c549",
+      "definition_closure": [],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-WeightPoly",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "66323ad2d5e3b703e87b9823435c9f8508ea9961cfb7869e8b0b35f449bcfb79"
+    },
+    {
+      "id": "def-WeightedDist_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.weightedDist"
+      },
+      "contract": {
+        "id": "def-WeightedDist",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/WeightedDist.lean",
+      "export": "EyringKramer.weightedDist",
+      "abi_sha256": "ec0c5504298e7bceeb8e32cd3bded9996f18cb26f39125e3f498984b50adc3f3",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsPiecewiseC1.lean",
+          "sha256": "4ebb45e40eaf8227a1141311c447fb8e9561f6645087743a4afdac5389ade68d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsSmoothBoundedDomain.lean",
+          "sha256": "e3a016b9c7c83f704ab41f69bdddd3b95cef985be7c2ded3b3d7b11fa9167a03"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Terminals.lean",
+          "sha256": "436e391bca2c93f8aac5d2d50ba9a2f59aaa9d6deeb64123f69cf560b5f48c02"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellA.lean",
+          "sha256": "b0d9aaa75d2de80078e258bfba28209ffc28544a31747833432e9e31a74b45b2"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellB.lean",
+          "sha256": "2b62788c37450ad44fee83e22c51b233d24acce78c7423c6ea766236a8a652b2"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-WeightedDist",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "c3f0b0cd84c3b46d1e0388887f1fa9b9b81db15cd281b4056b100f9d836ccc1b"
+    },
+    {
+      "id": "def-WellA_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.wellA"
+      },
+      "contract": {
+        "id": "def-WellA",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/WellA.lean",
+      "export": "EyringKramer.wellA",
+      "abi_sha256": "c1d5cb33f45bfd4001aeb8fea12a9da513e2e1f6f52a9cadb29ee1937ed2d220",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-WellA",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "b0d9aaa75d2de80078e258bfba28209ffc28544a31747833432e9e31a74b45b2"
+    },
+    {
+      "id": "def-WellB_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.wellB"
+      },
+      "contract": {
+        "id": "def-WellB",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/WellB.lean",
+      "export": "EyringKramer.wellB",
+      "abi_sha256": "ec60ca7c063c3d57a8376b921d3746007eb27f83e0c3e0d27cc6f451bc95984f",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-WellB",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "2b62788c37450ad44fee83e22c51b233d24acce78c7423c6ea766236a8a652b2"
+    },
+    {
+      "id": "def-WellMass_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.wellMass"
+      },
+      "contract": {
+        "id": "def-WellMass",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/WellMass.lean",
+      "export": "EyringKramer.wellMass",
+      "abi_sha256": "f919ffbfb2532291d7029ad50a0963bed4723f89e826cb6b9f8f1685c8bcd868",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/MassBall.lean",
+          "sha256": "9e58d5fc39d87de23f6e1fa0cfedcbf936566bb525375f6ab766a4d442ed3f80"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellA.lean",
+          "sha256": "b0d9aaa75d2de80078e258bfba28209ffc28544a31747833432e9e31a74b45b2"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-WellMass",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "8382cf2a0d9c75dadc0aa2a250bbe95e329f2f6c851cab9277a8a4f0c5bb0bb9"
+    },
+    {
+      "id": "thm-CapCoeffInverse_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.capCoeff_inverse"
+      },
+      "contract": {
+        "id": "thm-CapCoeffInverse",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Thm/CapCoeffInverse.lean",
+      "export": "EyringKramer.capCoeff_inverse",
+      "abi_sha256": "4252d9c6b3398d69577642297a0cb6f03b5bc098a38ca8f71bcffe3ba138c3cb",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/CapCoeff.lean",
+          "sha256": "20ea0111e2d1e1124082a3054f638685489ec795da5e13147848d695987d59c8"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorData.lean",
+          "sha256": "29fe5314ec0d24dc2cf7dfd60184ceb0b146ab04dc8dbd8772d5a30989a81c85"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorField.lean",
+          "sha256": "1def222afe7c437f2680bd1b444a074e240ac818e098203b562877590308cefd"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/GaussMean.lean",
+          "sha256": "2b32d99065671f9cae5facb334a864de1e16fb4157ce1ef4c3d7e462c903c07c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsCorrectorSeq.lean",
+          "sha256": "5921e2265c575aa75eadb938d621f08b2485909fe4a17933a3f509e4f8f9b84c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/OuOperator.lean",
+          "sha256": "d69cabba06f58d0380925c0c7f25850fb74ffcd2360bfd2c379991f9f432a531"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WeightPoly.lean",
+          "sha256": "66323ad2d5e3b703e87b9823435c9f8508ea9961cfb7869e8b0b35f449bcfb79"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "thm-CapCoeffInverse",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "implementation": {
+        "module": "EyringKramer.Provider.CapCoeffInverse",
+        "export": "EyringKramer.Provider.capCoeff_inverse"
+      },
+      "prefix_sha256": "5d105f881ab50d6b982247793baf61e673aabd991dd43839ce072cb24ff600d1",
+      "suffix_sha256": "cf0cc788ebfd787f7a1ddb62c93bd6a1b275981d4704077bb7499318d5309ccc",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "thm-CapCoeffJetDependence_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.capCoeff_jetDependence"
+      },
+      "contract": {
+        "id": "thm-CapCoeffJetDependence",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Thm/CapCoeffJetDependence.lean",
+      "export": "EyringKramer.capCoeff_jetDependence",
+      "abi_sha256": "081267be2c38d249af564a66d2c4f0137f3e02546f12c4d5dd9b3b1c36048933",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/CapCoeff.lean",
+          "sha256": "20ea0111e2d1e1124082a3054f638685489ec795da5e13147848d695987d59c8"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorData.lean",
+          "sha256": "29fe5314ec0d24dc2cf7dfd60184ceb0b146ab04dc8dbd8772d5a30989a81c85"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorField.lean",
+          "sha256": "1def222afe7c437f2680bd1b444a074e240ac818e098203b562877590308cefd"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/GaussMean.lean",
+          "sha256": "2b32d99065671f9cae5facb334a864de1e16fb4157ce1ef4c3d7e462c903c07c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsCorrectorSeq.lean",
+          "sha256": "5921e2265c575aa75eadb938d621f08b2485909fe4a17933a3f509e4f8f9b84c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Jet.lean",
+          "sha256": "dca0e701d674af2831cc4851a208b5aef6d5f5b31738ee41166ba97f92f98325"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/OuOperator.lean",
+          "sha256": "d69cabba06f58d0380925c0c7f25850fb74ffcd2360bfd2c379991f9f432a531"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAbsHessian.lean",
+          "sha256": "59e395f02fc20cfe94e76ce07f1bfd38f27ff1b2f39727fe984af6a127c1c7f4"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
+          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleCorrectorData.lean",
+          "sha256": "a439ee7f702a788de064808ab7db694e384a4e091ea9bf301f216f6a075542e8"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleLam.lean",
+          "sha256": "d3bee0e6e0d74f29abee63b16fafdd0f607b245c714ce488cb0fc1198c007e63"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleProj.lean",
+          "sha256": "a2fb006dbeeb986518451e66710154e65d10f9de509c5de3c9b50c363a6bc841"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WeightPoly.lean",
+          "sha256": "66323ad2d5e3b703e87b9823435c9f8508ea9961cfb7869e8b0b35f449bcfb79"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "thm-CapCoeffJetDependence",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "implementation": {
+        "module": "EyringKramer.Provider.CapCoeffJetDependence",
+        "export": "EyringKramer.Provider.capCoeff_jetDependence"
+      },
+      "prefix_sha256": "82141c983d038d69708f592dde1b9c33b1940fed6432026766be3190c6f18957",
+      "suffix_sha256": "cf0cc788ebfd787f7a1ddb62c93bd6a1b275981d4704077bb7499318d5309ccc",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "thm-CapCoeffOne_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.capCoeff_one"
+      },
+      "contract": {
+        "id": "thm-CapCoeffOne",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Thm/CapCoeffOne.lean",
+      "export": "EyringKramer.capCoeff_one",
+      "abi_sha256": "d367ea22da93545fad932be992dfa0a9cdad51ce15fef3db6124653ace9cc626",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/CapCoeff.lean",
+          "sha256": "20ea0111e2d1e1124082a3054f638685489ec795da5e13147848d695987d59c8"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorData.lean",
+          "sha256": "29fe5314ec0d24dc2cf7dfd60184ceb0b146ab04dc8dbd8772d5a30989a81c85"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorField.lean",
+          "sha256": "1def222afe7c437f2680bd1b444a074e240ac818e098203b562877590308cefd"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/GaussMean.lean",
+          "sha256": "2b32d99065671f9cae5facb334a864de1e16fb4157ce1ef4c3d7e462c903c07c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsCorrectorSeq.lean",
+          "sha256": "5921e2265c575aa75eadb938d621f08b2485909fe4a17933a3f509e4f8f9b84c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Jet.lean",
+          "sha256": "dca0e701d674af2831cc4851a208b5aef6d5f5b31738ee41166ba97f92f98325"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/OuOperator.lean",
+          "sha256": "d69cabba06f58d0380925c0c7f25850fb74ffcd2360bfd2c379991f9f432a531"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAbsHessian.lean",
+          "sha256": "59e395f02fc20cfe94e76ce07f1bfd38f27ff1b2f39727fe984af6a127c1c7f4"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
+          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleCorrectorData.lean",
+          "sha256": "a439ee7f702a788de064808ab7db694e384a4e091ea9bf301f216f6a075542e8"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleLam.lean",
+          "sha256": "d3bee0e6e0d74f29abee63b16fafdd0f607b245c714ce488cb0fc1198c007e63"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleProj.lean",
+          "sha256": "a2fb006dbeeb986518451e66710154e65d10f9de509c5de3c9b50c363a6bc841"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WeightPoly.lean",
+          "sha256": "66323ad2d5e3b703e87b9823435c9f8508ea9961cfb7869e8b0b35f449bcfb79"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "thm-CapCoeffOne",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "implementation": {
+        "module": "EyringKramer.Provider.CapCoeffOne",
+        "export": "EyringKramer.Provider.capCoeff_one"
+      },
+      "prefix_sha256": "d510f0b16217b22d159fd3d85cd683b7a263ad3f1d2d6138e6d3f2741d99ba58",
+      "suffix_sha256": "cf0cc788ebfd787f7a1ddb62c93bd6a1b275981d4704077bb7499318d5309ccc",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "thm-CapCoeffOneExample_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.capCoeff_one_example"
+      },
+      "contract": {
+        "id": "thm-CapCoeffOneExample",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Thm/CapCoeffOneExample.lean",
+      "export": "EyringKramer.capCoeff_one_example",
+      "abi_sha256": "171e817fdf8793b2d54f2b527d890e6bff9259a35083e3c7ca757131cc4bde2d",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/CapCoeff.lean",
+          "sha256": "20ea0111e2d1e1124082a3054f638685489ec795da5e13147848d695987d59c8"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorData.lean",
+          "sha256": "29fe5314ec0d24dc2cf7dfd60184ceb0b146ab04dc8dbd8772d5a30989a81c85"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorField.lean",
+          "sha256": "1def222afe7c437f2680bd1b444a074e240ac818e098203b562877590308cefd"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/GaussMean.lean",
+          "sha256": "2b32d99065671f9cae5facb334a864de1e16fb4157ce1ef4c3d7e462c903c07c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsCorrectorSeq.lean",
+          "sha256": "5921e2265c575aa75eadb938d621f08b2485909fe4a17933a3f509e4f8f9b84c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/OuOperator.lean",
+          "sha256": "d69cabba06f58d0380925c0c7f25850fb74ffcd2360bfd2c379991f9f432a531"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WeightPoly.lean",
+          "sha256": "66323ad2d5e3b703e87b9823435c9f8508ea9961cfb7869e8b0b35f449bcfb79"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "thm-CapCoeffOneExample",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "implementation": {
+        "module": "EyringKramer.Provider.CapCoeffOneExample",
+        "export": "EyringKramer.Provider.capCoeff_one_example"
+      },
+      "prefix_sha256": "b935bdc836739a03d73c8462de3c09b68ce5ad03c4357477276652484985e24e",
+      "suffix_sha256": "cf0cc788ebfd787f7a1ddb62c93bd6a1b275981d4704077bb7499318d5309ccc",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "thm-CapCoeffTwo_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.capCoeff_two"
+      },
+      "contract": {
+        "id": "thm-CapCoeffTwo",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Thm/CapCoeffTwo.lean",
+      "export": "EyringKramer.capCoeff_two",
+      "abi_sha256": "11b671b0beb6344f7bf7e57a1fcc79e668887505a46501f194dbb797e97a03f2",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/CapCoeff.lean",
+          "sha256": "20ea0111e2d1e1124082a3054f638685489ec795da5e13147848d695987d59c8"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorData.lean",
+          "sha256": "29fe5314ec0d24dc2cf7dfd60184ceb0b146ab04dc8dbd8772d5a30989a81c85"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorField.lean",
+          "sha256": "1def222afe7c437f2680bd1b444a074e240ac818e098203b562877590308cefd"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/GaussMean.lean",
+          "sha256": "2b32d99065671f9cae5facb334a864de1e16fb4157ce1ef4c3d7e462c903c07c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsCorrectorSeq.lean",
+          "sha256": "5921e2265c575aa75eadb938d621f08b2485909fe4a17933a3f509e4f8f9b84c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/OuOperator.lean",
+          "sha256": "d69cabba06f58d0380925c0c7f25850fb74ffcd2360bfd2c379991f9f432a531"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WeightPoly.lean",
+          "sha256": "66323ad2d5e3b703e87b9823435c9f8508ea9961cfb7869e8b0b35f449bcfb79"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "thm-CapCoeffTwo",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "implementation": {
+        "module": "EyringKramer.Provider.CapCoeffTwo",
+        "export": "EyringKramer.Provider.capCoeff_two"
+      },
+      "prefix_sha256": "583928b781b7b847fdf43d6522387f24af8b5a4ba535d926c4e3a9d176f8e01b",
+      "suffix_sha256": "cf0cc788ebfd787f7a1ddb62c93bd6a1b275981d4704077bb7499318d5309ccc",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "thm-CapacityExpansion_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.capacity_expansion"
+      },
+      "contract": {
+        "id": "thm-CapacityExpansion",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Thm/CapacityExpansion.lean",
+      "export": "EyringKramer.capacity_expansion",
+      "abi_sha256": "3f3dba3e0d339d42635091fb10dc7cc9784a985884a6bb3a7df0c1867531fde4",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/CapCoeff.lean",
+          "sha256": "20ea0111e2d1e1124082a3054f638685489ec795da5e13147848d695987d59c8"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Capacity.lean",
+          "sha256": "e72509f59ea706cd29329c888ba1bab215cc5beff211e8584b3d81c43cee2a08"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorData.lean",
+          "sha256": "29fe5314ec0d24dc2cf7dfd60184ceb0b146ab04dc8dbd8772d5a30989a81c85"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorField.lean",
+          "sha256": "1def222afe7c437f2680bd1b444a074e240ac818e098203b562877590308cefd"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/GaussMean.lean",
+          "sha256": "2b32d99065671f9cae5facb334a864de1e16fb4157ce1ef4c3d7e462c903c07c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Gibbs.lean",
+          "sha256": "e820d38f5996b83134ec0ed90a26e88b58dc4bbf6fb4a1aebbbf495365be7ce7"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsCorrectorSeq.lean",
+          "sha256": "5921e2265c575aa75eadb938d621f08b2485909fe4a17933a3f509e4f8f9b84c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsSmoothBoundedDomain.lean",
+          "sha256": "e3a016b9c7c83f704ab41f69bdddd3b95cef985be7c2ded3b3d7b11fa9167a03"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsWeakGradient.lean",
+          "sha256": "eb98d2b363fc4a1f9ae252e6d16998e66d5e5d03474d7b36c08c959d54d36ffa"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Jet.lean",
+          "sha256": "dca0e701d674af2831cc4851a208b5aef6d5f5b31738ee41166ba97f92f98325"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/OuOperator.lean",
+          "sha256": "d69cabba06f58d0380925c0c7f25850fb74ffcd2360bfd2c379991f9f432a531"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAbsHessian.lean",
+          "sha256": "59e395f02fc20cfe94e76ce07f1bfd38f27ff1b2f39727fe984af6a127c1c7f4"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
+          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleCorrectorData.lean",
+          "sha256": "a439ee7f702a788de064808ab7db694e384a4e091ea9bf301f216f6a075542e8"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleI.lean",
+          "sha256": "59153c5bd0cf5edf5c98277f366367edb0873a175a628ddf13efde01d7e73f8b"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleK.lean",
+          "sha256": "95f9c6cf5eb256144ea8e1e84274ee4596ec8fa4819c37504f5fea94ba031410"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleLam.lean",
+          "sha256": "d3bee0e6e0d74f29abee63b16fafdd0f607b245c714ce488cb0fc1198c007e63"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleProj.lean",
+          "sha256": "a2fb006dbeeb986518451e66710154e65d10f9de509c5de3c9b50c363a6bc841"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleZ.lean",
+          "sha256": "ec5912290901174315ab2371d51509b31c3e9aa0bc2b628ca94239b523828eae"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Terminals.lean",
+          "sha256": "436e391bca2c93f8aac5d2d50ba9a2f59aaa9d6deeb64123f69cf560b5f48c02"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WeightPoly.lean",
+          "sha256": "66323ad2d5e3b703e87b9823435c9f8508ea9961cfb7869e8b0b35f449bcfb79"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellA.lean",
+          "sha256": "b0d9aaa75d2de80078e258bfba28209ffc28544a31747833432e9e31a74b45b2"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellB.lean",
+          "sha256": "2b62788c37450ad44fee83e22c51b233d24acce78c7423c6ea766236a8a652b2"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "thm-CapacityExpansion",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "implementation": {
+        "module": "EyringKramer.Provider.CapacityExpansion",
+        "export": "EyringKramer.Provider.capacity_expansion"
+      },
+      "prefix_sha256": "1bf4d0dc37fb712cb2a84395b4cae4f18899bb1be3696256983b62de69e43043",
+      "suffix_sha256": "cf0cc788ebfd787f7a1ddb62c93bd6a1b275981d4704077bb7499318d5309ccc",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "thm-CorrectorSeqExistsUnique_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.correctorSeq_existsUnique"
+      },
+      "contract": {
+        "id": "thm-CorrectorSeqExistsUnique",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Thm/CorrectorSeqExistsUnique.lean",
+      "export": "EyringKramer.correctorSeq_existsUnique",
+      "abi_sha256": "30877065b519f28bbc505a66cfda23bc4f5ee5c2361e7a4e9af85f342d8d6273",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorData.lean",
+          "sha256": "29fe5314ec0d24dc2cf7dfd60184ceb0b146ab04dc8dbd8772d5a30989a81c85"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsCorrectorSeq.lean",
+          "sha256": "5921e2265c575aa75eadb938d621f08b2485909fe4a17933a3f509e4f8f9b84c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Jet.lean",
+          "sha256": "dca0e701d674af2831cc4851a208b5aef6d5f5b31738ee41166ba97f92f98325"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/OuOperator.lean",
+          "sha256": "d69cabba06f58d0380925c0c7f25850fb74ffcd2360bfd2c379991f9f432a531"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAbsHessian.lean",
+          "sha256": "59e395f02fc20cfe94e76ce07f1bfd38f27ff1b2f39727fe984af6a127c1c7f4"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
+          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleCorrectorData.lean",
+          "sha256": "a439ee7f702a788de064808ab7db694e384a4e091ea9bf301f216f6a075542e8"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleLam.lean",
+          "sha256": "d3bee0e6e0d74f29abee63b16fafdd0f607b245c714ce488cb0fc1198c007e63"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleProj.lean",
+          "sha256": "a2fb006dbeeb986518451e66710154e65d10f9de509c5de3c9b50c363a6bc841"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "thm-CorrectorSeqExistsUnique",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "implementation": {
+        "module": "EyringKramer.Provider.CorrectorSeqExistsUnique",
+        "export": "EyringKramer.Provider.correctorSeq_existsUnique"
+      },
+      "prefix_sha256": "0af3f98fb031d2576ba23fc932b7bce99bfa2fc3c6b546eb62a6b96dd66409cd",
+      "suffix_sha256": "cf0cc788ebfd787f7a1ddb62c93bd6a1b275981d4704077bb7499318d5309ccc",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "thm-GeometricCapacity_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.geometric_capacity"
+      },
+      "contract": {
+        "id": "thm-GeometricCapacity",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Thm/GeometricCapacity.lean",
+      "export": "EyringKramer.geometric_capacity",
+      "abi_sha256": "96255bac3d41cee41c95796305fe6131e8907882a84e708472e07d02d571d94f",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/Capacity.lean",
+          "sha256": "e72509f59ea706cd29329c888ba1bab215cc5beff211e8584b3d81c43cee2a08"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Gibbs.lean",
+          "sha256": "e820d38f5996b83134ec0ed90a26e88b58dc4bbf6fb4a1aebbbf495365be7ce7"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsC1Hypersurface.lean",
+          "sha256": "6b85486e96f857ff262ecc7ebfc8fee802852b6f0f2b1456cc0fe8aa76351321"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsPiecewiseC1.lean",
+          "sha256": "4ebb45e40eaf8227a1141311c447fb8e9561f6645087743a4afdac5389ade68d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsSmoothBoundedDomain.lean",
+          "sha256": "e3a016b9c7c83f704ab41f69bdddd3b95cef985be7c2ded3b3d7b11fa9167a03"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsWeakGradient.lean",
+          "sha256": "eb98d2b363fc4a1f9ae252e6d16998e66d5e5d03474d7b36c08c959d54d36ffa"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/MinCut.lean",
+          "sha256": "0bd746a727f6b3c404f2d125a92bcdfa9fc47ab4ac2021bf27b9ad4e1b293dc2"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SeparatingSurfaces.lean",
+          "sha256": "4a0ed0aa567560b0eec0fbbf1099c7b4d369ee84b8e0cc302c9f97244f246dff"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Terminals.lean",
+          "sha256": "436e391bca2c93f8aac5d2d50ba9a2f59aaa9d6deeb64123f69cf560b5f48c02"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WeightedDist.lean",
+          "sha256": "c3f0b0cd84c3b46d1e0388887f1fa9b9b81db15cd281b4056b100f9d836ccc1b"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellA.lean",
+          "sha256": "b0d9aaa75d2de80078e258bfba28209ffc28544a31747833432e9e31a74b45b2"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellB.lean",
+          "sha256": "2b62788c37450ad44fee83e22c51b233d24acce78c7423c6ea766236a8a652b2"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "thm-GeometricCapacity",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "implementation": {
+        "module": "EyringKramer.Provider.GeometricCapacity",
+        "export": "EyringKramer.Provider.geometric_capacity"
+      },
+      "prefix_sha256": "3336a89c5c865de0fafd1fd3c92adc853873ec0e7117fecff5f0009cf61ac13a",
+      "suffix_sha256": "cf0cc788ebfd787f7a1ddb62c93bd6a1b275981d4704077bb7499318d5309ccc",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "thm-GeometryEstimate_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.geometry_estimate"
+      },
+      "contract": {
+        "id": "thm-GeometryEstimate",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Thm/GeometryEstimate.lean",
+      "export": "EyringKramer.geometry_estimate",
+      "abi_sha256": "26a14741749985508dce5f8412542f3407be405060b2f574952aa83bff5efcd0",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsC1Hypersurface.lean",
+          "sha256": "6b85486e96f857ff262ecc7ebfc8fee802852b6f0f2b1456cc0fe8aa76351321"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsPiecewiseC1.lean",
+          "sha256": "4ebb45e40eaf8227a1141311c447fb8e9561f6645087743a4afdac5389ade68d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsSmoothBoundedDomain.lean",
+          "sha256": "e3a016b9c7c83f704ab41f69bdddd3b95cef985be7c2ded3b3d7b11fa9167a03"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/MinCut.lean",
+          "sha256": "0bd746a727f6b3c404f2d125a92bcdfa9fc47ab4ac2021bf27b9ad4e1b293dc2"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
+          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleI.lean",
+          "sha256": "59153c5bd0cf5edf5c98277f366367edb0873a175a628ddf13efde01d7e73f8b"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleLam.lean",
+          "sha256": "d3bee0e6e0d74f29abee63b16fafdd0f607b245c714ce488cb0fc1198c007e63"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleProj.lean",
+          "sha256": "a2fb006dbeeb986518451e66710154e65d10f9de509c5de3c9b50c363a6bc841"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleZ.lean",
+          "sha256": "ec5912290901174315ab2371d51509b31c3e9aa0bc2b628ca94239b523828eae"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SeparatingSurfaces.lean",
+          "sha256": "4a0ed0aa567560b0eec0fbbf1099c7b4d369ee84b8e0cc302c9f97244f246dff"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Terminals.lean",
+          "sha256": "436e391bca2c93f8aac5d2d50ba9a2f59aaa9d6deeb64123f69cf560b5f48c02"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WeightedDist.lean",
+          "sha256": "c3f0b0cd84c3b46d1e0388887f1fa9b9b81db15cd281b4056b100f9d836ccc1b"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellA.lean",
+          "sha256": "b0d9aaa75d2de80078e258bfba28209ffc28544a31747833432e9e31a74b45b2"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellB.lean",
+          "sha256": "2b62788c37450ad44fee83e22c51b233d24acce78c7423c6ea766236a8a652b2"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "thm-GeometryEstimate",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "implementation": {
+        "module": "EyringKramer.Provider.GeometryEstimate",
+        "export": "EyringKramer.Provider.geometry_estimate"
+      },
+      "prefix_sha256": "28243973adf6aa881cd2e084c89369499cac259027b9e3ae30948adac27e13f8",
+      "suffix_sha256": "cf0cc788ebfd787f7a1ddb62c93bd6a1b275981d4704077bb7499318d5309ccc",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "thm-MassCoeffExplicit_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.massCoeff_explicit"
+      },
+      "contract": {
+        "id": "thm-MassCoeffExplicit",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Thm/MassCoeffExplicit.lean",
+      "export": "EyringKramer.massCoeff_explicit",
+      "abi_sha256": "ba92a32c358e5061c24793251e2ecb41ddb740c1780c45d2a156e4c3b100d6b5",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/GaussMean.lean",
+          "sha256": "2b32d99065671f9cae5facb334a864de1e16fb4157ce1ef4c3d7e462c903c07c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/MassCoeff.lean",
+          "sha256": "0e8c5921b509e434fc6068955afee20a9df22b26ece7c846e63f22c1a91df278"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WeightPoly.lean",
+          "sha256": "66323ad2d5e3b703e87b9823435c9f8508ea9961cfb7869e8b0b35f449bcfb79"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "thm-MassCoeffExplicit",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "implementation": {
+        "module": "EyringKramer.Provider.MassCoeffExplicit",
+        "export": "EyringKramer.Provider.massCoeff_explicit"
+      },
+      "prefix_sha256": "c4bdbe4c2d65d1ce1963881291a841079f59c70dc1e73d23e022736584a637e8",
+      "suffix_sha256": "cf0cc788ebfd787f7a1ddb62c93bd6a1b275981d4704077bb7499318d5309ccc",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "thm-MeanHittingTimeExistsUnique_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.meanHittingTime_existsUnique"
+      },
+      "contract": {
+        "id": "thm-MeanHittingTimeExistsUnique",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Thm/MeanHittingTimeExistsUnique.lean",
+      "export": "EyringKramer.meanHittingTime_existsUnique",
+      "abi_sha256": "1f91a9fedfb1a64d61c714197cbc6b681ec74301c1e8dd939fe59cdec647e706",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsMeanHittingTime.lean",
+          "sha256": "876c49796d2a39c7a7d06cf27e14e2e548dd32d05b6bec2389d1d9d1c449cb88"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsNonnegPoissonSolution.lean",
+          "sha256": "be41058637e271b2c4cfb877fe89b7afbab8c6ff36a0baa23a9190ef8e99fed5"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsSmoothBoundedDomain.lean",
+          "sha256": "e3a016b9c7c83f704ab41f69bdddd3b95cef985be7c2ded3b3d7b11fa9167a03"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Terminals.lean",
+          "sha256": "436e391bca2c93f8aac5d2d50ba9a2f59aaa9d6deeb64123f69cf560b5f48c02"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellA.lean",
+          "sha256": "b0d9aaa75d2de80078e258bfba28209ffc28544a31747833432e9e31a74b45b2"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellB.lean",
+          "sha256": "2b62788c37450ad44fee83e22c51b233d24acce78c7423c6ea766236a8a652b2"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "thm-MeanHittingTimeExistsUnique",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "implementation": {
+        "module": "EyringKramer.Provider.MeanHittingTimeExistsUnique",
+        "export": "EyringKramer.Provider.meanHittingTime_existsUnique"
+      },
+      "prefix_sha256": "13ffe6581833456cdbe5f6c375f27bf9b53a1a3b846802c8882bc102ae2c427b",
+      "suffix_sha256": "cf0cc788ebfd787f7a1ddb62c93bd6a1b275981d4704077bb7499318d5309ccc",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "thm-MeanTimeExpansion_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.meanTime_expansion"
+      },
+      "contract": {
+        "id": "thm-MeanTimeExpansion",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Thm/MeanTimeExpansion.lean",
+      "export": "EyringKramer.meanTime_expansion",
+      "abi_sha256": "a8e37364e9d7fe2bdb67e0f7c68e0459c18cb68fe33611da71d9a49fef987800",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/CapCoeff.lean",
+          "sha256": "20ea0111e2d1e1124082a3054f638685489ec795da5e13147848d695987d59c8"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Capacity.lean",
+          "sha256": "e72509f59ea706cd29329c888ba1bab215cc5beff211e8584b3d81c43cee2a08"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorData.lean",
+          "sha256": "29fe5314ec0d24dc2cf7dfd60184ceb0b146ab04dc8dbd8772d5a30989a81c85"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorField.lean",
+          "sha256": "1def222afe7c437f2680bd1b444a074e240ac818e098203b562877590308cefd"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/EkTime.lean",
+          "sha256": "e0aab7f930146b975d07f6be82565c18955db20e493eea7a6dbb11142438f3da"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/GaussMean.lean",
+          "sha256": "2b32d99065671f9cae5facb334a864de1e16fb4157ce1ef4c3d7e462c903c07c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Gibbs.lean",
+          "sha256": "e820d38f5996b83134ec0ed90a26e88b58dc4bbf6fb4a1aebbbf495365be7ce7"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsC1Hypersurface.lean",
+          "sha256": "6b85486e96f857ff262ecc7ebfc8fee802852b6f0f2b1456cc0fe8aa76351321"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsCorrectorSeq.lean",
+          "sha256": "5921e2265c575aa75eadb938d621f08b2485909fe4a17933a3f509e4f8f9b84c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsMeanHittingTime.lean",
+          "sha256": "876c49796d2a39c7a7d06cf27e14e2e548dd32d05b6bec2389d1d9d1c449cb88"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsNonnegPoissonSolution.lean",
+          "sha256": "be41058637e271b2c4cfb877fe89b7afbab8c6ff36a0baa23a9190ef8e99fed5"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsPiecewiseC1.lean",
+          "sha256": "4ebb45e40eaf8227a1141311c447fb8e9561f6645087743a4afdac5389ade68d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsSmoothBoundedDomain.lean",
+          "sha256": "e3a016b9c7c83f704ab41f69bdddd3b95cef985be7c2ded3b3d7b11fa9167a03"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsWeakGradient.lean",
+          "sha256": "eb98d2b363fc4a1f9ae252e6d16998e66d5e5d03474d7b36c08c959d54d36ffa"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Jet.lean",
+          "sha256": "dca0e701d674af2831cc4851a208b5aef6d5f5b31738ee41166ba97f92f98325"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/MassBall.lean",
+          "sha256": "9e58d5fc39d87de23f6e1fa0cfedcbf936566bb525375f6ab766a4d442ed3f80"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/MassCoeff.lean",
+          "sha256": "0e8c5921b509e434fc6068955afee20a9df22b26ece7c846e63f22c1a91df278"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/MinCut.lean",
+          "sha256": "0bd746a727f6b3c404f2d125a92bcdfa9fc47ab4ac2021bf27b9ad4e1b293dc2"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/OuOperator.lean",
+          "sha256": "d69cabba06f58d0380925c0c7f25850fb74ffcd2360bfd2c379991f9f432a531"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAbsHessian.lean",
+          "sha256": "59e395f02fc20cfe94e76ce07f1bfd38f27ff1b2f39727fe984af6a127c1c7f4"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
+          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleCorrectorData.lean",
+          "sha256": "a439ee7f702a788de064808ab7db694e384a4e091ea9bf301f216f6a075542e8"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleLam.lean",
+          "sha256": "d3bee0e6e0d74f29abee63b16fafdd0f607b245c714ce488cb0fc1198c007e63"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleProj.lean",
+          "sha256": "a2fb006dbeeb986518451e66710154e65d10f9de509c5de3c9b50c363a6bc841"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SeparatingSurfaces.lean",
+          "sha256": "4a0ed0aa567560b0eec0fbbf1099c7b4d369ee84b8e0cc302c9f97244f246dff"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Terminals.lean",
+          "sha256": "436e391bca2c93f8aac5d2d50ba9a2f59aaa9d6deeb64123f69cf560b5f48c02"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/TimeCoeff.lean",
+          "sha256": "dac1ecd4bb8477c11f1e15559e43dc9c4f64f6fd54e28d357a3b2c771ab2c7b2"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WeightPoly.lean",
+          "sha256": "66323ad2d5e3b703e87b9823435c9f8508ea9961cfb7869e8b0b35f449bcfb79"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WeightedDist.lean",
+          "sha256": "c3f0b0cd84c3b46d1e0388887f1fa9b9b81db15cd281b4056b100f9d836ccc1b"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellA.lean",
+          "sha256": "b0d9aaa75d2de80078e258bfba28209ffc28544a31747833432e9e31a74b45b2"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellB.lean",
+          "sha256": "2b62788c37450ad44fee83e22c51b233d24acce78c7423c6ea766236a8a652b2"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellMass.lean",
+          "sha256": "8382cf2a0d9c75dadc0aa2a250bbe95e329f2f6c851cab9277a8a4f0c5bb0bb9"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "thm-MeanTimeExpansion",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "implementation": {
+        "module": "EyringKramer.Provider.MeanTimeExpansion",
+        "export": "EyringKramer.Provider.meanTime_expansion"
+      },
+      "prefix_sha256": "7fd480144654ac343699441ededb52c64e09948445885c3524bebc2e844ed89f",
+      "suffix_sha256": "cf0cc788ebfd787f7a1ddb62c93bd6a1b275981d4704077bb7499318d5309ccc",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "thm-QuarticDivergence_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.quartic_divergence"
+      },
+      "contract": {
+        "id": "thm-QuarticDivergence",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Thm/QuarticDivergence.lean",
+      "export": "EyringKramer.quartic_divergence",
+      "abi_sha256": "70b86b5a88c2e01a3f1a74f75b987495fd987844b539654cad2f82ac9ccdc418",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/CapCoeff.lean",
+          "sha256": "20ea0111e2d1e1124082a3054f638685489ec795da5e13147848d695987d59c8"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorData.lean",
+          "sha256": "29fe5314ec0d24dc2cf7dfd60184ceb0b146ab04dc8dbd8772d5a30989a81c85"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorField.lean",
+          "sha256": "1def222afe7c437f2680bd1b444a074e240ac818e098203b562877590308cefd"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/GaussMean.lean",
+          "sha256": "2b32d99065671f9cae5facb334a864de1e16fb4157ce1ef4c3d7e462c903c07c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsCorrectorSeq.lean",
+          "sha256": "5921e2265c575aa75eadb938d621f08b2485909fe4a17933a3f509e4f8f9b84c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Jet.lean",
+          "sha256": "dca0e701d674af2831cc4851a208b5aef6d5f5b31738ee41166ba97f92f98325"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/MassCoeff.lean",
+          "sha256": "0e8c5921b509e434fc6068955afee20a9df22b26ece7c846e63f22c1a91df278"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/OuOperator.lean",
+          "sha256": "d69cabba06f58d0380925c0c7f25850fb74ffcd2360bfd2c379991f9f432a531"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/QuarticPotential.lean",
+          "sha256": "3c24991f8c18cee4c857d5a9e98aecea888fbf83d97f2cc327751ce03c4c7d83"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAbsHessian.lean",
+          "sha256": "59e395f02fc20cfe94e76ce07f1bfd38f27ff1b2f39727fe984af6a127c1c7f4"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
+          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleCorrectorData.lean",
+          "sha256": "a439ee7f702a788de064808ab7db694e384a4e091ea9bf301f216f6a075542e8"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleLam.lean",
+          "sha256": "d3bee0e6e0d74f29abee63b16fafdd0f607b245c714ce488cb0fc1198c007e63"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleProj.lean",
+          "sha256": "a2fb006dbeeb986518451e66710154e65d10f9de509c5de3c9b50c363a6bc841"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/TimeCoeff.lean",
+          "sha256": "dac1ecd4bb8477c11f1e15559e43dc9c4f64f6fd54e28d357a3b2c771ab2c7b2"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WeightPoly.lean",
+          "sha256": "66323ad2d5e3b703e87b9823435c9f8508ea9961cfb7869e8b0b35f449bcfb79"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "thm-QuarticDivergence",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "implementation": {
+        "module": "EyringKramer.Provider.QuarticDivergence",
+        "export": "EyringKramer.Provider.quartic_divergence"
+      },
+      "prefix_sha256": "bf9eeee40da87369349d98d0b89d445677adedf566383b08aa7fe3921bf24deb",
+      "suffix_sha256": "cf0cc788ebfd787f7a1ddb62c93bd6a1b275981d4704077bb7499318d5309ccc",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "thm-QuarticMeanTime_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.quartic_meanTime"
+      },
+      "contract": {
+        "id": "thm-QuarticMeanTime",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Thm/QuarticMeanTime.lean",
+      "export": "EyringKramer.quartic_meanTime",
+      "abi_sha256": "83781cdc99b732cddbe537b837230287aa323c4ca81dd218580f89bf06e24061",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsMeanHittingTime.lean",
+          "sha256": "876c49796d2a39c7a7d06cf27e14e2e548dd32d05b6bec2389d1d9d1c449cb88"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsNonnegPoissonSolution.lean",
+          "sha256": "be41058637e271b2c4cfb877fe89b7afbab8c6ff36a0baa23a9190ef8e99fed5"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsSmoothBoundedDomain.lean",
+          "sha256": "e3a016b9c7c83f704ab41f69bdddd3b95cef985be7c2ded3b3d7b11fa9167a03"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/QuarticPotential.lean",
+          "sha256": "3c24991f8c18cee4c857d5a9e98aecea888fbf83d97f2cc327751ce03c4c7d83"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Terminals.lean",
+          "sha256": "436e391bca2c93f8aac5d2d50ba9a2f59aaa9d6deeb64123f69cf560b5f48c02"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellA.lean",
+          "sha256": "b0d9aaa75d2de80078e258bfba28209ffc28544a31747833432e9e31a74b45b2"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellB.lean",
+          "sha256": "2b62788c37450ad44fee83e22c51b233d24acce78c7423c6ea766236a8a652b2"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "thm-QuarticMeanTime",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "implementation": {
+        "module": "EyringKramer.Provider.QuarticMeanTime",
+        "export": "EyringKramer.Provider.quartic_meanTime"
+      },
+      "prefix_sha256": "1f3faa43457cd8fd754468f95ba0cc9c234283096af2fd3b2bfc3e2051e809e4",
+      "suffix_sha256": "cf0cc788ebfd787f7a1ddb62c93bd6a1b275981d4704077bb7499318d5309ccc",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "thm-SaddleAxisSpec_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.saddleAxis_spec"
+      },
+      "contract": {
+        "id": "thm-SaddleAxisSpec",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Thm/SaddleAxisSpec.lean",
+      "export": "EyringKramer.saddleAxis_spec",
+      "abi_sha256": "08639b389f989223b4466ce4fa4ff91d7e5cf32e1295c84cd4b4aab90a8caf46",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
+          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleLam.lean",
+          "sha256": "d3bee0e6e0d74f29abee63b16fafdd0f607b245c714ce488cb0fc1198c007e63"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleProj.lean",
+          "sha256": "a2fb006dbeeb986518451e66710154e65d10f9de509c5de3c9b50c363a6bc841"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "thm-SaddleAxisSpec",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "implementation": {
+        "module": "EyringKramer.Provider.SaddleAxisSpec",
+        "export": "EyringKramer.Provider.saddleAxis_spec"
+      },
+      "prefix_sha256": "16484f94d695b8177af4b474497ebee34fc448a666b522a434b8c83ae700836c",
+      "suffix_sha256": "cf0cc788ebfd787f7a1ddb62c93bd6a1b275981d4704077bb7499318d5309ccc",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "thm-Sharpness_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.sharpness"
+      },
+      "contract": {
+        "id": "thm-Sharpness",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Thm/Sharpness.lean",
+      "export": "EyringKramer.sharpness",
+      "abi_sha256": "b2ed16fe50226c437118b4d708bdb757cc3f7d326f81406e46da9fca372e1f58",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/CapCoeff.lean",
+          "sha256": "20ea0111e2d1e1124082a3054f638685489ec795da5e13147848d695987d59c8"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Capacity.lean",
+          "sha256": "e72509f59ea706cd29329c888ba1bab215cc5beff211e8584b3d81c43cee2a08"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorData.lean",
+          "sha256": "29fe5314ec0d24dc2cf7dfd60184ceb0b146ab04dc8dbd8772d5a30989a81c85"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorField.lean",
+          "sha256": "1def222afe7c437f2680bd1b444a074e240ac818e098203b562877590308cefd"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/GaussMean.lean",
+          "sha256": "2b32d99065671f9cae5facb334a864de1e16fb4157ce1ef4c3d7e462c903c07c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Gibbs.lean",
+          "sha256": "e820d38f5996b83134ec0ed90a26e88b58dc4bbf6fb4a1aebbbf495365be7ce7"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsC1Hypersurface.lean",
+          "sha256": "6b85486e96f857ff262ecc7ebfc8fee802852b6f0f2b1456cc0fe8aa76351321"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsCorrectorSeq.lean",
+          "sha256": "5921e2265c575aa75eadb938d621f08b2485909fe4a17933a3f509e4f8f9b84c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsMeanHittingTime.lean",
+          "sha256": "876c49796d2a39c7a7d06cf27e14e2e548dd32d05b6bec2389d1d9d1c449cb88"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsNonnegPoissonSolution.lean",
+          "sha256": "be41058637e271b2c4cfb877fe89b7afbab8c6ff36a0baa23a9190ef8e99fed5"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsPiecewiseC1.lean",
+          "sha256": "4ebb45e40eaf8227a1141311c447fb8e9561f6645087743a4afdac5389ade68d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsSmoothBoundedDomain.lean",
+          "sha256": "e3a016b9c7c83f704ab41f69bdddd3b95cef985be7c2ded3b3d7b11fa9167a03"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsWeakGradient.lean",
+          "sha256": "eb98d2b363fc4a1f9ae252e6d16998e66d5e5d03474d7b36c08c959d54d36ffa"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Jet.lean",
+          "sha256": "dca0e701d674af2831cc4851a208b5aef6d5f5b31738ee41166ba97f92f98325"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/MinCut.lean",
+          "sha256": "0bd746a727f6b3c404f2d125a92bcdfa9fc47ab4ac2021bf27b9ad4e1b293dc2"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/OuOperator.lean",
+          "sha256": "d69cabba06f58d0380925c0c7f25850fb74ffcd2360bfd2c379991f9f432a531"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAbsHessian.lean",
+          "sha256": "59e395f02fc20cfe94e76ce07f1bfd38f27ff1b2f39727fe984af6a127c1c7f4"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
+          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleCorrectorData.lean",
+          "sha256": "a439ee7f702a788de064808ab7db694e384a4e091ea9bf301f216f6a075542e8"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleLam.lean",
+          "sha256": "d3bee0e6e0d74f29abee63b16fafdd0f607b245c714ce488cb0fc1198c007e63"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleProj.lean",
+          "sha256": "a2fb006dbeeb986518451e66710154e65d10f9de509c5de3c9b50c363a6bc841"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SeparatingSurfaces.lean",
+          "sha256": "4a0ed0aa567560b0eec0fbbf1099c7b4d369ee84b8e0cc302c9f97244f246dff"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Terminals.lean",
+          "sha256": "436e391bca2c93f8aac5d2d50ba9a2f59aaa9d6deeb64123f69cf560b5f48c02"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WeightPoly.lean",
+          "sha256": "66323ad2d5e3b703e87b9823435c9f8508ea9961cfb7869e8b0b35f449bcfb79"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WeightedDist.lean",
+          "sha256": "c3f0b0cd84c3b46d1e0388887f1fa9b9b81db15cd281b4056b100f9d836ccc1b"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellA.lean",
+          "sha256": "b0d9aaa75d2de80078e258bfba28209ffc28544a31747833432e9e31a74b45b2"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellB.lean",
+          "sha256": "2b62788c37450ad44fee83e22c51b233d24acce78c7423c6ea766236a8a652b2"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "thm-Sharpness",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "implementation": {
+        "module": "EyringKramer.Provider.Sharpness",
+        "export": "EyringKramer.Provider.sharpness"
+      },
+      "prefix_sha256": "698a797a2dfb5cf42521a3a5506c58d88c695e6e5900160327d2cc0b22309de4",
+      "suffix_sha256": "cf0cc788ebfd787f7a1ddb62c93bd6a1b275981d4704077bb7499318d5309ccc",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "thm-TimeCoeffExplicit_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.timeCoeff_explicit"
+      },
+      "contract": {
+        "id": "thm-TimeCoeffExplicit",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Thm/TimeCoeffExplicit.lean",
+      "export": "EyringKramer.timeCoeff_explicit",
+      "abi_sha256": "b7a00271390626e22d8fdd81382a51a8c62f5cca2954d47e3b4df2c34c078d6b",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/TimeCoeff.lean",
+          "sha256": "dac1ecd4bb8477c11f1e15559e43dc9c4f64f6fd54e28d357a3b2c771ab2c7b2"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "thm-TimeCoeffExplicit",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "implementation": {
+        "module": "EyringKramer.Provider.TimeCoeffExplicit",
+        "export": "EyringKramer.Provider.timeCoeff_explicit"
+      },
+      "prefix_sha256": "875830739d4ad381bc73bbc9d292fb1da8d134e6ca04458fcf47b77d8d4a895f",
+      "suffix_sha256": "cf0cc788ebfd787f7a1ddb62c93bd6a1b275981d4704077bb7499318d5309ccc",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "thm-TimeCoeffJetDependence_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.timeCoeff_jetDependence"
+      },
+      "contract": {
+        "id": "thm-TimeCoeffJetDependence",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Thm/TimeCoeffJetDependence.lean",
+      "export": "EyringKramer.timeCoeff_jetDependence",
+      "abi_sha256": "e4d2abb8bad11960cc9de25fca39f4b5535cd67d16c9d47367adc5b39765911e",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/CapCoeff.lean",
+          "sha256": "20ea0111e2d1e1124082a3054f638685489ec795da5e13147848d695987d59c8"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorData.lean",
+          "sha256": "29fe5314ec0d24dc2cf7dfd60184ceb0b146ab04dc8dbd8772d5a30989a81c85"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorField.lean",
+          "sha256": "1def222afe7c437f2680bd1b444a074e240ac818e098203b562877590308cefd"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/GaussMean.lean",
+          "sha256": "2b32d99065671f9cae5facb334a864de1e16fb4157ce1ef4c3d7e462c903c07c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsCorrectorSeq.lean",
+          "sha256": "5921e2265c575aa75eadb938d621f08b2485909fe4a17933a3f509e4f8f9b84c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Jet.lean",
+          "sha256": "dca0e701d674af2831cc4851a208b5aef6d5f5b31738ee41166ba97f92f98325"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/MassCoeff.lean",
+          "sha256": "0e8c5921b509e434fc6068955afee20a9df22b26ece7c846e63f22c1a91df278"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/OuOperator.lean",
+          "sha256": "d69cabba06f58d0380925c0c7f25850fb74ffcd2360bfd2c379991f9f432a531"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAbsHessian.lean",
+          "sha256": "59e395f02fc20cfe94e76ce07f1bfd38f27ff1b2f39727fe984af6a127c1c7f4"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
+          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleCorrectorData.lean",
+          "sha256": "a439ee7f702a788de064808ab7db694e384a4e091ea9bf301f216f6a075542e8"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleLam.lean",
+          "sha256": "d3bee0e6e0d74f29abee63b16fafdd0f607b245c714ce488cb0fc1198c007e63"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleProj.lean",
+          "sha256": "a2fb006dbeeb986518451e66710154e65d10f9de509c5de3c9b50c363a6bc841"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/TimeCoeff.lean",
+          "sha256": "dac1ecd4bb8477c11f1e15559e43dc9c4f64f6fd54e28d357a3b2c771ab2c7b2"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WeightPoly.lean",
+          "sha256": "66323ad2d5e3b703e87b9823435c9f8508ea9961cfb7869e8b0b35f449bcfb79"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "thm-TimeCoeffJetDependence",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "implementation": {
+        "module": "EyringKramer.Provider.TimeCoeffJetDependence",
+        "export": "EyringKramer.Provider.timeCoeff_jetDependence"
+      },
+      "prefix_sha256": "7b9f71ad42a85646a5da7059d453a7926ffb33a7327477f6bd7dad247173d8e6",
+      "suffix_sha256": "cf0cc788ebfd787f7a1ddb62c93bd6a1b275981d4704077bb7499318d5309ccc",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "thm-TwoWells_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.two_wells"
+      },
+      "contract": {
+        "id": "thm-TwoWells",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Thm/TwoWells.lean",
+      "export": "EyringKramer.two_wells",
+      "abi_sha256": "6e889b862b9373f9c769f85dc3e5c99a3ef1a3fda2cc2ee7b6bbdefa84d072f1",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellA.lean",
+          "sha256": "b0d9aaa75d2de80078e258bfba28209ffc28544a31747833432e9e31a74b45b2"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WellB.lean",
+          "sha256": "2b62788c37450ad44fee83e22c51b233d24acce78c7423c6ea766236a8a652b2"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "thm-TwoWells",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "implementation": {
+        "module": "EyringKramer.Provider.TwoWells",
+        "export": "EyringKramer.Provider.two_wells"
+      },
+      "prefix_sha256": "06161f716fc53564fb68725bbb0df958311e887b8bceef5b9b40eb321e83e1d0",
+      "suffix_sha256": "cf0cc788ebfd787f7a1ddb62c93bd6a1b275981d4704077bb7499318d5309ccc",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "thm-WeightPolyExplicit_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-01",
+        "approval_ref": "approved by the author on 2026-12-01",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.weightPoly_explicit"
+      },
+      "contract": {
+        "id": "thm-WeightPolyExplicit",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Thm/WeightPolyExplicit.lean",
+      "export": "EyringKramer.weightPoly_explicit",
+      "abi_sha256": "edf9c1123f470ebdf3591f3da0365544457d267ea129e58fcb503cc8db3cd6dd",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/WeightPoly.lean",
+          "sha256": "66323ad2d5e3b703e87b9823435c9f8508ea9961cfb7869e8b0b35f449bcfb79"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "thm-WeightPolyExplicit",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "implementation": {
+        "module": "EyringKramer.Provider.WeightPolyExplicit",
+        "export": "EyringKramer.Provider.weightPoly_explicit"
+      },
+      "prefix_sha256": "5a120d45d7ee8ebc434e3c0a89f0838c92e9015854dddf1c7d0799f20d1fb526",
+      "suffix_sha256": "cf0cc788ebfd787f7a1ddb62c93bd6a1b275981d4704077bb7499318d5309ccc",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    }
+  ]
+}

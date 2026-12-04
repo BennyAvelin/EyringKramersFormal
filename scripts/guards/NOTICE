@@ -1,0 +1,10 @@
+KernelReplay.lean adapts LeanChecker.replayFromImports from Lean 4 v4.37.0-rc1.
+The original source carries this notice:
+
+Copyright (c) 2023 Kim Morrison. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Kim Morrison, Sebastian Ullrich
+
+The adjacent LICENSE supplies the upstream Lean license terms.
+The adaptation selects exact module names, requires private proof artifacts,
+rejects unrecognized unsafe/partial constants, and reports per-module replay records.
