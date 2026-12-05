@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EyringKramersFormal: a visual guide</title>
+<meta name="description" content="An interactive guide to the Lean 4 formalization EyringKramersFormal, organized by the structure of its proofs.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="app.css">
+<script>
+  (function () {
+    try {
+      var t = JSON.parse(localStorage.getItem('ekv.theme'));
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      var s = JSON.parse(localStorage.getItem('ekv.textScale'));
+      if (typeof s === 'number') document.documentElement.style.setProperty('--text-scale', s);
+    } catch (e) { /* storage unavailable */ }
+  })();
+</script>
+<script type="module" src="app.js"></script>
+</head>
+<body data-tab="reading">
+<a class="skip" href="#reading">Skip to reading panel</a>
+<header class="topbar">
+  <a class="brand" href="#/" title="Welcome">
+    <img src="favicon.svg" alt="" width="22" height="22">
+    <span class="brand-name">EyringKramersFormal</span><span class="brand-sub">a visual guide</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="#/map" data-nav="map">Map</a>
+    <a href="#/setting" data-nav="setting">Setting</a>
+    <a href="#/coefficients" data-nav="coefficients">Coefficients</a>
+    <a href="#/notation" data-nav="notation">Notation</a>
+  </nav>
+  <div class="search" role="search">
+    <input id="search" type="search" autocomplete="off" spellcheck="false"
+      placeholder="Search declarations, modules, areas  ( / )" aria-label="Search"
+      aria-controls="search-results" aria-expanded="false" role="combobox" aria-autocomplete="list">
+    <ul id="search-results" role="listbox" hidden></ul>
+  </div>
+  <div class="tools">
+    <button type="button" id="text-smaller" title="Smaller text" aria-label="Smaller text">A&minus;</button>
+    <button type="button" id="text-larger" title="Larger text" aria-label="Larger text">A+</button>
+    <button type="button" id="theme-toggle" title="Switch light/dark theme" aria-label="Switch theme">&#9680;</button>
+    <button type="button" id="hide-graph" title="Hide graph (g)" aria-pressed="false">Hide graph</button>
+  </div>
+</header>
+<div id="draft-banner" class="draft-banner" role="status" hidden>
+  Draft preview: explanatory text not yet reviewed
+</div>
+<div class="tabs" role="tablist" aria-label="Panels">
+  <button type="button" role="tab" id="tab-graph" data-tab="graph" aria-selected="false">Graph</button>
+  <button type="button" role="tab" id="tab-reading" data-tab="reading" aria-selected="true">Reading</button>
+</div>
+<main id="main" class="split">
+  <section id="graph-pane" class="pane" aria-label="Graph">
+    <div class="graph-toolbar">
+      <nav id="crumbs" class="crumbs" aria-label="Graph location"></nav>
+      <p id="graph-note" class="graph-note" hidden></p>
+      <div class="graph-buttons">
+        <span id="hops" class="hops" hidden>
+          <button type="button" data-hops="1" aria-pressed="true">1 hop</button>
+          <button type="button" data-hops="2" aria-pressed="false">2 hops</button>
+        </span>
+        <button type="button" id="all-links" title="Show every direct link instead of the simplified view" aria-pressed="false" hidden>All links</button>
+        <button type="button" id="zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+        <button type="button" id="zoom-out" title="Zoom out" aria-label="Zoom out">&minus;</button>
+        <button type="button" id="fit" title="Fit view">Fit</button>
+        <button type="button" id="expand" title="Expand graph to full width (Esc returns)" aria-pressed="false">Expand</button>
+      </div>
+    </div>
+    <div id="cy" aria-hidden="true"></div>
+    <div id="outline" class="outline"></div>
+    <details id="legend" class="legend" open>
+      <summary>Legend</summary>
+      <div id="legend-body"></div>
+    </details>
+  </section>
+  <div id="divider" class="divider" role="separator" tabindex="0" aria-orientation="vertical"
+    aria-label="Resize graph and reading panels" aria-valuemin="20" aria-valuemax="80" aria-valuenow="55"></div>
+  <section id="reading-pane" class="pane" aria-label="Reading">
+    <article id="reading" tabindex="-1"><p class="loading">Loading…</p></article>
+  </section>
+</main>
+<div id="popover" class="popover" role="dialog" aria-modal="false" hidden></div>
+<div id="fig-modal" class="fig-modal" role="dialog" aria-modal="true" aria-label="Figure" hidden>
+  <div class="fig-modal-panel">
+    <button type="button" class="fig-modal-close" aria-label="Close figure">Close ×</button>
+    <div class="fig-modal-body"></div>
+  </div>
+</div>
+<noscript><p class="noscript">This guide needs JavaScript to display the graph and the reading panel.</p></noscript>
+</body>
+</html>
