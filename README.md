@@ -10,10 +10,11 @@ index-one saddle. The library proves full asymptotic expansions, to every finite
 noise $\varepsilon$, of the capacity between the two wells and of the mean hitting time of the
 second well, uniformly for starting points in compact subsets of the first well. It also proves
 a relative $O(\varepsilon)$ geometric capacity formula (weighted distance and separating area),
-explicit formulas for the first coefficients, a two-dimensional example showing that the
+explicit formulas for the first coefficients (the first-order coefficients also in terms of the
+third and fourth derivatives of $U$), a two-dimensional example showing that the
 $O(\varepsilon)$ error terms are sharp, and a quartic double-well example whose prefactor series
 diverges. The mean hitting time is characterized analytically through the Poisson equation of
-the generator; the stochastic process itself is not formalized. All 20 main theorems are proved.
+the generator; the stochastic process itself is not formalized. All 23 main theorems are proved.
 Each of them depends only on the three standard axioms `propext`, `Classical.choice` and
 `Quot.sound`, and the kernel replays every module of the library.
 
@@ -255,6 +256,16 @@ the classical leading capacity.
   sequences by $c_0 = 1$ and $c_n = a_n - \sum_{j=1}^n b_j c_{n-j}$ for $n \ge 1$. With the
   mass and capacity coefficients ($a_0 = b_0 = 1$) these are the coefficients of the quotient
   $\sum a_n\varepsilon^n / \sum b_n\varepsilon^n$.
+- [`derivTensor`](EyringKramer/Frozen/Defs/DerivTensor.lean) `U hU x n i` is the derivative
+  tensor $D^nU(x)[e_{i_0},\dots,e_{i_{n-1}}]$ in the standard basis $(e_k)$ of $\mathbb R^d$.
+- [`laplaceTerm`](EyringKramer/Frozen/Defs/LaplaceTerm.lean) `U hU x C` is the Laplace
+  correction of $U$ at $x$ for a matrix $C$: with $T_{ijk} = D^3U(x)[e_i,e_j,e_k]$,
+  $F_{ijkl} = D^4U(x)[e_i,e_j,e_k,e_l]$ and $t_k = \sum_{i,j}T_{ijk}C_{ij}$,
+
+  $$G(x; C) = \frac18\sum_{k,l} t_kC_{kl}t_l + \frac1{12}\sum_{i,j,k,l,m,n}T_{ijk}T_{lmn}C_{il}C_{jm}C_{kn} - \frac18\sum_{i,j,k,l}F_{ijkl}C_{ij}C_{kl}.$$
+
+  For positive definite $C$ this is $\mathbb E\bigl[\tfrac12P_3^2 - P_4\bigr]$ with
+  $P_j^x$ in place of $P_j$, under the Gaussian $\mathcal N(0, C)$ (by Wick's theorem).
 
 ### The quartic double well
 
@@ -797,6 +808,119 @@ theorem timeCoeff_jetDependence {d : ℕ} (n : ℕ) (V V' : EKPotential d)
 
 </details>
 
+### Coefficients in derivatives of the potential
+
+The first-order coefficients written directly in the derivatives of $U$. Let $v_1,\dots,v_d$ be
+an orthonormal eigenbasis of $S_z$ with eigenvalues $\nu_1,\dots,\nu_d \gt 0$ (one exists, and
+the formulas below hold for every choice), and set
+
+$$M_{ij} = \tfrac12 D^3U(z)[e, v_i, v_j], \qquad s_0 = \sum_i \frac{M_{ii}}{\nu_i},$$
+
+$$R = \frac{s_0^2}{\lambda} + \sum_i \frac{2M_{ii}^2}{\nu_i^2(\lambda + 2\nu_i)} + \sum_{i \lt j}\frac{4M_{ij}^2}{\nu_i\nu_j(\lambda + \nu_i + \nu_j)}.$$
+
+(Since $\lambda$ and all $\nu_i$ are positive, $R \ge 0$.)
+
+The term $R$ comes from the first corrector $p_1$, the solution of
+$\mathcal A p_1 = -\partial_e P_3$.
+
+#### massCoeff_one_eq_laplaceTerm
+
+**$a_1$ in derivatives.** `EyringKramer.massCoeff_one_eq_laplaceTerm`,
+[EyringKramer/Frozen/Thm/MassCoeffOneDerivatives.lean](EyringKramer/Frozen/Thm/MassCoeffOneDerivatives.lean)
+
+$H_a$ is positive definite and $a_1 = G(m_a; H_a^{-1})$.
+
+<details><summary>Lean statement</summary>
+
+```lean
+theorem massCoeff_one_eq_laplaceTerm {d : ℕ} (V : EKPotential d) :
+    ∃ hHa : (hessianMatrix V.U V.isEKPotential.smooth V.mA).PosDef,
+      massCoeff (hessianMatrix V.U V.isEKPotential.smooth V.mA) hHa
+          (jet V.U V.isEKPotential.smooth V.mA) 1 =
+        laplaceTerm V.U V.isEKPotential.smooth V.mA
+          (hessianMatrix V.U V.isEKPotential.smooth V.mA)⁻¹
+```
+
+</details>
+
+#### capCoeff_one_eq_laplaceTerm
+
+**$b_1$ in derivatives.** `EyringKramer.capCoeff_one_eq_laplaceTerm`,
+[EyringKramer/Frozen/Thm/CapCoeffOneDerivatives.lean](EyringKramer/Frozen/Thm/CapCoeffOneDerivatives.lean)
+
+$\lambda \gt 0$, $|e| = 1$, $S_z$ is positive definite, an orthonormal eigenbasis of $S_z$
+exists, and for every such eigenbasis and every corrector sequence $p$,
+
+$$b_1 = G(z; S_z^{-1}) - R.$$
+
+<details><summary>Lean statement</summary>
+
+```lean
+theorem capCoeff_one_eq_laplaceTerm {d : ℕ} (V : EKPotential d) :
+    ∃ hS : (0 < saddleLam V ∧ ‖saddleAxis V‖ = 1 ∧ (saddleAbsHessian V).PosDef),
+      (∃ (v : OrthonormalBasis (Fin d) ℝ (EuclideanSpace ℝ (Fin d))) (ν : Fin d → ℝ),
+          ∀ i, saddleAbsHessian V *ᵥ WithLp.ofLp (v i) = ν i • WithLp.ofLp (v i)) ∧
+      ∀ (v : OrthonormalBasis (Fin d) ℝ (EuclideanSpace ℝ (Fin d))) (ν : Fin d → ℝ),
+        (∀ i, saddleAbsHessian V *ᵥ WithLp.ofLp (v i) = ν i • WithLp.ofLp (v i)) →
+        ∀ p (hp : IsCorrectorSeq (saddleCorrectorData V hS) p),
+          let M : Fin d → Fin d → ℝ := fun i j =>
+            (1 / 2) * iteratedFDeriv ℝ 3 V.U V.z ![saddleAxis V, v i, v j]
+          let s₀ : ℝ := ∑ i, M i i / ν i
+          capCoeff (saddleCorrectorData V hS) p hp 1 =
+            laplaceTerm V.U V.isEKPotential.smooth V.z (saddleAbsHessian V)⁻¹ -
+              (s₀ ^ 2 / saddleLam V +
+                ∑ i, 2 * M i i ^ 2 / (ν i ^ 2 * (saddleLam V + 2 * ν i)) +
+                ∑ i, ∑ j, if i < j then
+                  4 * M i j ^ 2 / (ν i * ν j * (saddleLam V + ν i + ν j)) else 0)
+```
+
+</details>
+
+#### timeCoeff_one_eq_laplaceTerm
+
+**$c_1$ in derivatives.** `EyringKramer.timeCoeff_one_eq_laplaceTerm`,
+[EyringKramer/Frozen/Thm/TimeCoeffOneDerivatives.lean](EyringKramer/Frozen/Thm/TimeCoeffOneDerivatives.lean)
+
+With the same positivity facts and $H_a$ positive definite, for every orthonormal eigenbasis of $S_z$ and every corrector
+sequence $p$, the first-order coefficient of the mean hitting time
+$T_\varepsilon(x) = T_{\mathrm{EK}}(\varepsilon)\bigl(1 + c_1\varepsilon + O(\varepsilon^2)\bigr)$
+([`meanTime_expansion`](#meantime_expansion)) is
+
+$$c_1 = G(m_a; H_a^{-1}) - G(z; S_z^{-1}) + R.$$
+
+For the quartic double well a direct computation gives $G(m_a; H_a^{-1}) = \tfrac34$,
+$G(z; S_z^{-1}) = -\tfrac34$ and $R = 0$, so $c_1 = \tfrac32$, in agreement with
+[`quartic_meanTime`](#quartic_meantime).
+
+<details><summary>Lean statement</summary>
+
+```lean
+theorem timeCoeff_one_eq_laplaceTerm {d : ℕ} (V : EKPotential d) :
+    ∃ (hS : (0 < saddleLam V ∧ ‖saddleAxis V‖ = 1 ∧ (saddleAbsHessian V).PosDef))
+      (hHa : (hessianMatrix V.U V.isEKPotential.smooth V.mA).PosDef),
+      (∃ (v : OrthonormalBasis (Fin d) ℝ (EuclideanSpace ℝ (Fin d))) (ν : Fin d → ℝ),
+          ∀ i, saddleAbsHessian V *ᵥ WithLp.ofLp (v i) = ν i • WithLp.ofLp (v i)) ∧
+      ∀ (v : OrthonormalBasis (Fin d) ℝ (EuclideanSpace ℝ (Fin d))) (ν : Fin d → ℝ),
+        (∀ i, saddleAbsHessian V *ᵥ WithLp.ofLp (v i) = ν i • WithLp.ofLp (v i)) →
+        ∀ p (hp : IsCorrectorSeq (saddleCorrectorData V hS) p),
+          let M : Fin d → Fin d → ℝ := fun i j =>
+            (1 / 2) * iteratedFDeriv ℝ 3 V.U V.z ![saddleAxis V, v i, v j]
+          let s₀ : ℝ := ∑ i, M i i / ν i
+          timeCoeff
+              (massCoeff (hessianMatrix V.U V.isEKPotential.smooth V.mA) hHa
+                (jet V.U V.isEKPotential.smooth V.mA))
+              (capCoeff (saddleCorrectorData V hS) p hp) 1 =
+            laplaceTerm V.U V.isEKPotential.smooth V.mA
+                (hessianMatrix V.U V.isEKPotential.smooth V.mA)⁻¹ -
+              laplaceTerm V.U V.isEKPotential.smooth V.z (saddleAbsHessian V)⁻¹ +
+              (s₀ ^ 2 / saddleLam V +
+                ∑ i, 2 * M i i ^ 2 / (ν i ^ 2 * (saddleLam V + 2 * ν i)) +
+                ∑ i, ∑ j, if i < j then
+                  4 * M i j ^ 2 / (ν i * ν j * (saddleLam V + ν i + ν j)) else 0)
+```
+
+</details>
+
 ### Existence, uniqueness and saddle data
 
 #### correctorSeq_existsUnique
@@ -870,14 +994,14 @@ theorem saddleAxis_spec {d : ℕ} (V : EKPotential d) :
 ### What is checked
 
 - **Statements.** Every definition and main theorem lives in its own file under
-  [`EyringKramer/Frozen/`](EyringKramer/Frozen) (39 definitions in `Defs/`, 20 theorems in
+  [`EyringKramer/Frozen/`](EyringKramer/Frozen) (41 definitions in `Defs/`, 23 theorems in
   `Thm/`, exactly one declaration per file). [`formalization/manifest.json`](formalization/manifest.json)
   records SHA-256 hashes of each definition file and, for each theorem file, of all bytes before
   and after the proof body, together with the files of the definitions it uses. Each theorem's
   proof body is the one-line `by exact EyringKramer.Provider.<name> …`; the actual proofs are in
   the rest of the library. A reader who has checked the statements in `Frozen/` (and the
   definitions they use) need not read anything else to know what is proved.
-- **Proofs.** All 20 theorems are proved without `sorry`, and each depends only on the axioms
+- **Proofs.** All 23 theorems are proved without `sorry`, and each depends only on the axioms
   `propext`, `Classical.choice` and `Quot.sound`.
 - **Kernel.** The guard suite recompiles the project and replays every module's environment in
   the Lean kernel.
@@ -928,14 +1052,14 @@ run with `lake env lean Axioms.lean` prints
 'EyringKramer.capacity_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-To check all 20 theorems, one Lean process per theorem (this is what CI runs):
+To check all 23 theorems, one Lean process per theorem (this is what CI runs):
 
 ```sh
 bash scripts/check_axioms.sh
 ```
 
 It prints the axioms of each theorem and ends with `AXIOMS OK` only if every theorem depends on
-exactly these three axioms. (Importing all 20 theorem modules into a single Lean process maps
+exactly these three axioms. (Importing all 23 theorem modules into a single Lean process maps
 every `.olean` of the dependency closure into memory and can exceed the default Linux limit
 `vm.max_map_count`; one process per theorem avoids this.)
 
@@ -980,7 +1104,7 @@ and are not replayed by this suite.
 
 | Directory | Contents |
 | --- | --- |
-| [`EyringKramer/Frozen/`](EyringKramer/Frozen) | The 39 definitions (`Defs/`) and 20 main theorem statements (`Thm/`), one per file |
+| [`EyringKramer/Frozen/`](EyringKramer/Frozen) | The 41 definitions (`Defs/`) and 23 main theorem statements (`Thm/`), one per file |
 | [`EyringKramer/Provider/`](EyringKramer/Provider) | One module per main theorem, proving it from the rest of the library |
 | [`EyringKramer/Foundations/`](EyringKramer/Foundations) | Gibbs measure, generator, weak gradients, weighted Sobolev spaces, saddle coordinates |
 | [`EyringKramer/Setting/`](EyringKramer/Setting) | Consequences of the assumptions: saddle spectrum and Taylor expansions, smooth domains, boundary traces |

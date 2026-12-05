@@ -3519,6 +3519,374 @@
         "frozen_paths": [],
         "audit_paths": []
       }
+    },
+    {
+      "id": "def-DerivTensor_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-04",
+        "approval_ref": "approved by the author on 2026-12-04",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.derivTensor"
+      },
+      "contract": {
+        "id": "def-DerivTensor",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/DerivTensor.lean",
+      "export": "EyringKramer.derivTensor",
+      "abi_sha256": "712033810ea85703ec0f276c51d56927715660f3ad839bbc005a4382ca530463",
+      "definition_closure": [],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-DerivTensor",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "a8c38bae3b701dad129d8d743bf3b695488617ed45ccfc0397af89f84b2244ae"
+    },
+    {
+      "id": "def-LaplaceTerm_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-04",
+        "approval_ref": "approved by the author on 2026-12-04",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.laplaceTerm"
+      },
+      "contract": {
+        "id": "def-LaplaceTerm",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/LaplaceTerm.lean",
+      "export": "EyringKramer.laplaceTerm",
+      "abi_sha256": "dfeb63e0dbac60476c6721901aefacd9b170898fb67f685382d5e3c5e89d797e",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/DerivTensor.lean",
+          "sha256": "a8c38bae3b701dad129d8d743bf3b695488617ed45ccfc0397af89f84b2244ae"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-LaplaceTerm",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "full_file_sha256": "d8c64906b3b942a728e0913d59eeffc2070990cb4dc4bb1ec3cac4321a546f8a"
+    },
+    {
+      "id": "thm-MassCoeffOneDerivatives_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-04",
+        "approval_ref": "approved by the author on 2026-12-04",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.massCoeff_one_eq_laplaceTerm"
+      },
+      "contract": {
+        "id": "thm-MassCoeffOneDerivatives",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Thm/MassCoeffOneDerivatives.lean",
+      "export": "EyringKramer.massCoeff_one_eq_laplaceTerm",
+      "abi_sha256": "778f6acbdea27b3e50a40a5d4e1503cffd83e679629c05af808d56aab2cdb342",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/DerivTensor.lean",
+          "sha256": "a8c38bae3b701dad129d8d743bf3b695488617ed45ccfc0397af89f84b2244ae"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/GaussMean.lean",
+          "sha256": "2b32d99065671f9cae5facb334a864de1e16fb4157ce1ef4c3d7e462c903c07c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Jet.lean",
+          "sha256": "dca0e701d674af2831cc4851a208b5aef6d5f5b31738ee41166ba97f92f98325"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/LaplaceTerm.lean",
+          "sha256": "d8c64906b3b942a728e0913d59eeffc2070990cb4dc4bb1ec3cac4321a546f8a"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/MassCoeff.lean",
+          "sha256": "0e8c5921b509e434fc6068955afee20a9df22b26ece7c846e63f22c1a91df278"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WeightPoly.lean",
+          "sha256": "66323ad2d5e3b703e87b9823435c9f8508ea9961cfb7869e8b0b35f449bcfb79"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "thm-MassCoeffOneDerivatives",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "implementation": {
+        "module": "EyringKramer.Provider.MassCoeffOneDerivatives",
+        "export": "EyringKramer.Provider.massCoeff_one_eq_laplaceTerm"
+      },
+      "prefix_sha256": "afd5507ae7e7d6ea24f62809d6952659fe6362675fa0ec62215076a19798ca42",
+      "suffix_sha256": "cf0cc788ebfd787f7a1ddb62c93bd6a1b275981d4704077bb7499318d5309ccc",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "thm-CapCoeffOneDerivatives_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-04",
+        "approval_ref": "approved by the author on 2026-12-04",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.capCoeff_one_eq_laplaceTerm"
+      },
+      "contract": {
+        "id": "thm-CapCoeffOneDerivatives",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Thm/CapCoeffOneDerivatives.lean",
+      "export": "EyringKramer.capCoeff_one_eq_laplaceTerm",
+      "abi_sha256": "068ea4627b4e25fa03941d996028d5bbd7b300fd2f43c60ae5f267a1f65ba91a",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/CapCoeff.lean",
+          "sha256": "20ea0111e2d1e1124082a3054f638685489ec795da5e13147848d695987d59c8"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorData.lean",
+          "sha256": "29fe5314ec0d24dc2cf7dfd60184ceb0b146ab04dc8dbd8772d5a30989a81c85"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorField.lean",
+          "sha256": "1def222afe7c437f2680bd1b444a074e240ac818e098203b562877590308cefd"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/DerivTensor.lean",
+          "sha256": "a8c38bae3b701dad129d8d743bf3b695488617ed45ccfc0397af89f84b2244ae"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/GaussMean.lean",
+          "sha256": "2b32d99065671f9cae5facb334a864de1e16fb4157ce1ef4c3d7e462c903c07c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsCorrectorSeq.lean",
+          "sha256": "5921e2265c575aa75eadb938d621f08b2485909fe4a17933a3f509e4f8f9b84c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Jet.lean",
+          "sha256": "dca0e701d674af2831cc4851a208b5aef6d5f5b31738ee41166ba97f92f98325"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/LaplaceTerm.lean",
+          "sha256": "d8c64906b3b942a728e0913d59eeffc2070990cb4dc4bb1ec3cac4321a546f8a"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/OuOperator.lean",
+          "sha256": "d69cabba06f58d0380925c0c7f25850fb74ffcd2360bfd2c379991f9f432a531"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAbsHessian.lean",
+          "sha256": "59e395f02fc20cfe94e76ce07f1bfd38f27ff1b2f39727fe984af6a127c1c7f4"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
+          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleCorrectorData.lean",
+          "sha256": "a439ee7f702a788de064808ab7db694e384a4e091ea9bf301f216f6a075542e8"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleLam.lean",
+          "sha256": "d3bee0e6e0d74f29abee63b16fafdd0f607b245c714ce488cb0fc1198c007e63"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleProj.lean",
+          "sha256": "a2fb006dbeeb986518451e66710154e65d10f9de509c5de3c9b50c363a6bc841"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WeightPoly.lean",
+          "sha256": "66323ad2d5e3b703e87b9823435c9f8508ea9961cfb7869e8b0b35f449bcfb79"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "thm-CapCoeffOneDerivatives",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "implementation": {
+        "module": "EyringKramer.Provider.CapCoeffOneDerivatives",
+        "export": "EyringKramer.Provider.capCoeff_one_eq_laplaceTerm"
+      },
+      "prefix_sha256": "d5b654692524e6e144f156d134d90b74247d40b0bc41a9ecbff50e3e0788b69e",
+      "suffix_sha256": "cf0cc788ebfd787f7a1ddb62c93bd6a1b275981d4704077bb7499318d5309ccc",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "thm-TimeCoeffOneDerivatives_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-04",
+        "approval_ref": "approved by the author on 2026-12-04",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.timeCoeff_one_eq_laplaceTerm"
+      },
+      "contract": {
+        "id": "thm-TimeCoeffOneDerivatives",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Thm/TimeCoeffOneDerivatives.lean",
+      "export": "EyringKramer.timeCoeff_one_eq_laplaceTerm",
+      "abi_sha256": "8d85b6476054457130fdbc17a0ff4c71574d7e41e43b66456afe1317a049c4f4",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/CapCoeff.lean",
+          "sha256": "20ea0111e2d1e1124082a3054f638685489ec795da5e13147848d695987d59c8"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorData.lean",
+          "sha256": "29fe5314ec0d24dc2cf7dfd60184ceb0b146ab04dc8dbd8772d5a30989a81c85"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorField.lean",
+          "sha256": "1def222afe7c437f2680bd1b444a074e240ac818e098203b562877590308cefd"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/DerivTensor.lean",
+          "sha256": "a8c38bae3b701dad129d8d743bf3b695488617ed45ccfc0397af89f84b2244ae"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
+          "sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/GaussMean.lean",
+          "sha256": "2b32d99065671f9cae5facb334a864de1e16fb4157ce1ef4c3d7e462c903c07c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsCorrectorSeq.lean",
+          "sha256": "5921e2265c575aa75eadb938d621f08b2485909fe4a17933a3f509e4f8f9b84c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsEKPotential.lean",
+          "sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Jet.lean",
+          "sha256": "dca0e701d674af2831cc4851a208b5aef6d5f5b31738ee41166ba97f92f98325"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/LaplaceTerm.lean",
+          "sha256": "d8c64906b3b942a728e0913d59eeffc2070990cb4dc4bb1ec3cac4321a546f8a"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/MassCoeff.lean",
+          "sha256": "0e8c5921b509e434fc6068955afee20a9df22b26ece7c846e63f22c1a91df278"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/OuOperator.lean",
+          "sha256": "d69cabba06f58d0380925c0c7f25850fb74ffcd2360bfd2c379991f9f432a531"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAbsHessian.lean",
+          "sha256": "59e395f02fc20cfe94e76ce07f1bfd38f27ff1b2f39727fe984af6a127c1c7f4"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
+          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleCorrectorData.lean",
+          "sha256": "a439ee7f702a788de064808ab7db694e384a4e091ea9bf301f216f6a075542e8"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleLam.lean",
+          "sha256": "d3bee0e6e0d74f29abee63b16fafdd0f607b245c714ce488cb0fc1198c007e63"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/SaddleProj.lean",
+          "sha256": "a2fb006dbeeb986518451e66710154e65d10f9de509c5de3c9b50c363a6bc841"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/TimeCoeff.lean",
+          "sha256": "dac1ecd4bb8477c11f1e15559e43dc9c4f64f6fd54e28d357a3b2c771ab2c7b2"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WeightPoly.lean",
+          "sha256": "66323ad2d5e3b703e87b9823435c9f8508ea9961cfb7869e8b0b35f449bcfb79"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "thm-TimeCoeffOneDerivatives",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "author decision"
+      },
+      "implementation": {
+        "module": "EyringKramer.Provider.TimeCoeffOneDerivatives",
+        "export": "EyringKramer.Provider.timeCoeff_one_eq_laplaceTerm"
+      },
+      "prefix_sha256": "fc892bebcce8a08bf7e79e8818b696d103482bd717bce5c031f2eb19179b4d8e",
+      "suffix_sha256": "cf0cc788ebfd787f7a1ddb62c93bd6a1b275981d4704077bb7499318d5309ccc",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
     }
   ]
 }
