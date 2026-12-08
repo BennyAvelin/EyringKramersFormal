@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Three wells, one saddle height</title>
+<meta name="description" content="Random walkers in a three-well landscape whose saddles share one height, checked against the network formula for the mean hitting time in EyringKramersFormal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  color-scheme: dark;
+  --ground: #12161b; --panel: #171c22; --line: #2b323b; --ink: #e7e3da; --muted: #98a1ab;
+  --ochre: #e39a45; --olivine: #8fc39c; --slate: #7f9bc4; --rose: #d08b8b; --ref: #8796aa;
+  --body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --s-1: 12px; --s0: 14px; --s1: 16px; --s3: 28px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--body); font-size: var(--s0); line-height: 1.5; }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; height: 100%; padding-block: 16px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.stage { position: relative; min-height: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--ground); }
+.stage > canvas#gl { display: block; width: 100%; height: 100%; }
+.hud { position: absolute; left: 14px; top: 12px; font-family: var(--mono); font-variant-numeric: tabular-nums; pointer-events: none; }
+.hud .t { font-size: var(--s3); font-weight: 500; letter-spacing: -0.01em; }
+.hud .t small { font-size: var(--s0); color: var(--muted); margin-right: 6px; }
+.hud .state { font-size: var(--s-1); color: var(--muted); max-width: 60ch; }
+.legend { position: absolute; left: 14px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--s-1); color: var(--muted); pointer-events: none; max-width: calc(100% - 300px); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.dot.a { background: var(--ochre); box-shadow: 0 0 8px var(--ochre); }
+.dot.b { background: var(--slate); box-shadow: 0 0 8px var(--slate); }
+.dot.c { background: var(--rose); }
+.inset { position: absolute; right: 12px; bottom: 12px; width: 220px; display: grid; gap: 4px; pointer-events: none; }
+.inset canvas { width: 220px; height: 220px; display: block; background: rgba(23, 28, 34, 0.86); border: 1px solid var(--line); border-radius: 4px; }
+.inset span { font-size: 11px; color: var(--muted); text-align: right; }
+.nogl { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--muted); }
+.panel { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; padding-inline: 4px; }
+.eyebrow { font-family: var(--mono); font-size: var(--s-1); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0; }
+h1 { font-stretch: 118%; font-weight: 680; font-size: var(--s3); line-height: 1.08; margin: 4px 0 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; max-width: 62ch; }
+a { color: var(--olivine); }
+.controls { display: grid; gap: 14px; }
+.row { display: grid; gap: 6px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.row label, .label { font-size: var(--s-1); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; align-items: baseline; }
+.row output { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: var(--s0); color: var(--ink); text-transform: none; letter-spacing: 0; }
+.keep { text-transform: none; letter-spacing: 0; }
+input[type=range] { width: 100%; accent-color: var(--ochre); }
+select { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; font: inherit; }
+.buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+button { font: inherit; font-weight: 600; border-radius: 4px; padding: 8px 14px; cursor: pointer; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+button.primary { background: var(--ochre); border-color: var(--ochre); color: #1a1208; }
+button:hover { filter: brightness(1.08); }
+:focus-visible { outline: 2px solid var(--olivine); outline-offset: 2px; }
+.toggles { display: flex; gap: 14px; flex-wrap: wrap; }
+.toggles label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.toggles input { accent-color: var(--olivine); }
+.look { margin: 0; padding-left: 20px; display: grid; gap: 8px; max-width: 62ch; }
+.look li::marker { color: var(--ochre); font-family: var(--mono); font-weight: 500; }
+.readout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; border-top: 1px solid var(--line); padding-top: 14px; }
+.readout div { display: grid; gap: 2px; }
+.readout .wide { grid-column: 1 / -1; }
+.readout .k { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.readout .v { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: var(--s1); }
+.chartbox { display: grid; gap: 6px; }
+.chartbox canvas { width: 100%; height: 200px; display: block; }
+.note { font-size: var(--s-1); color: var(--muted); line-height: 1.55; }
+.data { font-family: var(--mono); font-size: 11.5px; color: var(--muted); line-height: 1.6; font-variant-numeric: tabular-nums; }
+.data b { color: var(--ink); font-weight: 500; }
+@media (max-width: 760px) {
+  html, body { height: auto; }
+  .app { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .stage { height: 64vh; min-height: 380px; }
+  .panel { overflow: visible; }
+  .inset { width: 150px; }
+  .inset canvas { width: 150px; height: 150px; }
+  .legend { max-width: calc(100% - 180px); }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style></head><body>
+<div class="app">
+  <div class="stage" id="stage">
+    <canvas id="gl" aria-label="The potential as a surface with three wells around a central hill. The parts below the saddle height are tinted by cluster: u ochre, v slate, D rose. Walkers move on the surface."></canvas>
+    <div class="hud" aria-live="polite">
+      <div class="t"><small>s =</small><span id="hudT">0</span></div>
+      <div class="state" id="hudState"></div>
+    </div>
+    <div class="legend"><span><i class="dot a"></i>not yet at the bottom of v</span><span><i class="dot b"></i>has reached the bottom of v</span><span><i class="dot c"></i>target ball B in D</span><span>large dots: followed walkers</span></div>
+    <div class="inset"><canvas id="xs" aria-label="The network of the three clusters: discs show the share of time each walker spends in u and v, rings the exact share, dashed rings the leading network weights."></canvas><span>the network: disc = walk, ring = exact, dashed = w<sub>M</sub></span></div>
+    <div class="nogl" id="nogl" hidden>This view needs WebGL, which this browser has turned off. The simulation, the inset and the charts still run.</div>
+  </div>
+  <aside class="panel">
+    <p class="note"><a href="../#/">← EyringKramersFormal: a visual guide</a></p>
+    <div><p class="eyebrow">2D · three wells, three saddles at one height · the mean time as a network</p><h1>Three wells, one saddle height</h1></div>
+    <p>Walkers start in well u and stop when they reach the ball B at the bottom of well D. All three passes are at the same height H, so a walker can go straight to D or detour through the third well v. The theorem says the mean time is e<sup>(H−h)/ε</sup> times a Green function of a three-vertex network applied to the masses of the wells. The detour adds a route, and the mass of v adds time.</p>
+    <div class="row">
+      <span class="label">What to look for</span>
+      <ol class="look">
+        <li>Walkers rattle around in u for a long time. Escapes are rare and go over one of the two passes out of u. A walker turns slate once it reaches the bottom of v. Set <b>Follow</b> to one walker to read its route between the wells.</li>
+        <li>With v at depth h, the network gives v a third of the time: w<sub>M</sub> = (2/3, 1/3). In the inset the walk's discs settle on the exact rings, just inside the dashed leading values.</li>
+        <li>In this symmetric case t<sub>0</sub>(u) = M<sup>(0)</sup>(u)/g, the value for two wells and one saddle. The extra route through v and the time spent in v cancel exactly.</li>
+        <li>Set <b>Third well</b> to raised. Its minimum is now 0.57 above h, so M<sup>(0)</sup>(v) = 0 and v is only a relay: t<sub>0</sub>(u) drops from 1.225 to 0.829. The share of v falls toward 0, but slowly, since its mass at finite ε is smaller only by about e<sup>−0.57/ε</sup>. The pass from u to D is now the wider one (g<sub>uD</sub> = 0.80 against g<sub>uv</sub> = 0.57), so most walkers go straight to D: about 42% reach the bottom of v on the way, against 50% before.</li>
+        <li>In the chart, the exact mean divided by e<sup>(H−h)/ε</sup> approaches t<sub>0</sub>(u) + t<sub>1</sub>(u)ε as ε → 0, with t<sub>1</sub> from the theorem's weighted formula. For the raised well the higher-order terms are larger, so the gap closes more slowly. Change ε and release again to add walk estimates.</li>
+      </ol>
+    </div>
+    <div class="controls">
+      <div class="row"><label for="well">Third well v</label><select id="well"><option value="0" selected>at depth h (γ = 0)</option><option value="0.4">raised, a relay only (γ = 0.4)</option></select></div>
+      <div class="row"><label for="eps"><span>Noise <span class="keep">ε</span></span> <output id="epsOut" for="eps">–</output></label><input id="eps" type="range" min="0.16" max="0.32" step="0.02" value="0.24"></div>
+      <div class="row"><label for="count">Walkers</label><select id="count"><option value="500">500</option><option value="1000" selected>1,000</option><option value="2000">2,000</option><option value="4000">4,000</option></select></div>
+      <div class="row"><label for="follow">Follow</label><select id="follow"><option value="12" selected>12 walkers, highlighted</option><option value="1">one walker, with its route</option><option value="0">none, the crowd only</option></select></div>
+      <div class="row"><label for="pace">Speed <output id="paceOut" for="pace">–</output></label><input id="pace" type="range" min="1" max="10" step="1" value="4"></div>
+      <div class="buttons"><button id="release" class="primary" type="button">Release again</button><button id="play" type="button">Pause</button></div>
+      <div class="toggles"><label><input id="showTrails" type="checkbox" checked> Trails</label><label><input id="rotate" type="checkbox" checked> Rotate</label></div>
+    </div>
+    <div class="readout">
+      <div class="wide"><span class="k">Mean time <span class="keep">E τ<sub>B</sub></span>: walk · exact</span><span class="v" id="rT">–</span></div>
+      <div class="wide"><span class="k">Network <span class="keep">e<sup>(H−h)/ε</sup>(t<sub>0</sub> + t<sub>1</sub>ε)</span> · exact / network</span><span class="v" id="rN">–</span></div>
+      <div><span class="k">Time in u: walk · exact · <span class="keep">w<sub>M</sub></span></span><span class="v" id="rU">–</span></div>
+      <div><span class="k">Time in v: walk · exact · <span class="keep">w<sub>M</sub></span></span><span class="v" id="rV">–</span></div>
+      <div class="wide"><span class="k">Reached the bottom of v before B: walk · exact · <span class="keep">g<sub>uv</sub>/(g<sub>uv</sub> + g<sub>uD</sub>)</span></span><span class="v" id="rP">–</span></div>
+    </div>
+    <div class="chartbox">
+      <span class="label"><span>Mean time over <span class="keep">e<sup>(H−h)/ε</sup></span>, against <span class="keep">ε</span></span></span>
+      <canvas id="chartA" aria-label="The normalized mean time against the noise, exact curves for both settings, the two-term network expansions dashed, and walk estimates as dots with error bars."></canvas>
+      <p class="note">Solid: exact on the walkers' lattice, olivine for the current setting and rose for the other. Dashed: t<sub>0</sub>(u) + t<sub>1</sub>(u)ε from the theorem. Dots: finished walk runs with ±2 standard errors (ochre for v at depth h, slate for v raised); the hollow dot is the current run so far.</p>
+    </div>
+    <div class="row">
+      <span class="label">The network for this setting</span>
+      <div class="data" id="netData">–</div>
+    </div>
+    <p class="note"><b>Source.</b> <a href="https://github.com/BennyAvelin/EyringKramersFormal/blob/05f2353/EyringKramer/Frozen/Thm/Multiwell/NetworkMeanTimeExpansion.lean" target="_blank" rel="noopener"><code>networkMeanTime_expansion</code></a> in EyringKramersFormal. Uniformly on compact subsets of the starting cluster u, T<sub>ε</sub>(x)/e<sup>(H−h)/ε</sup> = Σ<sub>n≤N</sub> t<sub>n</sub>(u)ε<sup>n</sup> + O(ε<sup>N+1</sup>). Here t<sub>0</sub> = 𝖦<sub>0</sub>M<sup>(0)</sup> is the inverse of the grounded Laplacian with edge weights g<sub>z</sub> = λ<sub>z</sub>/√|det D²U(z)| (in two dimensions), applied to the leading masses M<sup>(0)</sup>(v) = Σ 2π/√det D²U(m) over the minima of v at height h. The first correction is t<sub>1</sub>(u)/t<sub>0</sub>(u) = Σ<sub>v</sub> w<sub>M</sub>(v) a<sub>1</sub>(v) − Σ<sub>z</sub> w<sub>E</sub>(z) b<sub>1</sub>(z), with a<sub>1</sub>, b<sub>1</sub> from <a href="https://github.com/BennyAvelin/EyringKramersFormal/blob/05f2353/EyringKramer/Frozen/Thm/Multiwell/FirstLocalCoefficients.lean" target="_blank" rel="noopener"><code>first_local_coefficients</code></a>; <a href="https://github.com/BennyAvelin/EyringKramersFormal/blob/05f2353/EyringKramer/Frozen/Thm/Multiwell/MeanTimeNetwork.lean" target="_blank" rel="noopener"><code>meanTime_network</code></a> is the exact network formula behind it. The potential is our own example: U = (|x|² − 1)² − β Re(x<sub>1</sub> + i x<sub>2</sub>)³ + γ q(x). The term q is a polynomial times a Gaussian that vanishes to second order at the three saddles of the first two terms, so they stay critical at one height H. β is tuned so that H − h = 1. U has seven critical points, all nondegenerate. This page checks the theorem numerically; it does not reproduce its proof.</p>
+    <p class="note"><b>Walk.</b> Continuous-time jumps on a square lattice of spacing 0.05 in the box [−1.9, 1.9]², reflecting at its sides. The rate to each neighbour y is (ε/0.05²) e<sup>−(U(y)−U(x))/(2ε)</sup>, so the chain is reversible for e<sup>−U/ε</sup> and its generator tends to εΔ − ∇U·∇. Holding times are exponential. Walkers start at the lattice site nearest the minimum of u, and B is the ball of radius 0.3 about the minimum of D. Each cluster is the set of sites with U &lt; H in its sector between saddle directions. "Exact" means this lattice: the mean time and the time in each cluster solve −L T = f with T = 0 on B, by a banded solve. Against the continuum (Richardson in the spacing) the lattice mean is off by at most 0.21% for ε ≥ 0.15, and by 0.49% at ε = 0.06. The network values use derivatives of U up to fourth order, by finite differences with Richardson extrapolation. Displayed walkers are shifted by less than half a cell, for visibility. Followed walkers and their trails are drawn smoothed, in radius and angle, over a window of process time: 0.04 within 0.35 of a saddle, growing by half the time since the walker last passed a saddle, up to twice the clock step (between 0.3 and 1). The fast rattling inside a well averages out, and every hop between wells keeps its true route; the crowd and all statistics use the unsmoothed walk. The clock s is the process time, run faster as the run goes on.</p>
+  </aside>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(() => {
+  'use strict';
+  const css = getComputedStyle(document.documentElement);
+  const tok = (n) => css.getPropertyValue(n).trim();
+  const $ = (id) => document.getElementById(id);
+
+  // ---- model: three wells on a ring, saddles at a common height, the network formula, a reversible lattice walk (no DOM) ----
+  // U = (r^2 - 1)^2 - beta Re(z^3) + gamma q / q(m_v), with q = (x . e_v) exp(-|x|^2 / SIG^2) prod_k |x - z_k|^2.
+  // q vanishes to second order at the three saddles z_k of the first two terms, so they stay critical at one height H.
+  // beta is chosen so that the barrier H - h equals DELTA for every gamma.
+  const DELTA = 1, SIG = 1.2, ANG = [0, 2 * Math.PI / 3, 4 * Math.PI / 3];   // wells u, v, D
+  const EV = [Math.cos(ANG[1]), Math.sin(ANG[1])];
+  function newton(f, x, y) {   // f(x, y) -> [gx, gy, hxx, hxy, hyy]
+    for (let i = 0; i < 80; i++) {
+      const [gx, gy, a, b, c] = f(x, y), det = a * c - b * b, dx = (c * gx - b * gy) / det, dy = (a * gy - b * gx) / det;
+      x -= dx; y -= dy; if (Math.abs(dx) + Math.abs(dy) < 1e-14) break;
+    }
+    return [x, y];
+  }
+  // the ring part: value, gradient, Hessian, exact
+  const ring = (beta) => (x, y) => { const r2 = x * x + y * y; return (r2 - 1) ** 2 - beta * (x * x * x - 3 * x * y * y); };
+  const ringJet = (beta) => (x, y) => {
+    const r2 = x * x + y * y;
+    return [4 * (r2 - 1) * x - 3 * beta * (x * x - y * y), 4 * (r2 - 1) * y + 6 * beta * x * y,
+      4 * (r2 - 1) + 8 * x * x - 6 * beta * x, 8 * x * y + 6 * beta * y, 4 * (r2 - 1) + 8 * y * y + 6 * beta * x];
+  };
+  // a jet by central differences (used only for q, which has no simple closed form)
+  function fdJet(F, x, y, e = 1e-4) {
+    const f0 = F(x, y), fx1 = F(x + e, y), fx2 = F(x - e, y), fy1 = F(x, y + e), fy2 = F(x, y - e);
+    return [(fx1 - fx2) / (2 * e), (fy1 - fy2) / (2 * e), (fx1 - 2 * f0 + fx2) / (e * e),
+      (F(x + e, y + e) - F(x + e, y - e) - F(x - e, y + e) + F(x - e, y - e)) / (4 * e * e), (fy1 - 2 * f0 + fy2) / (e * e)];
+  }
+  function ringSaddles(beta) { return [0, 1, 2].map((k) => newton(ringJet(beta), 0.83 * Math.cos(Math.PI / 3 + 2 * Math.PI * k / 3), 0.83 * Math.sin(Math.PI / 3 + 2 * Math.PI * k / 3))); }
+  function buildU(beta, gamma) {
+    const R = ring(beta), Z = ringSaddles(beta);
+    const q = (x, y) => { let P = 1; for (const z of Z) P *= (x - z[0]) ** 2 + (y - z[1]) ** 2; return (x * EV[0] + y * EV[1]) * Math.exp(-(x * x + y * y) / (SIG * SIG)) * P; };
+    const mv = newton(ringJet(beta), 1.2 * EV[0], 1.2 * EV[1]), qn = q(mv[0], mv[1]);
+    const U = gamma === 0 ? R : (x, y) => R(x, y) + gamma * q(x, y) / qn;
+    const RJ = ringJet(beta), jet = gamma === 0 ? RJ : (x, y) => { const a = RJ(x, y), b = fdJet(q, x, y); return a.map((v, i) => v + gamma * b[i] / qn); };
+    const mins = ANG.map((t) => newton(jet, 1.2 * Math.cos(t), 1.2 * Math.sin(t)));
+    return { beta, gamma, U, jet, Z, mins, H: U(Z[0][0], Z[0][1]), h: U(mins[0][0], mins[0][1]) };
+  }
+  // beta with barrier H - h = DELTA, by the secant method
+  function makePotential(gamma) {
+    const gap = (b) => { const P = buildU(b, gamma); return P.H - P.h - DELTA; };
+    let b0 = 0.4, b1 = 0.5, f0 = gap(b0), f1 = gap(b1);
+    for (let i = 0; i < 40 && Math.abs(f1) > 1e-13; i++) { const b2 = b1 - f1 * (b1 - b0) / (f1 - f0); b0 = b1; f0 = f1; b1 = b2; f1 = gap(b1); }
+    return buildU(b1, gamma);
+  }
+  // third and fourth derivatives by central differences of the exact Hessian part, with Richardson extrapolation
+  function derivs(P, x, y) {
+    const T = (e) => {
+      const H = (a, b) => { const j = P.jet(a, b); return [[j[2], j[3]], [j[3], j[4]]]; };
+      const D3 = [[[0, 0], [0, 0]], [[0, 0], [0, 0]]], D4 = [[[[0, 0], [0, 0]], [[0, 0], [0, 0]]], [[[0, 0], [0, 0]], [[0, 0], [0, 0]]]];
+      const sh = [[e, 0], [0, e]];
+      for (let k = 0; k < 2; k++) {
+        const Hp = H(x + sh[k][0], y + sh[k][1]), Hm = H(x - sh[k][0], y - sh[k][1]);
+        for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) D3[i][j][k] = (Hp[i][j] - Hm[i][j]) / (2 * e);
+        for (let l = 0; l < 2; l++) {
+          const s = [sh[k][0] + sh[l][0], sh[k][1] + sh[l][1]], t = [sh[k][0] - sh[l][0], sh[k][1] - sh[l][1]];
+          const Hpp = H(x + s[0], y + s[1]), Hmm = H(x - s[0], y - s[1]), Hpm = H(x + t[0], y + t[1]), Hmp = H(x - t[0], y - t[1]);
+          for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) D4[i][j][k][l] = (Hpp[i][j] - Hpm[i][j] - Hmp[i][j] + Hmm[i][j]) / (4 * e * e);
+        }
+      }
+      return [D3, D4];
+    };
+    const [a3, a4] = T(0.02), [b3, b4] = T(0.01), rich = (A, B) => (Array.isArray(A) ? A.map((v, i) => rich(v, B[i])) : (4 * B - A) / 3);
+    return [rich(a3, b3), rich(a4, b4)];
+  }
+  // G(x; C) = E[P3^2 / 2 - P4] for Y ~ N(0, C), as in the first-coefficient formula
+  function gaussG(D3, D4, C) {
+    const n = 2, t = [0, 0]; let s1 = 0, s2 = 0, s3 = 0;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) for (let k = 0; k < n; k++) t[i] += D3[i][j][k] * C[j][k];
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) s1 += t[i] * C[i][j] * t[j];
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) for (let k = 0; k < n; k++) for (let l = 0; l < n; l++) for (let m = 0; m < n; m++) for (let o = 0; o < n; o++) s2 += D3[i][j][k] * D3[l][m][o] * C[i][l] * C[j][m] * C[k][o];
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) for (let k = 0; k < n; k++) for (let l = 0; l < n; l++) s3 += D4[i][j][k][l] * C[i][j] * C[k][l];
+    return s1 / 8 + s2 / 12 - s3 / 8;
+  }
+  function eig2(a, b, c) {   // symmetric [[a, b], [b, c]]: eigenvalues ascending, unit eigenvectors
+    const m = (a + c) / 2, r = Math.hypot((a - c) / 2, b), l1 = m - r, l2 = m + r;
+    let v = Math.abs(b) > 1e-14 ? [b, l1 - a] : a <= c ? [1, 0] : [0, 1]; const nv = Math.hypot(v[0], v[1]); v = [v[0] / nv, v[1] / nv];
+    return { l: [l1, l2], v: [v, [-v[1], v[0]]] };
+  }
+  // local data: mass M0 and a1 at a minimum; conductance g0 and b1 at a saddle
+  function minimumData(P, m) {
+    const j = P.jet(m[0], m[1]), det = j[2] * j[4] - j[3] * j[3], C = [[j[4] / det, -j[3] / det], [-j[3] / det, j[2] / det]], [D3, D4] = derivs(P, m[0], m[1]);
+    return { M0: 2 * Math.PI / Math.sqrt(det), a1: gaussG(D3, D4, C), hess: [j[2], j[3], j[4]] };
+  }
+  function saddleData(P, z) {
+    const j = P.jet(z[0], z[1]), E = eig2(j[2], j[3], j[4]), lam = -E.l[0], nu = E.l[1], e0 = E.v[0], e1 = E.v[1], [D3, D4] = derivs(P, z[0], z[1]);
+    // S = |D^2 U(z)| in the eigenbasis; C = S^{-1}
+    const C = [[0, 0], [0, 0]], vs = [e0, e1], nus = [lam, nu];
+    for (let k = 0; k < 2; k++) for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) C[a][b] += vs[k][a] * vs[k][b] / nus[k];
+    // M_ij = (1/2) D^3U(z)[e0, v_i, v_j]; R_z = s0^2/lam + sum 2 M_ii^2/(nu_i^2 (lam + 2 nu_i)) + sum_{i<j} 4 M_ij^2/(nu_i nu_j (lam + nu_i + nu_j))
+    const D3e = (u, v, w) => { let s = 0; for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) for (let c = 0; c < 2; c++) s += D3[a][b][c] * u[a] * v[b] * w[c]; return s; };
+    const Mij = (i, k) => 0.5 * D3e(e0, vs[i], vs[k]);
+    const s0 = Mij(0, 0) / lam + Mij(1, 1) / nu;
+    const Rz = s0 * s0 / lam + 2 * Mij(0, 0) ** 2 / (lam * lam * (lam + 2 * lam)) + 2 * Mij(1, 1) ** 2 / (nu * nu * (lam + 2 * nu)) + 4 * Mij(0, 1) ** 2 / (lam * nu * (lam + lam + nu));
+    return { g0: Math.sqrt(lam / nu), lam, nu, b1: gaussG(D3, D4, C) - Rz, Rz };
+  }
+  // the grounded network on the free vertices {u, v}; edges uv, vD, uD are the saddles Z[0], Z[1], Z[2]
+  const EDGES = [[0, 1], [1, 2], [0, 2]];
+  function grounded(w) {   // form sum_e w_e (grad_e f)^2 with f = 0 at D (vertex 2)
+    const A = [[0, 0], [0, 0]];
+    EDGES.forEach(([a, b], e) => { A[a][a] += w[e]; if (b < 2) { A[b][b] += w[e]; A[a][b] -= w[e]; A[b][a] -= w[e]; } });
+    return A;
+  }
+  const solve2 = (A, r) => { const d = A[0][0] * A[1][1] - A[0][1] * A[1][0]; return [(A[1][1] * r[0] - A[0][1] * r[1]) / d, (A[0][0] * r[1] - A[1][0] * r[0]) / d]; };
+  function network(P) {
+    const mu = minimumData(P, P.mins[0]), mv = minimumData(P, P.mins[1]), sad = P.Z.map((z) => saddleData(P, z));
+    const atH = Math.abs(P.U(P.mins[1][0], P.mins[1][1]) - P.h) < 1e-9;   // does v carry leading mass
+    const M0 = [mu.M0, atH ? mv.M0 : 0], M1 = [mu.M0 * mu.a1, atH ? mv.M0 * mv.a1 : 0];
+    const g0 = sad.map((s) => s.g0), C0 = grounded(g0), C1 = grounded(sad.map((s) => s.g0 * s.b1));
+    const t0 = solve2(C0, M0), Ct = [C1[0][0] * t0[0] + C1[0][1] * t0[1], C1[1][0] * t0[0] + C1[1][1] * t0[1]], t1 = solve2(C0, [M1[0] - Ct[0], M1[1] - Ct[1]]);
+    const Gu = solve2(C0, [1, 0]);   // G0(u, .), by symmetry of C0
+    const wM = [M0[0] * Gu[0] / t0[0], M0[1] * Gu[1] / t0[0]];
+    const ext = (f) => [f[0], f[1], 0], grad = (f, [a, b]) => ext(f)[b] - ext(f)[a];
+    const wE = EDGES.map((ed, e) => g0[e] * grad(Gu, ed) * grad(t0, ed) / t0[0]);
+    return { mu, mv, sad, atH, M0, M1, g0, t0, t1, Gu, wM, wE, a1: [mu.a1, atH ? mv.a1 : 0], b1: sad.map((s) => s.b1) };
+  }
+
+  // cluster label of a point: 0, 1, 2 for u, v, D where U < H (the sectors between the saddle rays), -1 elsewhere, 3 in the target ball B
+  const RB = 0.3, mod2pi = (t) => ((t % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+  function clusterOf(P, x, y, u = P.U(x, y)) {
+    if (Math.hypot(x - P.mins[2][0], y - P.mins[2][1]) <= RB) return 3;
+    if (u >= P.H) return -1;
+    const a = Math.atan2(y, x), z = P.Z.map((q) => Math.atan2(q[1], q[0]));
+    return mod2pi(a - z[2]) < mod2pi(z[0] - z[2]) ? 0 : mod2pi(a - z[0]) < mod2pi(z[1] - z[0]) ? 1 : 2;
+  }
+  // ---- the lattice: sites of spacing DL in the box [-BOX, BOX]^2, reflecting at its sides ----
+  // rate x -> y between neighbours: (eps / DL^2) exp(-(U(y) - U(x)) / (2 eps)), reversible for exp(-U / eps)
+  const BOX = 1.9;
+  function makeLattice(P, eps, DL) {
+    const n = Math.round(2 * BOX / DL) + 1, N = n * n, X = (i) => -BOX + i * DL, Uv = new Float64Array(N), lab = new Int8Array(N);
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+      const s = j * n + i, x = X(i), y = X(j); Uv[s] = P.U(x, y);
+      // cluster label 0, 1, 2 for u, v, D where U < H (the sectors between saddle rays), -1 elsewhere; 3 marks the target ball B
+      lab[s] = clusterOf(P, x, y, Uv[s]);
+    }
+    const k0 = eps / (DL * DL), rE = new Float64Array(N), rW = new Float64Array(N), rN = new Float64Array(N), rS = new Float64Array(N), Q = new Float64Array(N);
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+      const s = j * n + i, f = (t) => k0 * Math.exp(-(Uv[t] - Uv[s]) / (2 * eps));
+      if (i + 1 < n) rE[s] = f(s + 1); if (i > 0) rW[s] = f(s - 1); if (j + 1 < n) rN[s] = f(s + n); if (j > 0) rS[s] = f(s - n);
+      Q[s] = rE[s] + rW[s] + rN[s] + rS[s];
+    }
+    const near = (p) => Math.round((p[1] + BOX) / DL) * n + Math.round((p[0] + BOX) / DL);
+    // the bottom of v: the ball of radius RB about its minimum, the same size as B
+    const av = new Uint8Array(N); for (let s = 0; s < N; s++) av[s] = Math.hypot(X(s % n) - P.mins[1][0], X((s / n) | 0) - P.mins[1][1]) <= RB ? 1 : 0;
+    return { n, N, DL, eps, X, U: Uv, lab, av, rE, rW, rN, rS, Q, start: near(P.mins[0]) };
+  }
+  // exact expected occupation: solve -L T = f off B, T = 0 on B, for several right-hand sides at once (banded LU, no pivoting: the matrix is diagonally dominant)
+  function latticeSolve(L, rhsList) {
+    const { n, N } = L, b = n, wd = 2 * b + 1, A = new Float64Array(N * wd), R = rhsList.map((f) => Float64Array.from(f));
+    const set = (r, c, v) => { A[r * wd + c - r + b] += v; };
+    for (let s = 0; s < N; s++) {
+      if (L.lab[s] === 3) { set(s, s, 1); for (const f of R) f[s] = 0; continue; }
+      set(s, s, L.Q[s]);
+      const nb = [[s + 1, L.rE[s]], [s - 1, L.rW[s]], [s + n, L.rN[s]], [s - n, L.rS[s]]];
+      for (const [t, r] of nb) if (r > 0 && L.lab[t] !== 3) set(s, t, -r);
+    }
+    for (let k = 0; k < N; k++) {
+      const piv = A[k * wd + b];
+      for (let r = k + 1; r <= Math.min(N - 1, k + b); r++) {
+        const f = A[r * wd + k - r + b] / piv; if (f === 0) continue;
+        for (let c = k; c <= Math.min(N - 1, k + b); c++) A[r * wd + c - r + b] -= f * A[k * wd + c - k + b];
+        for (const v of R) v[r] -= f * v[k];
+      }
+    }
+    for (const v of R) for (let k = N - 1; k >= 0; k--) { let s = v[k]; for (let c = k + 1; c <= Math.min(N - 1, k + b); c++) s -= A[k * wd + c - k + b] * v[c]; v[k] = s / A[k * wd + b]; }
+    return R;
+  }
+  // mean hitting time of B and the time spent in each cluster, from the start site
+  function latticeExact(L) {
+    const one = new Float64Array(L.N).fill(1), ind = [0, 1, 2].map((c) => Float64Array.from(L.lab, (v) => (v === c ? 1 : 0)));
+    const [T, Tu, Tv, TD] = latticeSolve(L, [one, ...ind]), s = L.start;
+    return { T: T[s], share: [Tu[s] / T[s], Tv[s] / T[s], TD[s] / T[s]], field: T, pv: enterV(L)[s] };
+  }
+  // the probability of reaching the bottom of v (the ball A_v) before B: h = 1 on A_v, 0 on B, -L h = 0 elsewhere.
+  // With h = 1_{A_v} + w, w = 0 on A_v and B solves -L w = f, f(x) = sum of the rates from x into A_v.
+  function enterV(L) {
+    const n = L.n, L2 = { ...L, lab: Int8Array.from(L.lab, (c, s) => (L.av[s] ? 3 : c)) }, f = new Float64Array(L.N), inV = (t) => L.av[t] === 1;
+    for (let s = 0; s < L.N; s++) {
+      if (L2.lab[s] === 3) continue;
+      if (L.rE[s] && inV(s + 1)) f[s] += L.rE[s]; if (L.rW[s] && inV(s - 1)) f[s] += L.rW[s];
+      if (L.rN[s] && inV(s + n)) f[s] += L.rN[s]; if (L.rS[s] && inV(s - n)) f[s] += L.rS[s];
+    }
+    const [w] = latticeSolve(L2, [f]);
+    for (let s = 0; s < L.N; s++) if (inV(s)) w[s] = 1;
+    return w;
+  }
+  // everything that depends on the parameters p = { gamma, eps }; the potential and the network are cached per gamma
+  const DL = 0.05, potCache = new Map();
+  function setting(p) {
+    if (!potCache.has(p.gamma)) { const P = makePotential(p.gamma); potCache.set(p.gamma, { P, Nw: network(P) }); }
+    const { P, Nw } = potCache.get(p.gamma), L = makeLattice(P, p.eps, DL);
+    return { P, Nw, L, E: latticeExact(L) };
+  }
+  // the walk: a continuous-time jump process on the lattice, with exponential holding times, from the start site
+  function makeWalk(M, p) {
+    const L = p.set.L;
+    return { N: M, ptr: 0, nAlive: M, L, site: new Int32Array(M).fill(L.start), s: new Float64Array(M), alive: new Uint8Array(M).fill(1), track: new Uint8Array(M),
+      seen: new Uint8Array(M), tc: new Float64Array(3 * M), done: 0, doneSeen: 0, sum: new Float64Array(8) };   // sum: T, T^2, Tu, Tv, Tu^2, Tv^2, T Tu, T Tv
+  }
+  function advance(W, S, p, stop, rec) {
+    const L = W.L, n = L.n, lab = L.lab, Q = L.Q, rE = L.rE, rW = L.rW, rN = L.rN;
+    for (; W.ptr < W.N; W.ptr++) {
+      const k = W.ptr;
+      if (stop && (k & 15) === 0 && stop()) return false;
+      if (!W.alive[k]) continue;
+      let i = W.site[k], s = W.s[k];
+      while (s < S) {
+        const hold = -Math.log(1 - Math.random()) / Q[i], c = lab[i];
+        if (c >= 0 && c < 3) W.tc[3 * k + c] += hold;
+        s += hold;
+        let v = Math.random() * Q[i];
+        if ((v -= rE[i]) < 0) i += 1; else if ((v -= rW[i]) < 0) i -= 1; else if ((v -= rN[i]) < 0) i += n; else i -= n;
+        if (L.av[i]) W.seen[k] = 1;
+        if (lab[i] === 3) {
+          const tu = W.tc[3 * k], tv = W.tc[3 * k + 1], sm = W.sum;
+          sm[0] += s; sm[1] += s * s; sm[2] += tu; sm[3] += tv; sm[4] += tu * tu; sm[5] += tv * tv; sm[6] += s * tu; sm[7] += s * tv;
+          W.done++; W.doneSeen += W.seen[k]; W.alive[k] = 0; W.nAlive--;
+          if (rec && W.track[k]) rec(k, s, true, L.X(i % n), L.X((i / n) | 0));
+          break;
+        }
+        if (rec && W.track[k]) rec(k, s, false, L.X(i % n), L.X((i / n) | 0));
+      }
+      W.site[k] = i; W.s[k] = s;
+    }
+    W.ptr = 0;
+    return true;
+  }
+  // estimates from the finished walkers: mean time and the time shares of u and v (ratio of means), with standard errors
+  function estimates(W) {
+    const n = W.done, sm = W.sum;
+    if (n < 2) return null;
+    const mT = sm[0] / n, vT = Math.max(0, sm[1] / n - mT * mT) * n / (n - 1), pv = W.doneSeen / n,
+      out = { n, T: mT, seT: Math.sqrt(vT / n), share: [], seShare: [], pv, sePv: Math.sqrt(pv * (1 - pv) / n) };
+    for (const c of [0, 1]) {
+      const mC = sm[2 + c] / n, r = mC / mT, vC = sm[4 + c] / n - mC * mC, cov = sm[6 + c] / n - mT * mC;
+      const vr = Math.max(0, vC - 2 * r * cov + r * r * (sm[1] / n - mT * mT)) * n / (n - 1);
+      out.share.push(r); out.seShare.push(Math.sqrt(vr / n) / mT);
+    }
+    return out;
+  }
+  // the exact lattice mean over e^{(H - h)/eps} on a grid of eps, for both settings; verify_multiwell.js recomputes it
+  const EPS_GRID = [0.06,0.08,0.1,0.12,0.14,0.16,0.18,0.2,0.22,0.24,0.26,0.28,0.3,0.32];
+  const CURVE = {"0":[1.236758,1.24408,1.250884,1.258221,1.267012,1.277778,1.29061,1.305278,1.321378,1.338444,1.356018,1.373693,1.391127,1.408045],"0.4":[0.84887,0.857386,0.867357,0.879636,0.894782,0.912924,0.933804,0.956923,0.981678,1.007459,1.033705,1.059937,1.085764,1.110875]};
+
+  // ---- view ----
+
+  const ZS = 0.36, UCAP = 1.6, fmt = (v, d = 3) => (Number.isFinite(v) ? v.toFixed(d) : '–');
+  let P = null, Nw = null, LAT = null, EX = null, surf = null, marks = null, builtGamma = null, JX = null, JY = null;
+  const RUNS = [];
+  const readParams = () => ({ gamma: +$('well').value, eps: +$('eps').value });
+  const walkerAt = (k) => { const sl = slotOf ? slotOf[k] : -1; if (sl >= 0) return [SM.x[sl], SM.y[sl]]; const i = W.site[k], n = LAT.n; return [LAT.X(i % n) + JX[k], LAT.X((i / n) | 0) + JY[k]]; };
+  const height = (x, y) => ZS * (Math.min(P.U(x, y), P.h + UCAP) - P.h);
+  const toWorld = (x, y) => [x, height(x, y) + 0.035, -y];
+  const baseStep = () => Math.max(0.02, 0.015 * S);
+  const hex = (h) => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255];
+  function buildScene(sc) {
+    surf = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }));
+    surf.renderOrder = 0; sc.add(surf);
+    marks = new THREE.Group(); sc.add(marks);
+    controls.target.set(0, 0.05, 0);
+  }
+  function label(text, color) {
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const g = c.getContext('2d'); g.font = '700 42px ' + tok('--body'); g.shadowColor = 'rgba(0,0,0,0.9)'; g.shadowBlur = 8; g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 32, 34);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthTest: false }));
+    s.scale.set(0.22, 0.22, 1); return s;
+  }
+  function onRelease() {
+    LAT = p.set.L; EX = p.set.E; P = p.set.P; Nw = p.set.Nw;
+    JX = new Float32Array(W.N); JY = new Float32Array(W.N);
+    for (let k = 0; k < W.N; k++) { JX[k] = (Math.random() - 0.5) * 0.8 * LAT.DL; JY[k] = (Math.random() - 0.5) * 0.8 * LAT.DL; }
+    showNetwork();
+    if (!renderer || builtGamma === p.gamma) return;
+    builtGamma = p.gamma;
+    const G = 220, A = 1.72, pos = [], col = [], idx = [], inside = (i, j) => Math.hypot(-A + 2 * A * i / G, -A + 2 * A * j / G) <= A;
+    const base = hex(tok('--panel')), hi = hex(tok('--ref')), tint = [hex(tok('--ochre')), hex(tok('--slate')), hex(tok('--rose'))], ball = hex(tok('--rose'));
+    for (let j = 0; j <= G; j++) for (let i = 0; i <= G; i++) {
+      const x = -A + 2 * A * i / G, y = -A + 2 * A * j / G, u = P.U(x, y), c = clusterOf(P, x, y, u);
+      pos.push(x, height(x, y), -y);
+      let C;
+      if (c === 3) C = ball.map((v) => 0.75 * v);
+      else if (c >= 0) { const f = 0.3 + 0.45 * Math.min(1, (P.H - u) / (P.H - P.h)); C = base.map((b, q) => b + f * (tint[c][q] - b)); }
+      else { const f = 0.12 + 0.35 * Math.min(1, (u - P.H) / UCAP); C = base.map((b, q) => b + f * (hi[q] - b)); }
+      col.push(...C);
+    }
+    for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) { if (!(inside(i, j) && inside(i + 1, j) && inside(i, j + 1) && inside(i + 1, j + 1))) continue; const a = j * (G + 1) + i, b = a + G + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+    const g3 = new THREE.BufferGeometry(); g3.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g3.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g3.setIndex(idx);
+    surf.geometry.dispose(); surf.geometry = g3;
+    while (marks.children.length) marks.remove(marks.children[0]);
+    ['u', 'v', 'D'].forEach((t, k) => { const m = P.mins[k], s = label(t, tok(['--ochre', '--slate', '--rose'][k])); s.position.set(m[0] * 1.15, height(m[0], m[1]) + 0.32, -m[1] * 1.15); marks.add(s); });
+    const sg = new THREE.SphereGeometry(0.025, 12, 8), sm = new THREE.MeshBasicMaterial({ color: new THREE.Color(tok('--olivine')) });
+    for (const z of P.Z) { const o = new THREE.Mesh(sg, sm); o.position.set(z[0], height(z[0], z[1]) + 0.02, -z[1]); marks.add(o); }
+  }
+  function showNetwork() {
+    const f = (a, d = 3) => a.map((v) => fmt(v, d)).join(', '), h = P.H - P.h;
+    $('netData').innerHTML =
+      'β = ' + fmt(P.beta, 4) + ', H − h = ' + fmt(h, 3) + ', U(m<sub>v</sub>) − h = ' + fmt(P.U(P.mins[1][0], P.mins[1][1]) - P.h, 3) + '<br>' +
+      'g<sub>z</sub> (uv, vD, uD) = <b>' + f(Nw.g0) + '</b><br>' +
+      'M<sup>(0)</sup> (u, v) = <b>' + f(Nw.M0) + '</b><br>' +
+      't<sub>0</sub>(u) = <b>' + fmt(Nw.t0[0]) + '</b>, t<sub>1</sub>(u) = <b>' + fmt(Nw.t1[0]) + '</b><br>' +
+      'w<sub>M</sub> (u, v) = ' + f(Nw.wM) + '; a<sub>1</sub> (u, v) = ' + f(Nw.a1) + '<br>' +
+      'w<sub>E</sub> (uv, vD, uD) = ' + f(Nw.wE) + '; b<sub>1</sub> = ' + f(Nw.b1);
+  }
+  function updateReadout() {
+    const e = estimates(W), so = W.nAlive ? ' so far' : '', net = Math.exp(DELTA / p.eps) * (Nw.t0[0] + Nw.t1[0] * p.eps);
+    $('rT').textContent = (e ? fmt(e.T, 1) + ' ± ' + fmt(e.seT, 1) : '–') + ' · ' + fmt(EX.T, 1) + so;
+    $('rN').textContent = fmt(net, 1) + ' · ' + fmt(EX.T / net, 4);
+    $('rU').textContent = (e ? fmt(e.share[0]) : '–') + ' · ' + fmt(EX.share[0]) + ' · ' + fmt(Nw.wM[0]);
+    $('rP').textContent = (e ? fmt(e.pv) + ' ± ' + fmt(e.sePv) : '–') + ' · ' + fmt(EX.pv) + ' · ' + fmt(Nw.g0[0] / (Nw.g0[0] + Nw.g0[2]));
+    $('rV').textContent = (e ? fmt(e.share[1]) : '–') + ' · ' + fmt(EX.share[1]) + ' · ' + fmt(Nw.wM[1]);
+  }
+  function drawCharts() {
+    const c = prep($('chartA')); if (!c || !W || !Nw) return;
+    const { g, Wd, H } = c, X = [0.05, 0.33], Y = [0.78, 1.46];
+    const { px, py } = axes(g, Wd, H, X, Y, [0.1, 0.15, 0.2, 0.25, 0.3], [0.8, 1, 1.2, 1.4], 36, 8, 8, 22, (x) => x.toFixed(2), (y) => y.toFixed(1));
+    const gs = [0, 0.4], other = gs.find((v) => v !== p.gamma);
+    for (const gm of [other, p.gamma]) {
+      const cur = gm === p.gamma, colr = tok(cur ? '--olivine' : '--rose'), cv = CURVE[String(gm)], N0 = potCache.has(gm) ? potCache.get(gm).Nw : null;
+      g.strokeStyle = colr; g.lineWidth = cur ? 1.8 : 1.2; g.globalAlpha = cur ? 1 : 0.7; g.setLineDash([]); g.beginPath();
+      EPS_GRID.forEach((x, i) => { const X1 = px(x), Y1 = py(cv[i]); i ? g.lineTo(X1, Y1) : g.moveTo(X1, Y1); }); g.stroke();
+      if (N0) { g.setLineDash([5, 4]); g.lineWidth = 1.2; g.beginPath(); g.moveTo(px(X[0]), py(N0.t0[0] + N0.t1[0] * X[0])); g.lineTo(px(X[1]), py(N0.t0[0] + N0.t1[0] * X[1])); g.stroke(); g.setLineDash([]); }
+      g.globalAlpha = 1;
+    }
+    for (const r of RUNS) {
+      g.strokeStyle = g.fillStyle = tok(r.gamma === 0 ? '--ochre' : '--slate'); g.lineWidth = 1.2;
+      g.beginPath(); g.moveTo(px(r.eps), py(r.y - 2 * r.se)); g.lineTo(px(r.eps), py(r.y + 2 * r.se)); g.stroke();
+      g.beginPath(); g.arc(px(r.eps), py(r.y), 3, 0, 2 * Math.PI); g.fill();
+    }
+    const e = estimates(W);
+    if (e && W.nAlive) { const sc = Math.exp(-DELTA / p.eps); g.strokeStyle = tok(p.gamma === 0 ? '--ochre' : '--slate'); g.lineWidth = 1.4; g.beginPath(); g.arc(px(p.eps), py(Math.max(Y[0], Math.min(Y[1], e.T * sc))), 4, 0, 2 * Math.PI); g.stroke(); }
+  }
+  function drawInset() {
+    const c = prep($('xs')); if (!c || !W || !Nw) return;
+    const { g, Wd, H } = c, cx = Wd / 2 - 4, cy = H / 2 + 8, R = Wd * 0.29, e = estimates(W);
+    const at = (k) => [cx + R * Math.cos(ANG[k]), cy - R * Math.sin(ANG[k])];
+    const gmax = Math.max(...Nw.g0);
+    EDGES.forEach(([a, b], z) => {
+      const A = at(a), B = at(b);
+      g.strokeStyle = tok('--olivine'); g.globalAlpha = 0.85; g.lineWidth = 1 + 5 * Nw.g0[z] / gmax;
+      g.beginPath(); g.moveTo(...A); g.lineTo(...B); g.stroke(); g.globalAlpha = 1;
+      g.fillStyle = tok('--muted'); g.textAlign = 'center'; g.textBaseline = 'middle';
+      const mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2, ox = mx - cx, oy = my - cy, ol = Math.hypot(ox, oy) || 1;
+      g.fillText(Nw.g0[z].toFixed(2), mx + 15 * ox / ol, my + 15 * oy / ol);
+    });
+    const RMAX = Wd * 0.13, rad = (sh) => RMAX * Math.sqrt(Math.max(0, sh));
+    for (let k = 0; k < 3; k++) {
+      const [x, y] = at(k), colr = tok(['--ochre', '--slate', '--rose'][k]);
+      g.fillStyle = tok('--panel'); g.beginPath(); g.arc(x, y, RMAX + 2, 0, 2 * Math.PI); g.fill();
+      if (k < 2) {
+        if (e) { g.fillStyle = colr; g.globalAlpha = 0.75; g.beginPath(); g.arc(x, y, rad(e.share[k]), 0, 2 * Math.PI); g.fill(); g.globalAlpha = 1; }
+        g.strokeStyle = tok('--olivine'); g.lineWidth = 1.6; g.beginPath(); g.arc(x, y, rad(EX.share[k]), 0, 2 * Math.PI); g.stroke();
+        if (Nw.wM[k] > 0) { g.strokeStyle = tok('--ink'); g.lineWidth = 1; g.setLineDash([3, 3]); g.beginPath(); g.arc(x, y, rad(Nw.wM[k]), 0, 2 * Math.PI); g.stroke(); g.setLineDash([]); }
+      } else { g.fillStyle = colr; g.globalAlpha = 0.6; g.beginPath(); g.arc(x, y, 7, 0, 2 * Math.PI); g.fill(); g.globalAlpha = 1; }
+      g.fillStyle = tok('--ink'); g.font = '600 13px ' + tok('--body'); g.textAlign = 'center'; g.textBaseline = 'middle';
+      const ox = x - cx, oy = y - cy, ol = Math.hypot(ox, oy); g.fillText(['u', 'v', 'D'][k], x + (RMAX + 9) * ox / ol, y + (RMAX + 9) * oy / ol);
+      g.font = '11px ' + tok('--mono');
+    }
+    g.fillStyle = tok('--muted'); g.textAlign = 'left'; g.textBaseline = 'top';
+    g.fillText('g_z on edges, D grounded', 8, 6);
+  }
+  const narrate = () => {
+    if (NTR === 1) return 'followed walker: ' + (route[0].length > 14 ? '… → ' + route[0].slice(-13).join(' → ') : route[0].join(' → ')) + (routeEnd[0] !== null ? ', in B at s = ' + fmtS(routeEnd[0]) : ' …') + ' · ' + W.nAlive + ' of ' + W.N + ' not yet in B';
+    let seen = 0; for (let k = 0; k < W.N; k++) seen += W.seen[k]; return W.nAlive + ' of ' + W.N + ' walkers not yet in B · ' + seen + ' have reached the bottom of v'; };
+
+  let p = null, W = null, S = 0, running = true, finished = false, speed = 1;
+
+  function release() {
+    p = readParams(); p.set = setting(p);
+    W = makeWalk(+$('count').value, p); S = 0; frameNo = 0; recDt = 0; TAU = 0.3; finished = false;
+    onRelease(); resetTrails(); buildWalkerGeometry(); updateReadout(); drawCharts(); setState();
+  }
+  function setState() {
+    $('hudState').textContent = finished ? 'Every walker has reached B. Change a parameter and release again.' : running ? narrate() : 'Paused';
+    $('play').textContent = running && !finished ? 'Pause' : 'Play';
+  }
+  function finishRun() {
+    const e = estimates(W); if (!e) return;
+    const sc = Math.exp(-DELTA / p.eps);
+    RUNS.push({ gamma: p.gamma, eps: p.eps, y: e.T * sc, se: e.seT * sc }); if (RUNS.length > 16) RUNS.shift();
+  }
+
+  // ---- 3D ----
+  const TLEN = 2400, TF = 120;
+  let NTR = 12, route = [], routeEnd = [], followPts = null, TAU = 0.3, SM = { x: [], y: [], s: [] };
+  let renderer = null, scene, camera, controls, walkerPts, trailLines, trl = null, slotOf = null, slotWalker = null, frameNo = 0, recDt = 0;
+  function softDisc() {
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.35, 'rgba(255,255,255,0.8)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+    return new THREE.CanvasTexture(c);
+  }
+  function init3D() {
+    try { renderer = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true }); }
+    catch (e) { renderer = null; $('nogl').hidden = false; return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setClearColor(new THREE.Color(tok('--ground')));
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(40, 1, 0.01, 50);
+    camera.position.set(1.3, 3.4, 3.1);
+    controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true; controls.dampingFactor = 0.08;
+    controls.maxPolarAngle = 1.22; controls.minDistance = 1.5; controls.maxDistance = 9;   // keep the camera above the surface
+    controls.autoRotate = !matchMedia('(prefers-reduced-motion: reduce)').matches; controls.autoRotateSpeed = 0.35;
+    $('rotate').checked = controls.autoRotate;
+    buildScene(scene);
+    walkerPts = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ size: 0.04, map: softDisc(), vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending }));
+    scene.add(walkerPts);
+    followPts = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ size: 0.22, map: softDisc(), vertexColors: true, transparent: true, opacity: 1, depthWrite: false, blending: THREE.AdditiveBlending }));
+    followPts.renderOrder = 2; scene.add(followPts);
+    trailLines = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+    trailLines.renderOrder = 1; walkerPts.renderOrder = 1; scene.add(trailLines);
+    new ResizeObserver(resize).observe($('stage')); resize();
+  }
+  function resize() {
+    if (!renderer) return;
+    const el = $('stage'), wd = el.clientWidth, ht = el.clientHeight;
+    renderer.setSize(wd, ht, false); camera.aspect = wd / Math.max(ht, 1); camera.updateProjectionMatrix();
+  }
+  function buildWalkerGeometry() {
+    if (!renderer) return;
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(W.N * 3), 3));
+    g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(W.N * 3), 3));
+    walkerPts.geometry.dispose(); walkerPts.geometry = g;
+    const f = new THREE.BufferGeometry();
+    f.setAttribute('position', new THREE.BufferAttribute(new Float32Array(12 * 3), 3));
+    f.setAttribute('color', new THREE.BufferAttribute(new Float32Array(12 * 3), 3));
+    followPts.geometry.dispose(); followPts.geometry = f;
+    updateWalkers();
+  }
+  const colorOf = (k) => (W.seen[k] ? COL.b : COL.a);
+  function updateWalkers() {
+    if (!renderer || !W) return;
+    // the crowd is dimmed while walkers are followed; followed walkers are drawn large, on top
+    const pos = walkerPts.geometry.attributes.position.array, col = walkerPts.geometry.attributes.color.array, dim = NTR === 1 ? 0.22 : NTR ? 0.32 : 1;
+    const fp = followPts.geometry.attributes.position.array, fc = followPts.geometry.attributes.color.array;
+    let v = 0, u = 0;
+    for (let k = 0; k < W.N; k++) {
+      if (!W.alive[k]) continue;
+      const q = toWorld(...walkerAt(k)), C = colorOf(k);
+      if (slotOf[k] >= 0) { fp[3 * u] = q[0]; fp[3 * u + 1] = q[1] + 0.01; fp[3 * u + 2] = q[2]; fc[3 * u] = C.r; fc[3 * u + 1] = C.g; fc[3 * u + 2] = C.b; u++; continue; }
+      pos[3 * v] = q[0]; pos[3 * v + 1] = q[1]; pos[3 * v + 2] = q[2]; col[3 * v] = C.r * dim; col[3 * v + 1] = C.g * dim; col[3 * v + 2] = C.b * dim; v++;
+    }
+    walkerPts.geometry.setDrawRange(0, v); followPts.geometry.setDrawRange(0, u);
+    walkerPts.geometry.attributes.position.needsUpdate = true; walkerPts.geometry.attributes.color.needsUpdate = true;
+    followPts.geometry.attributes.position.needsUpdate = true; followPts.geometry.attributes.color.needsUpdate = true;
+  }
+
+  // ---- trails: the walk reports tracked walkers from inside its step loop ----
+  function resetTrails() {
+    NTR = +$('follow').value; route = Array.from({ length: NTR }, () => ['u']); routeEnd = new Array(NTR).fill(null);
+    const x0 = LAT.X(LAT.start % LAT.n), y0 = LAT.X((LAT.start / LAT.n) | 0); SM = { x: new Float64Array(NTR).fill(x0), y: new Float64Array(NTR).fill(y0), s: new Float64Array(NTR), t0: new Float64Array(NTR), r: new Float64Array(NTR).fill(Math.hypot(x0, y0)), th: new Float64Array(NTR).fill(Math.atan2(y0, x0)), c: new Array(NTR).fill('u'), px: new Float64Array(NTR).fill(x0), py: new Float64Array(NTR).fill(y0) };
+    trl = { pos: new Float32Array(NTR * TLEN * 3), fr: new Int32Array(NTR * TLEN), head: new Int32Array(NTR), cnt: new Int32Array(NTR), last: new Float64Array(NTR).fill(-Infinity) };
+    slotOf = new Int32Array(W.N).fill(-1); slotWalker = new Int32Array(NTR);
+    for (let sl = 0; sl < NTR; sl++) { const k = Math.floor((sl + 0.5) * W.N / NTR); slotOf[k] = sl; slotWalker[sl] = k; W.track[k] = 1; }
+    if (!renderer) return;
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(NTR * (TLEN - 1) * 6), 3));
+    g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(NTR * (TLEN - 1) * 6), 3));
+    trailLines.geometry.dispose(); trailLines.geometry = g;
+  }
+  // rec(k, s, exited, ...coords). An exit point is always kept. The walk reports lattice sites; add the walker's display shift.
+  function recordTrail(k, s, exited, x, y) {
+    const sl = slotOf[k];
+    if (sl < 0) return;
+    // the route: the sequence of clusters entered (sites outside every cluster do not count)
+    const c = LAT.lab[Math.round((y + BOX) / LAT.DL) * LAT.n + Math.round((x + BOX) / LAT.DL)], name = ['u', 'v', 'D', 'B'][c];
+    if (name && route[sl][route[sl].length - 1] !== name) route[sl].push(name);
+    if (exited) routeEnd[sl] = s;
+    // followed walkers are drawn smoothed over the process time TAU: the rattling inside a well averages out, hops between wells remain
+    // only inside a well: outside the clusters (across a saddle) and on entering a new cluster the drawn position is the walker's own
+    // smoothing window: 0.04 near a saddle (within 0.35), growing by half the time since the last saddle visit, at most TAU
+    const nearSaddle = P.Z.some((z) => Math.hypot(x - z[0], y - z[1]) < 0.35); if (nearSaddle) SM.t0[sl] = s;
+    if (name) SM.c[sl] = name;
+    const tau = Math.min(TAU, 0.04 + 0.5 * (s - SM.t0[sl])), a = exited ? 1 : 1 - Math.exp(-(s - SM.s[sl]) / tau); SM.s[sl] = s;
+    // in polar coordinates, so the average stays on the ring of wells instead of cutting across the hill
+    const r = Math.hypot(x, y); let th = Math.atan2(y, x);
+    while (th - SM.th[sl] > Math.PI) th -= 2 * Math.PI; while (th - SM.th[sl] < -Math.PI) th += 2 * Math.PI;
+    SM.r[sl] += (r - SM.r[sl]) * a; SM.th[sl] += (th - SM.th[sl]) * a;
+    SM.x[sl] = SM.r[sl] * Math.cos(SM.th[sl]); SM.y[sl] = SM.r[sl] * Math.sin(SM.th[sl]);
+    // record when the drawn point has moved 0.03, or after recDt
+    if (!exited && Math.hypot(SM.x[sl] - SM.px[sl], SM.y[sl] - SM.py[sl]) < 0.03 && s - trl.last[sl] < recDt) return;
+    trl.last[sl] = s;
+    // long segments are split into pieces of at most 0.03 that follow the surface, so no chord cuts under it
+    const X1 = SM.x[sl], Y1 = SM.y[sl], X0 = SM.px[sl], Y0 = SM.py[sl], m = Math.min(40, Math.ceil(Math.hypot(X1 - X0, Y1 - Y0) / 0.03));
+    for (let j = 1; j <= Math.max(1, m); j++) {
+      const t = m ? j / m : 1, o = sl * TLEN + trl.head[sl], q = toWorld(X0 + t * (X1 - X0), Y0 + t * (Y1 - Y0));
+      trl.pos[3 * o] = q[0]; trl.pos[3 * o + 1] = q[1]; trl.pos[3 * o + 2] = q[2]; trl.fr[o] = frameNo;
+      trl.head[sl] = (trl.head[sl] + 1) % TLEN; trl.cnt[sl] = Math.min(trl.cnt[sl] + 1, TLEN);
+    }
+    SM.px[sl] = X1; SM.py[sl] = Y1;
+  }
+  function drawTrails() {
+    if (!renderer || !trl) return;
+    const pos = trailLines.geometry.attributes.position.array, col = trailLines.geometry.attributes.color.array;
+    let v = 0;
+    for (let sl = 0; sl < NTR; sl++) {
+      const C = colorOf(slotWalker[sl]), n = trl.cnt[sl], h = trl.head[sl];
+      for (let i = 0; i < n - 1; i++) {
+        const a = sl * TLEN + (h - n + i + TLEN) % TLEN, b = sl * TLEN + (h - n + i + 1 + TLEN) % TLEN, age = frameNo - trl.fr[b];
+        if (age >= TF) continue;
+        const f = 0.95 * Math.pow(1 - age / TF, 0.6);
+        for (const z of [a, b]) { pos[3 * v] = trl.pos[3 * z]; pos[3 * v + 1] = trl.pos[3 * z + 1]; pos[3 * v + 2] = trl.pos[3 * z + 2]; col[3 * v] = C.r * f; col[3 * v + 1] = C.g * f; col[3 * v + 2] = C.b * f; v++; }
+      }
+    }
+    trailLines.geometry.setDrawRange(0, v);
+    trailLines.geometry.attributes.position.needsUpdate = true; trailLines.geometry.attributes.color.needsUpdate = true;
+  }
+
+  // ---- charts ----
+  function prep(cv) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), Wd = cv.clientWidth, H = cv.clientHeight;
+    if (!Wd) return null;
+    if (cv.width !== Math.round(Wd * dpr)) { cv.width = Math.round(Wd * dpr); cv.height = Math.round(H * dpr); }
+    const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, Wd, H);
+    g.font = '11px ' + tok('--mono'); g.lineWidth = 1;
+    return { g, Wd, H };
+  }
+  // X, Y: axis ranges; xt, yt: ticks; L, R, Tp, B: margins; xl, yl: tick labels. Returns the maps px, py.
+  function axes(g, Wd, H, X, Y, xt, yt, L, R, Tp, B, xl, yl) {
+    const px = (x) => L + (x - X[0]) / (X[1] - X[0]) * (Wd - L - R), py = (y) => Tp + (Y[1] - y) / (Y[1] - Y[0]) * (H - Tp - B);
+    g.strokeStyle = tok('--line'); g.fillStyle = tok('--muted'); g.textAlign = 'center'; g.textBaseline = 'top';
+    for (const x of xt) { g.beginPath(); g.moveTo(px(x), Tp); g.lineTo(px(x), H - B); g.stroke(); g.fillText(xl(x), px(x), H - B + 6); }
+    g.textAlign = 'right'; g.textBaseline = 'middle';
+    for (const y of yt) { g.beginPath(); g.moveTo(L, py(y)); g.lineTo(Wd - R, py(y)); g.stroke(); g.fillText(yl(y), L - 5, py(y)); }
+    return { px, py };
+  }
+
+  // ---- loop ----
+  const SMAX = 1e5, fmtS = (v) => (v < 10 ? v.toFixed(2) : v < 100 ? v.toFixed(1) : v.toFixed(0));
+  const rec = (k, s, ex, x, y) => recordTrail(k, s, ex, x, y);
+  function frame() {
+    if (running && !finished && W) {
+      const t0 = performance.now();
+      if (advance(W, S, p, () => performance.now() - t0 > 14, rec)) {
+        frameNo++;
+        if (W.nAlive === 0 || S >= SMAX) { finished = true; finishRun(); }
+        else { const dS = speed * baseStep() * Math.min(400, (W.N / Math.max(1, W.nAlive)) ** 2); recDt = dS / 32; TAU = Math.min(1, Math.max(0.3, 2 * dS)); S += dS; }
+        updateReadout(); setState(); drawCharts();
+      }
+      $('hudT').textContent = fmtS(S);
+    }
+    if (finished) frameNo++;   // trails keep fading after the run
+    drawInset();
+    if (renderer) {
+      updateWalkers();
+      trailLines.visible = $('showTrails').checked; controls.autoRotate = $('rotate').checked;
+      drawTrails(); controls.update(); renderer.render(scene, camera);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // ---- controls ----
+  const COL = {};
+  const restart = () => { running = true; release(); };
+  $('count').addEventListener('change', restart);
+  $('follow').addEventListener('change', restart);
+  $('well').addEventListener('change', restart);
+  $('eps').addEventListener('change', restart);
+  $('eps').addEventListener('input', () => { $('epsOut').textContent = (+$('eps').value).toFixed(2); });
+  $('epsOut').textContent = (+$('eps').value).toFixed(2);
+  $('release').addEventListener('click', restart);
+  $('play').addEventListener('click', () => { if (finished) { restart(); return; } running = !running; setState(); });
+  const setPace = () => { speed = 2 ** ((+$('pace').value - 4) / 2); $('paceOut').textContent = '×' + speed.toFixed(2); };
+  $('pace').addEventListener('input', setPace);
+  window.addEventListener('resize', () => { drawCharts(); drawInset(); });
+
+  if (typeof THREE !== 'undefined') { COL.a = new THREE.Color(tok('--ochre')); COL.b = new THREE.Color(tok('--slate')); init3D(); }
+  else $('nogl').hidden = false;
+  setPace();
+  restart(); requestAnimationFrame(frame);
+  setTimeout(() => { if (!potCache.has(0.4)) { potCache.set(0.4, (() => { const Q = makePotential(0.4); return { P: Q, Nw: network(Q) }; })()); drawCharts(); } if (!potCache.has(0)) { const Q = makePotential(0); potCache.set(0, { P: Q, Nw: network(Q) }); drawCharts(); } }, 300);
+})();
+</script>
+</body></html>
