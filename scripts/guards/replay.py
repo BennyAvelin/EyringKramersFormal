@@ -141,7 +141,55 @@ def closure_order(targets, project, edges):
     return order
 
 
-def replay(root, targets):
+def replay_artifacts(root, targets, search_path, lean):
+    env = {**os.environ, 'LEAN_PATH': os.pathsep.join(map(str, search_path)),
+           'LEAN_SYSROOT': str(lean.parent.parent)}
+    output = checked(['nice', '-n', '5', str(lean), '--run',
+                      str(ROOT / 'scripts/guards/KernelReplay.lean'), *targets],
+                     'KERNEL-REPLAY OK', cwd=root, env=env)
+    actual = [line.split()[2] for line in output.splitlines() if line.startswith('KERNEL-MODULE OK ')]
+    if sorted(actual) != sorted(targets):
+        raise ValueError(f'replay target mismatch: requested {targets}, received {actual}')
+    print(output, end='', flush=True)
+
+
+def validate_imports(root, module, source, edges, lean, search_path, env):
+    result = subprocess.run([str(lean), '--deps', str(source)], cwd=root, env=env,
+                            text=True, capture_output=True)
+    if result.returncode:
+        raise ValueError(f'lean --deps failed for {module}: {result.stdout}{result.stderr}')
+    if 'prelude' in mask(source.read_text()).split():
+        raise ValueError('project prelude requires guard review')
+    resolved = set()
+    for name in {'Init'} | edges[module]:
+        candidates = [p / (name.replace('.', '/') + '.olean') for p in search_path]
+        found = next((p for p in candidates if p.is_file()), None)
+        if found is None:
+            raise ValueError(f'unresolved/unapproved import {module} -> {name}')
+        resolved.add(found.resolve())
+    actual = {Path(p).resolve() for p in result.stdout.splitlines() if p.strip()}
+    if resolved != actual:
+        raise ValueError(f'header parser/lean --deps mismatch for {module}: '
+                         f'expected={resolved}, actual={actual}')
+
+
+def link_built_artifacts(build, private, modules):
+    # Lean chooses the first search directory containing the module's root
+    # namespace. Mirror the unchanged artifacts in that same private namespace.
+    for module in modules:
+        relative = Path(*module.split('.'))
+        source = build / relative
+        dest = private / relative.parent
+        dest.mkdir(parents=True, exist_ok=True)
+        for artifact in source.parent.glob(f'{source.name}.*'):
+            if artifact.is_file():
+                (dest / artifact.name).symlink_to(artifact)
+
+
+def replay(root, targets, *, built=False, recompile=()):
+    private_targets = set(recompile)
+    if private_targets - set(targets):
+        raise ValueError('recompile files must be selected for replay')
     if not targets:
         print('0 changed modules; kernel replay is VACUOUS (use --all for certification)', flush=True)
         return
@@ -151,46 +199,27 @@ def replay(root, targets):
     options = lean_options(root)
     order = closure_order(targets, project, edges)
     with tempfile.TemporaryDirectory(prefix='ek-guard-build-') as directory:
-        build = Path(directory)
-        env = os.environ.copy()
-        # No ambient LEAN_PATH, no stale project oleans, no Lake dependency tasks.
-        env['LEAN_PATH'] = os.pathsep.join(str(p) for p in [build, *deps])
-        env['LEAN_SYSROOT'] = str(lean.parent.parent)
-        env['PATH'] = str(lean.parent) + os.pathsep + env.get('PATH', '')
+        private = Path(directory)
+        lake_build = root / '.lake/build/lib/lean'
+        compile_modules = private_targets if built else set(order)
+        search_path = [lake_build, *deps] if built else [private, *deps]
+        if built and private_targets:
+            link_built_artifacts(lake_build, private, set(order) - private_targets)
+            search_path.insert(0, private)
+        env = {**os.environ, 'LEAN_PATH': os.pathsep.join(map(str, search_path)),
+               'LEAN_SYSROOT': str(lean.parent.parent),
+               'PATH': str(lean.parent) + os.pathsep + os.environ.get('PATH', '')}
         for module in order:
             source = project[module]
-            output = build / (module.replace('.', '/') + '.olean')
+            validate_imports(root, module, source, edges, lean, [*search_path, stdlib], env)
+            if module not in compile_modules:
+                continue
+            output = private / (module.replace('.', '/') + '.olean')
             output.parent.mkdir(parents=True, exist_ok=True)
-            # Validate the header parser against the pinned compiler's actual dependencies.
-            result = subprocess.run([str(lean), '--deps', str(source)], cwd=root, env=env,
-                                    text=True, capture_output=True)
-            if result.returncode:
-                raise ValueError(f'lean --deps failed for {module}: {result.stdout}{result.stderr}')
-            expected = {'Init'} | edges[module]
-            if 'prelude' in mask(source.read_text()).split():
-                raise ValueError('project prelude requires guard review')
-            resolved = set()
-            for name in expected:
-                candidates = [p / (name.replace('.', '/') + '.olean') for p in [build, *deps, stdlib]]
-                found = next((p for p in candidates if p.is_file()), None)
-                if found is None:
-                    raise ValueError(f'unresolved/unapproved import {module} -> {name}')
-                resolved.add(found.resolve())
-            actual = {Path(p).resolve() for p in result.stdout.splitlines() if p.strip()}
-            if resolved != actual:
-                raise ValueError(f'header parser/lean --deps mismatch for {module}: '
-                                 f'expected={resolved}, actual={actual}')
             result = subprocess.run(['nice', '-n', '5', str(lean), *options, '-o', str(output), str(source)],
                                     cwd=root, env=env, text=True, capture_output=True)
             if result.returncode:
                 raise ValueError(f'project compile failed for {module}: '
                                  f'{result.stdout}{result.stderr}')
             print(f'PROJECT-BUILD OK {module}', flush=True)
-        output = checked(['nice', '-n', '5', str(lean), '--run',
-                          str(ROOT / 'scripts/guards/KernelReplay.lean'), *targets],
-                         'KERNEL-REPLAY OK', cwd=root, env=env)
-        lines = [line for line in output.splitlines() if line.startswith('KERNEL-MODULE OK ')]
-        actual = [line.split()[2] for line in lines]
-        if sorted(actual) != sorted(targets):
-            raise ValueError(f'replay target mismatch: requested {targets}, received {actual}')
-        print(output, end='', flush=True)
+        replay_artifacts(root, targets, search_path, lean)

@@ -16,15 +16,22 @@ def main():
     parser.add_argument('--all', action='store_true')
     parser.add_argument('--baseline', type=Path)
     parser.add_argument('--changed-file', action='append')
+    parser.add_argument('--no-modules', action='store_true')
+    parser.add_argument('--built', action='store_true', help='replay verified Lake artifacts')
+    parser.add_argument('--recompile-file', action='append', default=[],
+                        help='with --built, compile this selected Lean path privately before replay')
     args = parser.parse_args()
+    if args.recompile_file and (not args.built or args.layer != 'replay'):
+        parser.error('--recompile-file requires replay with --built')
     root = args.root.resolve()
     marker = args.layer.upper() + ' OK'
     try:
         if args.layer == 'replay':
             targets, mode = selected(root, all_modules=args.all, baseline=args.baseline,
-                                     changed=args.changed_file)
+                                     changed=[] if args.no_modules else args.changed_file)
+            recompile = selected(root, changed=args.recompile_file)[0] if args.recompile_file else []
             print(f'Replay selection: {mode}; {len(targets)} modules', flush=True)
-            replay(root, targets)
+            replay(root, targets, built=args.built, recompile=recompile)
         else:
             info = getattr(static, args.layer)(root)
             if info is not None and not isinstance(info, str):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run every landing gate and mutation suite. No Git use; no dependency builds."""
+"""Run every guard layer and the mutation suite. No Git use; no dependency builds."""
 import argparse
 import json
 import sys
@@ -18,7 +18,13 @@ def main():
     selection.add_argument('--baseline', type=Path, help='trusted content baseline JSON')
     selection.add_argument('--changed-file', action='append', help='complete changed Lean path list')
     parser.add_argument('--snapshot-out', type=Path, help='write baseline after every gate passes')
+    selection.add_argument('--no-modules', action='store_true')
+    parser.add_argument('--built', action='store_true', help='replay verified Lake artifacts')
+    parser.add_argument('--recompile-file', action='append', default=[],
+                        help='with --built, compile this selected Lean path privately before replay')
     args = parser.parse_args()
+    if args.recompile_file and not args.built:
+        parser.error('--recompile-file requires --built')
     root = args.root.resolve()
     try:
         if args.snapshot_out and args.snapshot_out.resolve().is_relative_to(root):
@@ -31,12 +37,18 @@ def main():
         for layer in ['modules', 'lint', 'isolation', 'replay']:
             command = [sys.executable, str(HERE / 'guard.py'), layer, '--root', str(root)]
             if layer == 'replay':
+                if args.no_modules:
+                    command.append('--no-modules')
+                if args.built:
+                    command.append('--built')
                 if args.all:
                     command.append('--all')
                 if args.baseline:
                     command += ['--baseline', str(args.baseline.resolve())]
                 for path in args.changed_file or []:
                     command += ['--changed-file', path]
+                for path in args.recompile_file:
+                    command += ['--recompile-file', path]
             # Stream build/replay progress while still enforcing status AND final marker.
             if layer == 'replay':
                 import subprocess

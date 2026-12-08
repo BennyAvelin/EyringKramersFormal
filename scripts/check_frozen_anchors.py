@@ -149,9 +149,12 @@ class Guard:
                 index += 1
         return "".join(out)
 
+    def project_paths(self, pattern: str) -> list[Path]:
+        return [path for path in self.root.rglob(pattern)
+                if not {".lake", ".git"}.intersection(path.relative_to(self.root).parts)]
+
     def project_files(self) -> list[Path]:
-        return [path for path in self.root.rglob("*.lean")
-                if ".lake" not in path.parts and ".git" not in path.parts]
+        return self.project_paths("*.lean")
 
     def declarations(self, text: str) -> list[tuple[str | None, str, str | None, str | None]]:
         """Lexically resolve common declaration commands under simple namespaces.
@@ -338,7 +341,7 @@ class Guard:
         if policy.get("mode") not in {"NOT_SPLIT", "INDEPENDENT_BY_AUTHOR"}:
             self.fail(f"{label}.mode: must be NOT_SPLIT or INDEPENDENT_BY_AUTHOR")
         if not isinstance(policy.get("ruling_ref"), str) or not policy["ruling_ref"]:
-            self.fail(f"{label}.ruling_ref: required nonempty author ruling reference")
+            self.fail(f"{label}.ruling_ref: required nonempty approval reference")
 
     def check_split_groups(self, anchors: list[Any]) -> None:
         groups: dict[str, list[dict[str, Any]]] = {}
@@ -368,7 +371,7 @@ class Guard:
             if mode == "INDEPENDENT_BY_AUTHOR" and len(policies) < 2:
                 self.fail(f"split_policy source_group {group}: INDEPENDENT_BY_AUTHOR requires at least two entries")
             if mode == "NOT_SPLIT" and len(policies) != 1:
-                self.fail(f"split_policy source_group {group}: NOT_SPLIT requires one joint constitutional anchor")
+                self.fail(f"split_policy source_group {group}: NOT_SPLIT requires exactly one entry")
 
     def check_definition_closure(self, anchor: dict[str, Any], label: str) -> None:
         closure = anchor.get("definition_closure")
@@ -578,8 +581,7 @@ class Guard:
         may import it, so its placeholders cannot flow into any proof.
         """
         found: set[Path] = set()
-        configs = sorted(path for path in self.root.rglob("comparator.json")
-                         if ".lake" not in path.parts and ".git" not in path.parts)
+        configs = sorted(self.project_paths("comparator.json"))
         if not configs:
             return found
         modules, graph = self.project_module_graph()

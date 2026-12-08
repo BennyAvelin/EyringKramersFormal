@@ -1,4 +1,4 @@
-"""Static landing gates. No tracked-only inventory, no Git subprocesses."""
+"""Static guard layers. No tracked-only inventory, no Git subprocesses."""
 from __future__ import annotations
 
 import json

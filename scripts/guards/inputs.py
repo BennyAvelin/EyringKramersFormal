@@ -1,4 +1,4 @@
-"""Bind a landing run to unchanged source, environment and guard inputs."""
+"""Bind a guard run to unchanged source, environment and guard inputs."""
 from common import digest, files
 
 

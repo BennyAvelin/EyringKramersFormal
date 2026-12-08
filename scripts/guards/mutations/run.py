@@ -42,8 +42,8 @@ class Mutations:
         (root / '.lake').mkdir()
         (root / '.lake/packages').symlink_to(source / '.lake/packages')
         self.definition = root / 'EyringKramer/Frozen/Defs/TimeCoeff.lean'
-        # A frozen theorem to mutate: one still DRAFT_SORRY if any, else a sealed one (anchors are sealed
-        # once proved, so the fixture must not be hard-coded).
+        # A frozen theorem to mutate: a DRAFT_SORRY one if the manifest has any, else a SEALED one
+        # (the fixture must not be hard-coded).
         theorems = [a for a in json.loads((root / 'formalization/manifest.json').read_text())['anchors']
                     if a['kind'] == 'theorem']
         drafts = [a for a in theorems if a['state'] == 'DRAFT_SORRY']
@@ -106,11 +106,11 @@ class Mutations:
         self.extra_case('line cap', 'module\n--' + 'x' * 101 + '\n', 'modules', 'exceeds 100')
         self.extra_case('missing import', 'module\nimport GhostLibrary.Hidden\n',
                         'isolation', 'unresolved/unapproved import')
-        # Use a frozen theorem that is still DRAFT_SORRY (anchors are sealed once proved).
+        # Use a frozen theorem in state DRAFT_SORRY, if the manifest has one.
         drafts = [a for a in json.loads((self.root / 'formalization/manifest.json').read_text())['anchors']
                   if a['kind'] == 'theorem' and a['state'] == 'DRAFT_SORRY']
         if not drafts:
-            print('MUTATION SKIPPED [isolation] draft quarantine: no DRAFT_SORRY anchor left (vacuous)')
+            print('MUTATION SKIPPED [isolation] draft quarantine: no DRAFT_SORRY anchor in the manifest (vacuous)')
             return self._after_draft_cases()
         target = drafts[0]['path'][:-5].replace('/', '.')
         provider = drafts[0]['implementation']['module']
@@ -420,7 +420,10 @@ def main():
     args = parser.parse_args()
     try:
         with tempfile.TemporaryDirectory(prefix='ek-guard-mutations-') as directory:
-            suite = Mutations(args.root.resolve(), Path(directory))
+            # Place the fixture below a parent .lake directory to test that layout too.
+            fixture = Path(directory) / '.lake/project'
+            fixture.mkdir(parents=True)
+            suite = Mutations(args.root.resolve(), fixture)
             suite.run()
             print(f'{suite.count} mutations rejected by their intended layer')
     except Exception as exc:

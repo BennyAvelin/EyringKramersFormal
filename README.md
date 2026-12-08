@@ -13,8 +13,13 @@ a relative $O(\varepsilon)$ geometric capacity formula (weighted distance and se
 explicit formulas for the first coefficients (the first-order coefficients also in terms of the
 third and fourth derivatives of $U$), a two-dimensional example showing that the
 $O(\varepsilon)$ error terms are sharp, and a quartic double-well example whose prefactor series
-diverges. The mean hitting time is characterized analytically through the Poisson equation of
-the generator; the stochastic process itself is not formalized. All 23 main theorems are proved.
+diverges. A second part treats Morse potentials with many wells whose relevant saddles all have
+the same height: it proves all-orders expansions of the local saddle conductances and of the
+cluster masses, an exact network formula, up to exponentially small relative errors, for the
+mean hitting time of the union of small balls around the minima in a set of target wells, the resulting all-orders expansion of the mean hitting
+time with an explicit first correction, and the two-cluster case. The mean hitting time is
+characterized analytically through the Poisson equation of the generator; the stochastic process
+itself is not formalized. All 33 main theorems are proved.
 Each of them depends only on the three standard axioms `propext`, `Classical.choice` and
 `Quot.sound`, and the kernel replays every module of the library.
 
@@ -25,6 +30,7 @@ on its own; the Lean files linked below are the authoritative statements.
 
 - [Setting and definitions](#setting-and-definitions)
 - [Main theorems](#main-theorems)
+- [Multiwell landscapes with tied saddles](#multiwell-landscapes-with-tied-saddles)
 - [Verification](#verification)
 - [Repository layout](#repository-layout)
 - [Dependencies and attribution](#dependencies-and-attribution)
@@ -47,10 +53,11 @@ in the namespace `EyringKramer`. Each Lean name below links to its file.
 - Capacity, weighted distance and separating area are defined as infima in $[0,\infty]$
   (`ℝ≥0∞`) and enter the theorems through `ENNReal.toReal`, which sends $\infty$ to $0$; Lean's
   real division satisfies $x/0 = 0$, and the Bochner integral of a non-integrable function is
-  $0$. In every asymptotic estimate below the right-hand side
+  $0$. In every asymptotic estimate of the two-well theorems below the right-hand side
   of the bound tends to $0$ while the expansion tends to $1$, so for small $\varepsilon$ the bounds
   force the quantities involved to be finite and nonzero; the conventions do not weaken the
-  statements.
+  statements. (The multiwell expansions tend to their own leading terms; see
+  [the multiwell section](#multiwell-landscapes-with-tied-saddles).)
 - An estimate $X(\varepsilon) = Y(\varepsilon) + O(\varepsilon^k)$ in a theorem below always
   means precisely: there are constants $C$ and $\varepsilon_0 \gt 0$ such that
   $|X(\varepsilon) - Y(\varepsilon)| \le C\varepsilon^k$ for all
@@ -989,19 +996,564 @@ theorem saddleAxis_spec {d : ℕ} (V : EKPotential d) :
 
 </details>
 
+## Multiwell landscapes with tied saddles
+
+The second part of the library treats a Morse potential with arbitrarily many minima and saddles,
+in the case where all relevant saddles have the same height $H$. The wells below $H$ form a graph
+whose edges are the saddles at height $H$, and the mean hitting time of the union of small balls
+around the minima in a set of target wells is given, up to exponentially small relative errors, by a grounded network problem on this graph with
+local saddle conductances and cluster masses as data. The library proves full asymptotic
+expansions of all these ingredients, the resulting all-orders expansion of the mean hitting time,
+and explicit first-order coefficients.
+
+All definitions and theorems of this part are in the namespace `EyringKramer.Multiwell`, in
+[`EyringKramer/Frozen/Defs/Multiwell/`](EyringKramer/Frozen/Defs/Multiwell) and
+[`EyringKramer/Frozen/Thm/Multiwell/`](EyringKramer/Frozen/Thm/Multiwell). The conventions of
+the first part apply (noise $\varepsilon \in (0,1]$, the meaning of $O(\varepsilon^k)$, Lean's
+conventions for division and integrals), except that the multiwell expansions do not all tend to
+$1$: each tends to its own leading term. The quantities expanded are real numbers (integrals of
+continuous functions over compact sets, attained minima, classical solutions) divided by
+positive scales, and the theorems assert the positivity of the leading terms where a ratio
+depends on it ($S_\varepsilon$, $t_0(u)$, $M^{(0)}(u)$ and $g_z$ in the network and two-cluster
+theorems). The leading coefficient of a cluster mass, $M^{(0)}(v)$, is $0$ when the cluster $v$
+has no minimum at height $h$; the expansion then states that the normalized mass is
+$O(\varepsilon^{N+1})$ for every $N$. The polynomial calculus of the first part (`jet`,
+`gaussMean`, `CorrectorData`, `IsCorrectorSeq`, `capCoeff`, `massCoeff`, `laplaceTerm`) is reused
+unchanged. Below, $\overline B(m, r)$ is a closed ball.
+
+### Multiwell setting and definitions
+
+#### The potential and the common height
+
+- [`MorsePotential d`](EyringKramer/Frozen/Defs/Multiwell/MorsePotential.lean) is a function
+  $U : \mathbb R^d \to \mathbb R$ (field `U`) with $d \ge 1$, $U \in C^\infty$, a quadratic lower
+  bound $U(x) \ge a|x|^2 - b$ with $a \gt 0$, the confinement condition
+  $\tfrac14|\nabla U(x)|^2 - \tfrac12\Delta U(x) \ge 1$ outside some compact set, and the Morse
+  property $\det D^2U(x) \ne 0$ at every critical point $x$. No bound on the number of critical
+  points and no ordering of their heights is assumed.
+- [`CommonHeight U`](EyringKramer/Frozen/Defs/Multiwell/CommonHeight.lean) is a level $H$ (field
+  `H`) such that every critical point $x$ with $U(x) = H$ has Morse index one: the characteristic
+  polynomial of $D^2U(x)$ has exactly one negative root counted with multiplicity.
+- [`IsCluster L Ω`](EyringKramer/Frozen/Defs/Multiwell/IsCluster.lean): $\Omega$ is a connected
+  component of the open sublevel set $\lbrace U \lt H\rbrace$ (a *cluster*).
+- [`HeightSaddle L`](EyringKramer/Frozen/Defs/Multiwell/HeightSaddle.lean) is the type of
+  critical points $z$ with $U(z) = H$ (the *height saddles*), as a subtype of $\mathbb R^d$.
+
+#### Saddle data at a height saddle
+
+For a height saddle $z$, the following repeat the saddle data of the first part with $z$ in place
+of the single saddle.
+
+- [`z.proj`](EyringKramer/Frozen/Defs/Multiwell/HeightSaddleProj.lean) is the spectral projection
+  $\Pi_z = \mathbf 1_{(-\infty,0)}(D^2U(z))$.
+- [`z.axis`](EyringKramer/Frozen/Defs/Multiwell/HeightSaddleAxis.lean) is the canonical unit
+  vector $e_z = \Pi_z e_k / \sqrt{(\Pi_z)_{kk}}$, where $k$ is the first index at which the
+  diagonal of $\Pi_z$ is maximal.
+- [`z.lam`](EyringKramer/Frozen/Defs/Multiwell/HeightSaddleLam.lean) is
+  $\lambda_z = -e_z^{\mathsf T} D^2U(z) e_z$.
+- [`z.precision`](EyringKramer/Frozen/Defs/Multiwell/HeightSaddlePrecision.lean) is
+  $S_z = D^2U(z) + 2\lambda_z e_ze_z^{\mathsf T}$.
+- [`saddleQuadratics z x`](EyringKramer/Frozen/Defs/Multiwell/SaddleQuadratics.lean) is the pair
+  $\bigl(q_1(x), q_2(x)\bigr) = \bigl(\tfrac12\lambda_z s^2, \tfrac12 y^{\mathsf T}S_z y\bigr)$,
+  where $s = (x - z)\cdot e_z$ and $y = x - z - s e_z$.
+- [`SaddleFrame z`](EyringKramer/Frozen/Defs/Multiwell/SaddleFrame.lean) is the proposition
+  $\lambda_z \gt 0$, $|e_z| = 1$ and $S_z$ positive definite;
+  [`F.data`](EyringKramer/Frozen/Defs/Multiwell/SaddleFrameData.lean) is then the corrector data
+  $(\lambda_z, e_z, S_z, (P_j^z)_j)$, with $P_j^z$ the Taylor polynomials of $U$ at $z$. We write
+  $b_n(z)$ for its capacity coefficients `capCoeff F.data p hp n`.
+- [`saddleCorrection F p hp`](EyringKramer/Frozen/Defs/Multiwell/SaddleCorrection.lean) is
+  $R_z = \mathbb E_{S_z}\bigl[(\partial_{e_z}P_3^z)(-p_1)\bigr]$, the corrector term of the first
+  capacity coefficient.
+- [`saddleLeading z`](EyringKramer/Frozen/Defs/Multiwell/SaddleLeading.lean) is the leading
+  conductance factor
+  $g_z = (2\pi)^{d/2}\lambda_z / \bigl(2\pi\sqrt{|\det D^2U(z)|}\bigr)$.
+
+#### Local saddle boxes and conductances
+
+- [`SaddleBox z`](EyringKramer/Frozen/Defs/Multiwell/SaddleBox.lean) is a radius $r \gt 0$ and a
+  smooth nondecreasing profile $\rho : \mathbb R \to [0,1]$ (fields `r`, `p`) such that
+  $\rho(s) = \mathbf 1_{s \gt 0}$ whenever $\tfrac12\lambda_z s^2 \ge r/256$, and, writing
+  $q_1, q_2$ for the saddle quadratics and $s = (x - z)\cdot e_z$:
+  - $|U(x) - (H - q_1(x) + q_2(x))| \le \tfrac18(q_1(x) + q_2(x))$ when $q_1(x) \le 4r$ and
+    $q_2(x) \le r$;
+  - $\mathrm{sign}(s)\ \partial_{e_z}U(x) \le -\tfrac78\lambda_z|s|$ when
+    $r/256 \le q_1(x) \le 4r$ and $q_2(x) \le r$.
+- [`N.domain`](EyringKramer/Frozen/Defs/Multiwell/SaddleBoxDomain.lean) is the open box
+  $\mathcal B = \lbrace q_1 \lt 4r,\ q_2 \lt r\rbrace$.
+- [`IsSaddleConductance N ε κ`](EyringKramer/Frozen/Defs/Multiwell/IsSaddleConductance.lean):
+  with the lifting $\ell(x) = \rho\bigl((x - z)\cdot e_z\bigr)$, $\kappa$ is the attained minimum
+
+  $$\kappa = \min\Bigl\lbrace \varepsilon\int_{\mathcal B} |\nabla\ell + g|^2 e^{-U/\varepsilon}\ \mathrm dx \mathrel{:} g \text{ a weak gradient of } v,\ v, g \in L^2(\mathrm dx),\ v = 0 \text{ a.e. outside } \mathcal B\Bigr\rbrace,$$
+
+  the Dirichlet energy of the box with boundary values given by the profile.
+
+#### Clusters, the saddle graph and the starting data
+
+- [`ClusterGraph L`](EyringKramer/Frozen/Defs/Multiwell/ClusterGraph.lean) consists of a finite
+  nonempty set $\mathcal V$ of clusters (field `V`), a finite set $\mathcal E$ of height saddles
+  (field `E`), and for every height saddle $z$ a sign $\sigma_z \in \lbrace 1, -1\rbrace$ and two
+  clusters `tail z` and `head z` such that, for small $t \gt 0$,
+  $z - t\sigma_ze_z$ lies in `tail z` and $z + t\sigma_ze_z$ in `head z`. Every edge of
+  $\mathcal E$ has both endpoints in $\mathcal V$; every height saddle with two distinct endpoint
+  clusters, at least one of them in $\mathcal V$, belongs to $\mathcal E$; and $\mathcal V$ is
+  connected through the edges of $\mathcal E$.
+- [`MinimumBalls L`](EyringKramer/Frozen/Defs/Multiwell/MinimumBalls.lean) is the finite set of
+  all local minima of $U$ (field `minima`) with radii $r_m \gt 0$ such that the closed balls
+  $\overline B(m, r_m)$ are pairwise disjoint; $\overline B(m, r_m)$ lies in the cluster of $m$ if
+  $U(m) \lt H$ and in $\lbrace U \gt H\rbrace$ if $U(m) \gt H$; and each ball is forward invariant
+  under the gradient flow $\dot x = -\nabla U(x)$, whose trajectories from the ball converge to $m$.
+- [`ClusterStart G A`](EyringKramer/Frozen/Defs/Multiwell/ClusterStart.lean) is a level
+  $h \lt H$ (field `h`), a nonempty set $D \subseteq \mathcal V$ of target clusters (field `D`), a
+  starting cluster $u \in \mathcal V \setminus D$ (field `u`) and a minimum $m \in u$ with
+  $U(m) = h$, such that every minimum outside the target clusters has height at least $h$, and
+  every such minimum of height exactly $h$ lies in a cluster of $\mathcal V$.
+- [`absorbingSet P`](EyringKramer/Frozen/Defs/Multiwell/AbsorbingSet.lean) is
+  $B = \bigcup\lbrace \overline B(m, r_m) \mathrel{:} m \text{ a local minimum in a target cluster}\rbrace$.
+- [`SaddleNeighborhoods A h`](EyringKramer/Frozen/Defs/Multiwell/SaddleNeighborhoods.lean) is an
+  internal level $s$ with $h \lt s \lt H$ and a saddle box at every height saddle such that every
+  critical point below $H$ lies below $s$, $\Omega \cap \lbrace U \lt s\rbrace$ is path-connected
+  for every cluster $\Omega$, the balls of the minima below $H$ lie in $\lbrace U \lt s\rbrace$,
+  and the closed boxes lie in $\lbrace U \gt s\rbrace$, are pairwise disjoint and do not meet any
+  minimum ball.
+
+#### The mean hitting time of a union of minimum balls
+
+- [`IsMinimumBallTarget U B`](EyringKramer/Frozen/Defs/Multiwell/IsMinimumBallTarget.lean):
+  $B$ is a finite nonempty union of pairwise disjoint closed balls of positive radius centered at
+  local minima of $U$.
+- [`IsNetworkMeanHittingTime U hB ε T`](EyringKramer/Frozen/Defs/Multiwell/IsNetworkMeanHittingTime.lean):
+  $T$ is the least nonnegative classical solution of $-\mathcal L_\varepsilon T = 1$ off $B$,
+  $T = 0$ on $B$; that is, $T$ is continuous, vanishes on $B$, is $C^2$ on
+  $\mathbb R^d \setminus B$ with $\varepsilon\Delta T - \nabla U\cdot\nabla T = -1$ there, is
+  nonnegative, and $T \le f$ pointwise for every other such $f$. As in the first part, this is
+  the analytic characterization of $x \mapsto \mathbb E_x\tau_B$; the diffusion itself is not
+  formalized.
+
+#### The grounded network
+
+Let $I = \mathcal V \setminus D$ be the free clusters.
+
+- [`edgeDifference G D z f`](EyringKramer/Frozen/Defs/Multiwell/EdgeDifference.lean) is
+  $(\nabla f)_z = f(\mathrm{head}\ z) - f(\mathrm{tail}\ z)$ for $f : I \to \mathbb R$ extended by
+  zero on the target clusters.
+- [`groundedLaplacian G D g`](EyringKramer/Frozen/Defs/Multiwell/GroundedLaplacian.lean) is the
+  $I \times I$ matrix $\mathsf L(g)_{vw} = \sum_{z \in \mathcal E} g_z (\nabla\delta_v)_z(\nabla\delta_w)_z$
+  for arbitrary real edge weights $g$.
+- [`groundedGreen G D g h`](EyringKramer/Frozen/Defs/Multiwell/GroundedGreen.lean) is
+  $\mathsf G(g) = \mathsf L(g)^{-1}$, given a proof `h` that $\det\mathsf L(g)$ is a unit.
+- [`networkTimeCoeff G C M n`](EyringKramer/Frozen/Defs/Multiwell/NetworkTimeCoeff.lean) is defined
+  for a matrix $\mathsf G$ and sequences of matrices $C_n$ and vectors $M_n$ by the recursion
+  $t_n = \mathsf G\bigl(M_n - \sum_{j=1}^n C_j t_{n-j}\bigr)$.
+
+#### Cluster masses
+
+- [`clusterMass A hv ε`](EyringKramer/Frozen/Defs/Multiwell/ClusterMass.lean) is
+  $M_\varepsilon(v) = \int e^{-U/\varepsilon}\ \mathrm dx$ over the union of the balls
+  $\overline B(m, r_m)$ of the minima $m \in v$.
+- [`minimumMassLeading A m`](EyringKramer/Frozen/Defs/Multiwell/MinimumMassLeading.lean) is
+  $\mu_m = (2\pi)^{d/2}/\sqrt{\det D^2U(m)}$.
+- [`clusterMassLeading A h hv`](EyringKramer/Frozen/Defs/Multiwell/ClusterMassLeading.lean) is
+  $M^{(0)}(v) = \sum \mu_m$ over the minima $m \in v$ with $U(m) = h$.
+- [`clusterMassCoeff A h hv Q n`](EyringKramer/Frozen/Defs/Multiwell/ClusterMassCoeff.lean) is
+  $M^{(n)}(v) = \sum \mu_m\ a_n(m)$ over the same minima, where
+  $a_n(m)$ is the mass coefficient `massCoeff` of the Hessian $D^2U(m)$ and the Taylor polynomials
+  $(P_j^m)_j$ of $U$ at $m$, and `Q` proves
+  that all the Hessians $D^2U(m)$ are positive definite.
+- [`clusterMassFirst A h hv Q`](EyringKramer/Frozen/Defs/Multiwell/ClusterMassFirst.lean) is
+  $M^{(1)}(v)/M^{(0)}(v)$ if $M^{(0)}(v) \gt 0$, and $0$ otherwise.
+
+### Multiwell main theorems
+
+Unless stated otherwise, $U$ is a Morse potential, $H$ a common height, $G$ a cluster graph, $A$
+the minimum balls and $P$ starting data with level $h$, target clusters $D$ and starting cluster
+$u$; $B$ is the absorbing set. Each theorem is followed by its exact Lean statement.
+
+#### HeightSaddle.axis_spec
+
+**Canonical spectral data at a height saddle.** `EyringKramer.Multiwell.HeightSaddle.axis_spec`,
+[EyringKramer/Frozen/Thm/Multiwell/HeightSaddleAxisSpec.lean](EyringKramer/Frozen/Thm/Multiwell/HeightSaddleAxisSpec.lean)
+
+For every height saddle $z$: $\lambda_z \gt 0$; $|e_z| = 1$; $D^2U(z)e_z = -\lambda_ze_z$; the
+negative roots of the characteristic polynomial of $D^2U(z)$, as a multiset, are exactly
+$\lbrace -\lambda_z\rbrace$; every unit vector $v$ with $D^2U(z)v = -\lambda_zv$ equals $e_z$ or
+$-e_z$; $\Pi_z = e_ze_z^{\mathsf T}$; $S_z$ is positive definite; and the first coordinate of
+$e_z$ of maximal absolute value is positive.
+
+<details><summary>Lean statement</summary>
+
+```lean
+theorem HeightSaddle.axis_spec {d : ℕ} {U : MorsePotential d} {L : CommonHeight U}
+    (z : HeightSaddle L) :
+    0 < z.lam ∧ ‖z.axis‖ = 1 ∧
+    hessianMatrix U.U U.smooth z.val *ᵥ WithLp.ofLp z.axis = (-z.lam) • WithLp.ofLp z.axis ∧
+    (hessianMatrix U.U U.smooth z.val).charpoly.roots.filter (fun r => r < 0) = {-z.lam} ∧
+    (∀ v : EuclideanSpace ℝ (Fin d), ‖v‖ = 1 →
+      hessianMatrix U.U U.smooth z.val *ᵥ WithLp.ofLp v = (-z.lam) • WithLp.ofLp v →
+        v = z.axis ∨ v = -z.axis) ∧
+    z.proj = vecMulVec (WithLp.ofLp z.axis) (WithLp.ofLp z.axis) ∧
+    z.precision.PosDef ∧
+    ∃ k : Fin d, 0 < z.axis k ∧
+      (∀ i, |z.axis i| ≤ z.axis k) ∧ (∀ i < k, |z.axis i| < z.axis k)
+```
+
+</details>
+
+#### saddleConductance_existsUnique
+
+**Local saddle conductance.** `EyringKramer.Multiwell.saddleConductance_existsUnique`,
+[EyringKramer/Frozen/Thm/Multiwell/SaddleConductanceExistsUnique.lean](EyringKramer/Frozen/Thm/Multiwell/SaddleConductanceExistsUnique.lean)
+
+For every saddle box and every $\varepsilon \in (0,1]$ there is exactly one $\kappa$ with
+`IsSaddleConductance N ε κ` (in particular the minimum is attained), and it is positive.
+
+<details><summary>Lean statement</summary>
+
+```lean
+theorem saddleConductance_existsUnique {d : ℕ} {U : MorsePotential d} {L : CommonHeight U}
+    {z : HeightSaddle L} (N : SaddleBox z) (ε : Ioc (0 : ℝ) 1) :
+    (∃! κ, IsSaddleConductance N ε κ) ∧
+      ∀ κ, IsSaddleConductance N ε κ → 0 < κ
+```
+
+</details>
+
+#### saddleConductance_expansion
+
+**Saddle conductance expansion.** `EyringKramer.Multiwell.saddleConductance_expansion`,
+[EyringKramer/Frozen/Thm/Multiwell/SaddleConductanceExpansion.lean](EyringKramer/Frozen/Thm/Multiwell/SaddleConductanceExpansion.lean)
+
+Let $N$ be a saddle box at a height saddle $z$ whose closure meets none of the minimum balls.
+Then $z$ has a saddle frame, and the conductances $\kappa_\varepsilon$ of the box satisfy, for
+every corrector sequence $p$ of the saddle data and every $K \in \mathbb N$,
+
+$$
+\frac{\kappa_\varepsilon}{\varepsilon^{d/2} e^{-H/\varepsilon}} = g_z \sum_{n=0}^K b_n(z)\ \varepsilon^n + O(\varepsilon^{K+1}).
+$$
+
+<details><summary>Lean statement</summary>
+
+```lean
+theorem saddleConductance_expansion {d : ℕ} {U : MorsePotential d} {L : CommonHeight U}
+    {z : HeightSaddle L} (N : SaddleBox z) (A : MinimumBalls L)
+    (hA : ∀ m : ↥A.minima, Disjoint (closure N.domain) (Metric.closedBall m.val (A.radius m))) :
+    ∃ (F : SaddleFrame z) (κ : Ioc (0 : ℝ) 1 → ℝ),
+      (∀ ε, IsSaddleConductance N ε (κ ε)) ∧
+      ∀ p (hp : IsCorrectorSeq F.data p) (K : ℕ),
+        ∃ C ε₀ : ℝ, 0 < ε₀ ∧ ∀ ε : Ioc (0 : ℝ) 1, (ε : ℝ) ≤ ε₀ →
+          |κ ε / ((ε : ℝ) ^ ((d : ℝ) / 2) * Real.exp (-L.H / ε)) -
+            saddleLeading z *
+              ∑ n ∈ Finset.range (K + 1), capCoeff F.data p hp n * (ε : ℝ) ^ n| ≤
+                C * (ε : ℝ) ^ (K + 1)
+```
+
+</details>
+
+#### networkMeanHittingTime_existsUnique
+
+**Mean hitting time of a union of minimum balls.**
+`EyringKramer.Multiwell.networkMeanHittingTime_existsUnique`,
+[EyringKramer/Frozen/Thm/Multiwell/NetworkMeanHittingTimeExistsUnique.lean](EyringKramer/Frozen/Thm/Multiwell/NetworkMeanHittingTimeExistsUnique.lean)
+
+For every set $B$ with `IsMinimumBallTarget U B`, that is, every finite nonempty union of
+pairwise disjoint closed balls of positive radius centered at local minima of $U$, and every
+$\varepsilon \in (0,1]$ there is exactly one $T$ with `IsNetworkMeanHittingTime U hB ε T`.
+
+<details><summary>Lean statement</summary>
+
+```lean
+theorem networkMeanHittingTime_existsUnique {d : ℕ} (U : MorsePotential d)
+    (B : Set (EuclideanSpace ℝ (Fin d)))
+    (hB : IsMinimumBallTarget U B)
+    (ε : Ioc (0 : ℝ) 1) :
+    ∃! T, IsNetworkMeanHittingTime U hB ε T
+```
+
+</details>
+
+#### clusterMass_expansion
+
+**Cluster mass expansion.** `EyringKramer.Multiwell.clusterMass_expansion`,
+[EyringKramer/Frozen/Thm/Multiwell/ClusterMassExpansion.lean](EyringKramer/Frozen/Thm/Multiwell/ClusterMassExpansion.lean)
+
+The Hessians at all local minima are positive definite, and for every $N \in \mathbb N$:
+
+1. for every minimum $m$ in a free cluster,
+   $$\frac{1}{\varepsilon^{d/2}e^{-U(m)/\varepsilon}}\int_{\overline B(m, r_m)} e^{-U/\varepsilon}\ \mathrm dx = \mu_m\sum_{n=0}^N a_n(m)\ \varepsilon^n + O(\varepsilon^{N+1});$$
+2. for every free cluster $v$,
+   $$\frac{M_\varepsilon(v)}{\varepsilon^{d/2}e^{-h/\varepsilon}} = \sum_{n=0}^N M^{(n)}(v)\ \varepsilon^n + O(\varepsilon^{N+1}).$$
+
+<details><summary>Lean statement</summary>
+
+```lean
+theorem clusterMass_expansion {d : ℕ} {U : MorsePotential d} {L : CommonHeight U}
+    {G : ClusterGraph L} {A : MinimumBalls L} (P : ClusterStart G A) :
+    ∃ Q : ∀ m : ↥A.minima, (hessianMatrix U.U U.smooth m.val).PosDef,
+      (∀ (v : {v : ↥G.V // v.val ∉ P.D}) (m : ↥A.minima), m.val ∈ v.val.val →
+        ∀ N : ℕ, ∃ C ε₀ : ℝ, 0 < ε₀ ∧ ∀ ε : Ioc (0 : ℝ) 1, (ε : ℝ) ≤ ε₀ →
+          |(∫ x in Metric.closedBall m.val (A.radius m), Real.exp (-U.U x / ε)) /
+              ((ε : ℝ) ^ ((d : ℝ) / 2) * Real.exp (-U.U m.val / ε)) -
+            minimumMassLeading A m * ∑ n ∈ Finset.range (N + 1),
+              massCoeff (hessianMatrix U.U U.smooth m.val) (Q m) (jet U.U U.smooth m.val) n *
+                (ε : ℝ) ^ n| ≤ C * (ε : ℝ) ^ (N + 1)) ∧
+      ∀ (v : {v : ↥G.V // v.val ∉ P.D}) (N : ℕ),
+        let hv := G.vertex_cluster v.val.val v.val.property
+        ∃ C ε₀ : ℝ, 0 < ε₀ ∧ ∀ ε : Ioc (0 : ℝ) 1, (ε : ℝ) ≤ ε₀ →
+          |clusterMass A hv ε / ((ε : ℝ) ^ ((d : ℝ) / 2) * Real.exp (-P.h / ε)) -
+            ∑ n ∈ Finset.range (N + 1), clusterMassCoeff A P.h hv Q n * (ε : ℝ) ^ n| ≤
+              C * (ε : ℝ) ^ (N + 1)
+```
+
+</details>
+
+#### meanTime_network
+
+**Exact network formula.** `EyringKramer.Multiwell.meanTime_network`,
+[EyringKramer/Frozen/Thm/Multiwell/MeanTimeNetwork.lean](EyringKramer/Frozen/Thm/Multiwell/MeanTimeNetwork.lean)
+
+Saddle neighborhoods for the level $h$ exist, and $B$ satisfies `IsMinimumBallTarget` (a finite
+union of disjoint minimum balls of positive radius). For every choice of saddle neighborhoods there are the box conductances
+$\kappa_\varepsilon(z)$ of the edges $z \in \mathcal E$, the grounded Laplacian
+$\mathsf L(\kappa_\varepsilon)$ is invertible, and with $T_\varepsilon$ the mean hitting time of
+$B$ the network mean
+
+$$
+S_\varepsilon = \bigl(\mathsf G(\kappa_\varepsilon) M_\varepsilon\bigr)(u)
+$$
+
+of the cluster masses is positive and, for every compact $K \subseteq u$, there are $C$,
+$c \gt 0$ and $\varepsilon_0 \gt 0$ with
+
+$$
+\Bigl|\frac{T_\varepsilon(x)}{S_\varepsilon} - 1\Bigr| \le C e^{-c/\varepsilon} \qquad (\varepsilon \le \varepsilon_0,\ x \in K).
+$$
+
+<details><summary>Lean statement</summary>
+
+```lean
+theorem meanTime_network {d : ℕ} {U : MorsePotential d} {L : CommonHeight U}
+    {G : ClusterGraph L} {A : MinimumBalls L} (P : ClusterStart G A) :
+    let B := absorbingSet P
+    Nonempty (SaddleNeighborhoods A P.h) ∧
+    ∃ hB : IsMinimumBallTarget U B, ∀ N : SaddleNeighborhoods A P.h,
+      ∃ (κ : Ioc (0 : ℝ) 1 → ↥G.E → ℝ)
+          (Q : ∀ ε, IsUnit (groundedLaplacian G P.D (κ ε)).det)
+          (T : Ioc (0 : ℝ) 1 → EuclideanSpace ℝ (Fin d) → ℝ),
+        (∀ ε z, IsSaddleConductance (N.box z.val) ε (κ ε z)) ∧
+        (∀ ε, IsNetworkMeanHittingTime U hB ε (T ε)) ∧
+        let S := fun ε => (groundedGreen G P.D (κ ε) (Q ε) *ᵥ fun v =>
+          clusterMass A (G.vertex_cluster v.val.val v.val.property) ε) P.u
+        (∀ ε, 0 < S ε) ∧
+        (∀ K : Set (EuclideanSpace ℝ (Fin d)), IsCompact K → K ⊆ P.u.val.val →
+          ∃ C c ε₀ : ℝ, 0 < c ∧ 0 < ε₀ ∧ ∀ ε : Ioc (0 : ℝ) 1, (ε : ℝ) ≤ ε₀ →
+            ∀ x ∈ K, |T ε x / S ε - 1| ≤ C * Real.exp (-c / ε))
+```
+
+</details>
+
+#### networkMeanTime_expansion
+
+**Mean hitting time expansion on a network.** `EyringKramer.Multiwell.networkMeanTime_expansion`,
+[EyringKramer/Frozen/Thm/Multiwell/NetworkMeanTimeExpansion.lean](EyringKramer/Frozen/Thm/Multiwell/NetworkMeanTimeExpansion.lean)
+
+$B$ satisfies `IsMinimumBallTarget`, the Hessians at the minima are positive definite,
+every edge $z \in \mathcal E$ has a saddle frame and corrector sequences, and the leading grounded
+Laplacian $\mathsf L(g)$, $g = (g_z)_{z \in \mathcal E}$, is invertible. Let
+$\mathsf G_0 = \mathsf L(g)^{-1}$, $C_n = \mathsf L\bigl((g_z b_n(z))_z\bigr)$, let
+$t_n$ = `networkTimeCoeff G₀ C M n` be the time coefficients (with $M_n = M^{(n)}$),
+$t^{(0)} = \mathsf G_0 M^{(0)}$, and define the weights
+
+$$
+w_M(v) = \frac{M^{(0)}(v)\ \mathsf G_0(u, v)}{t^{(0)}(u)}, \qquad
+w_E(z) = \frac{g_z\ \bigl(\nabla\mathsf G_0(u, \cdot)\bigr)_z\ \bigl(\nabla t^{(0)}\bigr)_z}{t^{(0)}(u)}.
+$$
+
+Then, with $T_\varepsilon$ the mean hitting time of $B$:
+
+1. $t_0 = t^{(0)}$ and $t^{(0)}(u) \gt 0$;
+2. the first relative correction is
+   $$\frac{t_1(u)}{t_0(u)} = \sum_{v \in I} w_M(v)\ \frac{M^{(1)}(v)}{M^{(0)}(v)} - \sum_{z \in \mathcal E} w_E(z)\ b_1(z),$$
+   with `clusterMassFirst` in place of the quotient (it is $0$ when $M^{(0)}(v) = 0$), and
+   $\sum_v w_M(v) = \sum_z w_E(z) = 1$;
+3. for every compact $K \subseteq u$ and every $N \in \mathbb N$, uniformly in $x \in K$,
+   $$\frac{T_\varepsilon(x)}{e^{(H - h)/\varepsilon}} = \sum_{n=0}^N t_n(u)\ \varepsilon^n + O(\varepsilon^{N+1}).$$
+
+<details><summary>Lean statement</summary>
+
+```lean
+theorem networkMeanTime_expansion {d : ℕ} {U : MorsePotential d} {L : CommonHeight U}
+    {G : ClusterGraph L} {A : MinimumBalls L} (P : ClusterStart G A) :
+    let B := absorbingSet P
+    let g₀ := fun z : ↥G.E => saddleLeading z.val
+    ∃ (hB : IsMinimumBallTarget U B)
+        (Q : ∀ m : ↥A.minima, (hessianMatrix U.U U.smooth m.val).PosDef)
+        (F : ∀ z : ↥G.E, SaddleFrame z.val)
+        (p : ↥G.E → ℕ → MvPolynomial (Fin d) ℝ)
+        (hp : ∀ z : ↥G.E, IsCorrectorSeq (F z).data (p z))
+        (h₀ : IsUnit (groundedLaplacian G P.D g₀).det)
+        (T : Ioc (0 : ℝ) 1 → EuclideanSpace ℝ (Fin d) → ℝ),
+      let I := {v : ↥G.V // v.val ∉ P.D}
+      let hv (v : I) : IsCluster L v.val.val := G.vertex_cluster v.val.val v.val.property
+      let G₀ : Matrix I I ℝ := groundedGreen G P.D g₀ h₀
+      let M₀ (v : I) : ℝ := clusterMassLeading A P.h (v := v.val.val) (hv v)
+      let M (n : ℕ) (v : I) : ℝ := clusterMassCoeff A P.h (v := v.val.val) (hv v) Q n
+      let b (z : ↥G.E) : ℕ → ℝ :=
+        @capCoeff d (F z).data (p z)
+          (show IsCorrectorSeq (F z).data (p z) from hp z)
+      let C (n : ℕ) : Matrix I I ℝ := groundedLaplacian G P.D (fun z => g₀ z * b z n)
+      let t : ℕ → I → ℝ := networkTimeCoeff G₀ C M
+      let t₀ : I → ℝ := G₀ *ᵥ M₀
+      let wM (v : I) : ℝ := M₀ v * G₀ P.u v / t₀ P.u
+      let wE (z : ↥G.E) : ℝ := g₀ z * edgeDifference G P.D z (G₀ P.u) *
+        edgeDifference G P.D z t₀ / t₀ P.u
+      (∀ ε, IsNetworkMeanHittingTime U hB ε (T ε)) ∧
+      t 0 = t₀ ∧ 0 < t₀ P.u ∧
+      t 1 P.u / t₀ P.u =
+        (∑ v, wM v * clusterMassFirst A P.h (v := v.val.val) (hv v) Q) -
+          (∑ z, wE z * b z 1) ∧
+      (∑ v, wM v) = 1 ∧ (∑ z, wE z) = 1 ∧
+      (∀ K : Set (EuclideanSpace ℝ (Fin d)), IsCompact K → K ⊆ P.u.val.val →
+        ∀ N : ℕ, ∃ C ε₀ : ℝ, 0 < ε₀ ∧ ∀ ε : Ioc (0 : ℝ) 1, (ε : ℝ) ≤ ε₀ →
+          ∀ x ∈ K, |T ε x / Real.exp ((L.H - P.h) / ε) -
+            ∑ n ∈ Finset.range (N + 1), t n P.u * (ε : ℝ) ^ n| ≤ C * (ε : ℝ) ^ (N + 1))
+```
+
+</details>
+
+#### twoCluster_meanTime
+
+**Two clusters joined by one saddle.** `EyringKramer.Multiwell.twoCluster_meanTime`,
+[EyringKramer/Frozen/Thm/Multiwell/TwoClusterMeanTime.lean](EyringKramer/Frozen/Thm/Multiwell/TwoClusterMeanTime.lean)
+
+Suppose $\mathcal V = \lbrace u, \mathrm{target}\rbrace$, $D = \lbrace\mathrm{target}\rbrace$, and
+$z$ is the only edge of $\mathcal E$ whose endpoints differ. Then $M^{(0)}(u) \gt 0$,
+$g_z \gt 0$, and there are a saddle frame at $z$ and a corrector sequence such that, with
+
+$$
+c_1 = \frac{M^{(1)}(u)}{M^{(0)}(u)} - b_1(z) = \frac{\sum_{m} \mu_m\ G(m; D^2U(m)^{-1})}{M^{(0)}(u)} - G(z; S_z^{-1}) + R_z
+$$
+
+(the sum over the minima $m \in u$ with $U(m) = h$, $G$ the Laplace correction `laplaceTerm`), for
+every compact $K \subseteq u$, uniformly in $x \in K$,
+
+$$
+\frac{T_\varepsilon(x)}{\frac{M^{(0)}(u)}{g_z}\ e^{(H - h)/\varepsilon}} = 1 + c_1\varepsilon + O(\varepsilon^2).
+$$
+
+(In Lean the denominator is written as the quotient of the leading mass
+$\varepsilon^{d/2}e^{-h/\varepsilon}M^{(0)}(u)$ by the leading conductance
+$\varepsilon^{d/2}e^{-H/\varepsilon}g_z$.)
+
+<details><summary>Lean statement</summary>
+
+```lean
+theorem twoCluster_meanTime {d : ℕ} {U : MorsePotential d} {L : CommonHeight U}
+    {G : ClusterGraph L} {A : MinimumBalls L} (P : ClusterStart G A)
+    (target : Set (EuclideanSpace ℝ (Fin d))) (hD : P.D = {target})
+    (hV : G.V = {P.u.val.val, target}) (z : ↥G.E)
+    (hz : G.tail z.val ≠ G.head z.val)
+    (hE : ∀ e : ↥G.E, G.tail e.val ≠ G.head e.val → e = z) :
+    let B := absorbingSet P
+    let hv := G.vertex_cluster P.u.val.val P.u.val.property
+    let M₀ := clusterMassLeading A P.h hv
+    let g₀ := saddleLeading z.val
+    ∃ (hB : IsMinimumBallTarget U B)
+        (Q : ∀ m : ↥A.minima, (hessianMatrix U.U U.smooth m.val).PosDef)
+        (F : SaddleFrame z.val)
+        (p : ℕ → MvPolynomial (Fin d) ℝ) (hp : IsCorrectorSeq F.data p)
+        (T : Ioc (0 : ℝ) 1 → EuclideanSpace ℝ (Fin d) → ℝ),
+      let c₁ := clusterMassFirst A P.h hv Q - capCoeff F.data p hp 1
+      let lead := fun (ε : Ioc (0 : ℝ) 1) =>
+        ((ε : ℝ) ^ ((d : ℝ) / 2) * Real.exp (-P.h / ε) * M₀) /
+          ((ε : ℝ) ^ ((d : ℝ) / 2) * Real.exp (-L.H / ε) * g₀)
+      (∀ ε, IsNetworkMeanHittingTime U hB ε (T ε)) ∧
+      0 < M₀ ∧ 0 < g₀ ∧
+      c₁ = ((∑ m ∈ Finset.univ.filter (fun m : ↥A.minima =>
+          m.val ∈ P.u.val.val ∧ U.U m.val = P.h),
+        minimumMassLeading A m *
+          laplaceTerm U.U U.smooth m.val (hessianMatrix U.U U.smooth m.val)⁻¹) / M₀) -
+        laplaceTerm U.U U.smooth z.val.val z.val.precision⁻¹ + saddleCorrection F p hp ∧
+      (∀ K : Set (EuclideanSpace ℝ (Fin d)), IsCompact K → K ⊆ P.u.val.val →
+        ∃ C ε₀ : ℝ, 0 < ε₀ ∧ ∀ ε : Ioc (0 : ℝ) 1, (ε : ℝ) ≤ ε₀ →
+          ∀ x ∈ K, |T ε x / lead ε - (1 + (ε : ℝ) * c₁)| ≤ C * (ε : ℝ) ^ 2)
+```
+
+</details>
+
+#### first_local_coefficients
+
+**First local coefficients.** `EyringKramer.Multiwell.first_local_coefficients`,
+[EyringKramer/Frozen/Thm/Multiwell/FirstLocalCoefficients.lean](EyringKramer/Frozen/Thm/Multiwell/FirstLocalCoefficients.lean)
+
+The Hessians at all local minima are positive definite and $a_1(m) = G(m; D^2U(m)^{-1})$ for every
+minimum $m$; every height saddle $z$ has a saddle frame for which every corrector sequence
+satisfies $b_1(z) = G(z; S_z^{-1}) - R_z$.
+
+<details><summary>Lean statement</summary>
+
+```lean
+theorem first_local_coefficients {d : ℕ} {U : MorsePotential d} {L : CommonHeight U}
+    (A : MinimumBalls L) :
+    (∃ Q : ∀ m : ↥A.minima, (hessianMatrix U.U U.smooth m.val).PosDef,
+      ∀ m : ↥A.minima,
+        massCoeff (hessianMatrix U.U U.smooth m.val) (Q m) (jet U.U U.smooth m.val) 1 =
+          laplaceTerm U.U U.smooth m.val (hessianMatrix U.U U.smooth m.val)⁻¹) ∧
+    ∀ z : HeightSaddle L, ∃ F : SaddleFrame z, ∀ p (hp : IsCorrectorSeq F.data p),
+      capCoeff F.data p hp 1 = laplaceTerm U.U U.smooth z.val z.precision⁻¹ -
+        saddleCorrection F p hp
+```
+
+</details>
+
+#### saddleCorrection_eq_spectral
+
+**The saddle correction in derivatives.** `EyringKramer.Multiwell.saddleCorrection_eq_spectral`,
+[EyringKramer/Frozen/Thm/Multiwell/SaddleCorrectionSpectral.lean](EyringKramer/Frozen/Thm/Multiwell/SaddleCorrectionSpectral.lean)
+
+Every height saddle $z$ has a saddle frame, $S_z$ has an orthonormal eigenbasis, and for every
+corrector sequence and every orthonormal eigenbasis $v_1,\dots,v_d$ of $S_z$ with eigenvalues
+$\nu_i$, with $M_{ij} = \tfrac12 D^3U(z)[e_z, v_i, v_j]$ and $s_0 = \sum_i M_{ii}/\nu_i$,
+
+$$
+R_z = \frac{s_0^2}{\lambda_z} + \sum_i \frac{2M_{ii}^2}{\nu_i^2(\lambda_z + 2\nu_i)} + \sum_{i \lt j}\frac{4M_{ij}^2}{\nu_i\nu_j(\lambda_z + \nu_i + \nu_j)}.
+$$
+
+<details><summary>Lean statement</summary>
+
+```lean
+theorem saddleCorrection_eq_spectral {d : ℕ} {U : MorsePotential d} {L : CommonHeight U}
+    (z : HeightSaddle L) :
+    ∃ F : SaddleFrame z,
+      (∃ (v : OrthonormalBasis (Fin d) ℝ (EuclideanSpace ℝ (Fin d))) (ν : Fin d → ℝ),
+        ∀ i, z.precision *ᵥ WithLp.ofLp (v i) = ν i • WithLp.ofLp (v i)) ∧
+      ∀ p (hp : IsCorrectorSeq F.data p),
+        ∀ (v : OrthonormalBasis (Fin d) ℝ (EuclideanSpace ℝ (Fin d))) (ν : Fin d → ℝ),
+          (∀ i, z.precision *ᵥ WithLp.ofLp (v i) = ν i • WithLp.ofLp (v i)) →
+          let M : Fin d → Fin d → ℝ := fun i j =>
+            (1 / 2) * iteratedFDeriv ℝ 3 U.U z.val ![z.axis, v i, v j]
+          let s₀ : ℝ := ∑ i, M i i / ν i
+          saddleCorrection F p hp =
+            s₀ ^ 2 / z.lam + (∑ i, 2 * M i i ^ 2 / (ν i ^ 2 * (z.lam + 2 * ν i))) +
+              ∑ i, ∑ j, if i < j then
+                4 * M i j ^ 2 / (ν i * ν j * (z.lam + ν i + ν j)) else 0
+```
+
+</details>
+
 ## Verification
 
 ### What is checked
 
 - **Statements.** Every definition and main theorem lives in its own file under
-  [`EyringKramer/Frozen/`](EyringKramer/Frozen) (41 definitions in `Defs/`, 23 theorems in
-  `Thm/`, exactly one declaration per file). [`formalization/manifest.json`](formalization/manifest.json)
+  [`EyringKramer/Frozen/`](EyringKramer/Frozen) (73 definitions in `Defs/`, 33 theorems in
+  `Thm/`, 32 and 10 of them in the `Multiwell/` subdirectories, exactly one declaration per
+  file). [`formalization/manifest.json`](formalization/manifest.json)
   records SHA-256 hashes of each definition file and, for each theorem file, of all bytes before
   and after the proof body, together with the files of the definitions it uses. Each theorem's
-  proof body is the one-line `by exact EyringKramer.Provider.<name> …`; the actual proofs are in
+  proof body is the one-line `by exact EyringKramer.Provider.<name> …` (for the multiwell
+  theorems `EyringKramer.Provider.Multiwell.<name>`); the actual proofs are in
   the rest of the library. A reader who has checked the statements in `Frozen/` (and the
   definitions they use) need not read anything else to know what is proved.
-- **Proofs.** All 23 theorems are proved without `sorry`, and each depends only on the axioms
+- **Proofs.** All 33 theorems are proved without `sorry`, and each depends only on the axioms
   `propext`, `Classical.choice` and `Quot.sound`.
 - **Kernel.** The guard suite recompiles the project and replays every module's environment in
   the Lean kernel.
@@ -1020,9 +1572,10 @@ theorem saddleAxis_spec {d : ℕ} (V : EKPotential d) :
   - the transitive Mathlib dependencies (batteries, aesop, Qq, ProofWidgets, plausible,
     LeanSearchClient, import-graph, Cli) at the commits listed in the manifest.
 - Python 3.10 or newer for the checking scripts.
-- A machine with several cores and about 5 GB of free memory (peak usage). After the
-  dependencies are built, a full build of the project takes about 4 minutes on a many-core
-  machine, and the full guard suite about 40 minutes.
+- A machine with several cores and about 5 GB of free memory (peak usage). On a 24-core
+  machine, `lake exe cache get` followed by `lake build` in a fresh clone (downloading the
+  Mathlib cache and compiling the needed Tau Ceti modules and the whole library) took about
+  16–17 minutes, and the full guard suite about an hour.
 
 ### Build
 
@@ -1035,6 +1588,10 @@ lake build           # builds the needed Tau Ceti modules from source, then the 
 
 Tau Ceti has no artifact cache; the first `lake build` compiles the Tau Ceti modules the library
 imports (several hundred files) before the project itself.
+
+The build prints style-linter warnings (`linter.style.openClassical`) for some files in
+`EyringKramer/Frozen/`. They concern coding style only and do not affect the statements or
+proofs.
 
 ### Axioms
 
@@ -1052,14 +1609,14 @@ run with `lake env lean Axioms.lean` prints
 'EyringKramer.capacity_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-To check all 23 theorems, one Lean process per theorem (this is what CI runs):
+To check all 33 theorems, one Lean process per theorem (this is what CI runs):
 
 ```sh
 bash scripts/check_axioms.sh
 ```
 
 It prints the axioms of each theorem and ends with `AXIOMS OK` only if every theorem depends on
-exactly these three axioms. (Importing all 23 theorem modules into a single Lean process maps
+exactly these three axioms. (Importing all 33 theorem modules into a single Lean process maps
 every `.olean` of the dependency closure into memory and can exceed the default Linux limit
 `vm.max_map_count`; one process per theorem avoids this.)
 
@@ -1071,7 +1628,8 @@ python3 scripts/check_frozen_anchors.py --root . --manifest formalization/manife
 
 prints `FROZEN-ANCHOR GUARD OK` when every file in `EyringKramer/Frozen/` matches its recorded
 hashes, contains exactly one declaration with the recorded name, and every theorem body is the
-one-line delegation to its implementation (`EyringKramer.Provider.<name>`).
+one-line delegation to its implementation (`EyringKramer.Provider.<name>` or
+`EyringKramer.Provider.Multiwell.<name>`).
 
 ### Guard suite and kernel replay
 
@@ -1104,7 +1662,7 @@ and are not replayed by this suite.
 
 | Directory | Contents |
 | --- | --- |
-| [`EyringKramer/Frozen/`](EyringKramer/Frozen) | The 41 definitions (`Defs/`) and 23 main theorem statements (`Thm/`), one per file |
+| [`EyringKramer/Frozen/`](EyringKramer/Frozen) | The 73 definitions (`Defs/`) and 33 main theorem statements (`Thm/`), one per file; the multiwell ones in `Defs/Multiwell/` and `Thm/Multiwell/` |
 | [`EyringKramer/Provider/`](EyringKramer/Provider) | One module per main theorem, proving it from the rest of the library |
 | [`EyringKramer/Foundations/`](EyringKramer/Foundations) | Gibbs measure, generator, weak gradients, weighted Sobolev spaces, saddle coordinates |
 | [`EyringKramer/Setting/`](EyringKramer/Setting) | Consequences of the assumptions: saddle spectrum and Taylor expansions, smooth domains, boundary traces |
@@ -1118,6 +1676,7 @@ and are not replayed by this suite.
 | [`EyringKramer/Time/`](EyringKramer/Time) | Mean hitting time: capacity quotient, Laplace expansion of the well mass, time coefficients |
 | [`EyringKramer/Coefficients/`](EyringKramer/Coefficients) | Explicit weight polynomials and first two coefficients, inverse formula, sign-change example |
 | [`EyringKramer/Examples/`](EyringKramer/Examples) | The sharpness example (`Sharpness/`) and the quartic double well (`Quartic/`) |
+| [`EyringKramer/Multiwell/`](EyringKramer/Multiwell) | Multiwell landscapes: saddle spectra and sublevel geometry (`Geometry/`), exterior Poisson problems and Gibbs coercivity (`Analytic/`), local saddle boxes and conductance expansions (`LocalSaddle/`), cluster mass expansions (`Mass/`), the grounded network and time coefficients (`Network/`), the comparison with the network formula (`Comparison/`), shared foundations (`Foundations/`) |
 | [`EyringKramer/Lib/`](EyringKramer/Lib) | General-purpose lemmas (calculus, Gaussians, geometry, linear algebra, measure theory, ODE, Sobolev, topology) |
 | [`formalization/`](formalization) | `manifest.json` (statement hashes) and `environment.json` (pinned environment) |
 | [`scripts/`](scripts) | `check_frozen_anchors.py` and the guard suite `guards/` |
@@ -1130,7 +1689,10 @@ and are not replayed by this suite.
   `EyringKramer/Lib/Sobolev/ChartChainRule.lean`, `EyringKramer/Lib/Sobolev/ChartJacobian.lean`,
   `EyringKramer/Lib/Sobolev/Pullback.lean`, `EyringKramer/Lib/ODE/SmoothFlow.lean`,
   `EyringKramer/Poisson/Sobolev.lean`, `EyringKramer/Localization/EulerApproximation.lean`,
-  `EyringKramer/Localization/WeakEstimates.lean`, `EyringKramer/Setting/NormalSliceEmbedding.lean`.
+  `EyringKramer/Localization/WeakEstimates.lean`, `EyringKramer/Setting/NormalSliceEmbedding.lean`,
+  `EyringKramer/Multiwell/Analytic/DimensionOneLift.lean`,
+  `EyringKramer/Multiwell/Analytic/RescaledEstimates.lean`,
+  `EyringKramer/Multiwell/Analytic/WeightedDensity.lean`.
 - [`scripts/guards/KernelReplay.lean`](scripts/guards/KernelReplay.lean) adapts
   `LeanChecker.replayFromImports` from Lean 4 (Kim Morrison, Sebastian Ullrich; Apache 2.0); see
   [`scripts/guards/NOTICE`](scripts/guards/NOTICE) and [`scripts/guards/LICENSE`](scripts/guards/LICENSE).

@@ -48,7 +48,7 @@ are required. The Python 3.10 TOML fallback accepts the repository's simple
    external imports must resolve in manifest-package sources/caches or the
    pinned toolchain. External packages are the explicit trust boundary;
    project-to-project edges are never treated as external. Provider-to-own-anchor
-   reachability is checked even after sealing. A zero-draft quarantine is
+   reachability is checked even when every anchor is SEALED. A zero-draft quarantine is
    explicitly reported `VACUOUS`.
 5. Compile the selected modules' project import closure, one target at a time
    under `nice -n 5`, into a fresh temporary directory. Invoke the pinned Lean

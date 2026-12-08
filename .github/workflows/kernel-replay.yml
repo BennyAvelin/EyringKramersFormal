@@ -25,6 +25,16 @@ jobs:
           available_kib="$(df -Pk . | awk 'NR==2 {print $4}')"
           test "$available_kib" -ge 20971520
 
+      - name: Raise the memory-map limit for Lean processes
+        run: |
+          set -Eeuo pipefail
+          # Each Lean process maps every imported .olean; large import closures can exceed
+          # the default vm.max_map_count (65530) on some images.
+          echo "vm.max_map_count before: $(sysctl -n vm.max_map_count)"
+          if [ "$(sysctl -n vm.max_map_count)" -lt 1048576 ]; then
+            sudo sysctl -w vm.max_map_count=1048576
+          fi
+
       - name: Install elan
         run: |
           set -Eeuo pipefail
@@ -47,5 +57,5 @@ jobs:
       - name: Build dependencies
         run: lake build EyringKramer
 
-      - name: Landing guards with full kernel replay
+      - name: Guard suite with full kernel replay
         run: bash scripts/guards/run_all.sh --all
