@@ -56,7 +56,7 @@
       "split_policy": {
         "source_group": "def-CapCoeff",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "20ea0111e2d1e1124082a3054f638685489ec795da5e13147848d695987d59c8"
     },
@@ -122,7 +122,7 @@
       "split_policy": {
         "source_group": "def-Capacity",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "e72509f59ea706cd29329c888ba1bab215cc5beff211e8584b3d81c43cee2a08"
     },
@@ -151,7 +151,7 @@
       "split_policy": {
         "source_group": "def-CorrectorData",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "29fe5314ec0d24dc2cf7dfd60184ceb0b146ab04dc8dbd8772d5a30989a81c85"
     },
@@ -185,7 +185,7 @@
       "split_policy": {
         "source_group": "def-CorrectorField",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "1def222afe7c437f2680bd1b444a074e240ac818e098203b562877590308cefd"
     },
@@ -223,7 +223,7 @@
       "split_policy": {
         "source_group": "def-EKPotential",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "c42d6745b26d2d24074bf1755535d70d2e914e779c4b853e26340e59a726188c"
     },
@@ -277,7 +277,7 @@
       "split_policy": {
         "source_group": "def-EkTime",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "e0aab7f930146b975d07f6be82565c18955db20e493eea7a6dbb11142438f3da"
     },
@@ -306,7 +306,7 @@
       "split_policy": {
         "source_group": "def-GaussMean",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "2b32d99065671f9cae5facb334a864de1e16fb4157ce1ef4c3d7e462c903c07c"
     },
@@ -348,7 +348,7 @@
       "split_policy": {
         "source_group": "def-Gibbs",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "e820d38f5996b83134ec0ed90a26e88b58dc4bbf6fb4a1aebbbf495365be7ce7"
     },
@@ -377,7 +377,7 @@
       "split_policy": {
         "source_group": "def-HessianMatrix",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
     },
@@ -406,7 +406,7 @@
       "split_policy": {
         "source_group": "def-IsC1Hypersurface",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "6b85486e96f857ff262ecc7ebfc8fee802852b6f0f2b1456cc0fe8aa76351321"
     },
@@ -444,7 +444,7 @@
       "split_policy": {
         "source_group": "def-IsCorrectorSeq",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "5921e2265c575aa75eadb938d621f08b2485909fe4a17933a3f509e4f8f9b84c"
     },
@@ -478,7 +478,7 @@
       "split_policy": {
         "source_group": "def-IsEKPotential",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "ec7de95663fdd7ade2028d6fe6de2eb1fa840befce272b14304d9bd41ba7d89d"
     },
@@ -540,7 +540,7 @@
       "split_policy": {
         "source_group": "def-IsMeanHittingTime",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "876c49796d2a39c7a7d06cf27e14e2e548dd32d05b6bec2389d1d9d1c449cb88"
     },
@@ -598,7 +598,7 @@
       "split_policy": {
         "source_group": "def-IsNonnegPoissonSolution",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "be41058637e271b2c4cfb877fe89b7afbab8c6ff36a0baa23a9190ef8e99fed5"
     },
@@ -627,7 +627,7 @@
       "split_policy": {
         "source_group": "def-IsPiecewiseC1",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "4ebb45e40eaf8227a1141311c447fb8e9561f6645087743a4afdac5389ade68d"
     },
@@ -656,7 +656,7 @@
       "split_policy": {
         "source_group": "def-IsSmoothBoundedDomain",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "e3a016b9c7c83f704ab41f69bdddd3b95cef985be7c2ded3b3d7b11fa9167a03"
     },
@@ -685,7 +685,7 @@
       "split_policy": {
         "source_group": "def-IsWeakGradient",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "eb98d2b363fc4a1f9ae252e6d16998e66d5e5d03474d7b36c08c959d54d36ffa"
     },
@@ -714,7 +714,7 @@
       "split_policy": {
         "source_group": "def-Jet",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "dca0e701d674af2831cc4851a208b5aef6d5f5b31738ee41166ba97f92f98325"
     },
@@ -760,7 +760,7 @@
       "split_policy": {
         "source_group": "def-MassBall",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "9e58d5fc39d87de23f6e1fa0cfedcbf936566bb525375f6ab766a4d442ed3f80"
     },
@@ -798,7 +798,7 @@
       "split_policy": {
         "source_group": "def-MassCoeff",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "0e8c5921b509e434fc6068955afee20a9df22b26ece7c846e63f22c1a91df278"
     },
@@ -868,7 +868,7 @@
       "split_policy": {
         "source_group": "def-MinCut",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "0bd746a727f6b3c404f2d125a92bcdfa9fc47ab4ac2021bf27b9ad4e1b293dc2"
     },
@@ -897,7 +897,7 @@
       "split_policy": {
         "source_group": "def-OuOperator",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "d69cabba06f58d0380925c0c7f25850fb74ffcd2360bfd2c379991f9f432a531"
     },
@@ -926,7 +926,7 @@
       "split_policy": {
         "source_group": "def-QuarticPotential",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "3c24991f8c18cee4c857d5a9e98aecea888fbf83d97f2cc327751ce03c4c7d83"
     },
@@ -980,7 +980,7 @@
       "split_policy": {
         "source_group": "def-SaddleAbsHessian",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "59e395f02fc20cfe94e76ce07f1bfd38f27ff1b2f39727fe984af6a127c1c7f4"
     },
@@ -1026,7 +1026,7 @@
       "split_policy": {
         "source_group": "def-SaddleAxis",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
     },
@@ -1092,7 +1092,7 @@
       "split_policy": {
         "source_group": "def-SaddleCorrectorData",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "a439ee7f702a788de064808ab7db694e384a4e091ea9bf301f216f6a075542e8"
     },
@@ -1146,7 +1146,7 @@
       "split_policy": {
         "source_group": "def-SaddleI",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "59153c5bd0cf5edf5c98277f366367edb0873a175a628ddf13efde01d7e73f8b"
     },
@@ -1208,7 +1208,7 @@
       "split_policy": {
         "source_group": "def-SaddleK",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "95f9c6cf5eb256144ea8e1e84274ee4596ec8fa4819c37504f5fea94ba031410"
     },
@@ -1258,7 +1258,7 @@
       "split_policy": {
         "source_group": "def-SaddleLam",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "d3bee0e6e0d74f29abee63b16fafdd0f607b245c714ce488cb0fc1198c007e63"
     },
@@ -1300,7 +1300,7 @@
       "split_policy": {
         "source_group": "def-SaddleProj",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "a2fb006dbeeb986518451e66710154e65d10f9de509c5de3c9b50c363a6bc841"
     },
@@ -1350,7 +1350,7 @@
       "split_policy": {
         "source_group": "def-SaddleZ",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "ec5912290901174315ab2371d51509b31c3e9aa0bc2b628ca94239b523828eae"
     },
@@ -1388,7 +1388,7 @@
       "split_policy": {
         "source_group": "def-SeparatingSurfaces",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "4a0ed0aa567560b0eec0fbbf1099c7b4d369ee84b8e0cc302c9f97244f246dff"
     },
@@ -1442,7 +1442,7 @@
       "split_policy": {
         "source_group": "def-Terminals",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "436e391bca2c93f8aac5d2d50ba9a2f59aaa9d6deeb64123f69cf560b5f48c02"
     },
@@ -1471,7 +1471,7 @@
       "split_policy": {
         "source_group": "def-TimeCoeff",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "dac1ecd4bb8477c11f1e15559e43dc9c4f64f6fd54e28d357a3b2c771ab2c7b2"
     },
@@ -1500,7 +1500,7 @@
       "split_policy": {
         "source_group": "def-WeightPoly",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "66323ad2d5e3b703e87b9823435c9f8508ea9961cfb7869e8b0b35f449bcfb79"
     },
@@ -1562,7 +1562,7 @@
       "split_policy": {
         "source_group": "def-WeightedDist",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "c3f0b0cd84c3b46d1e0388887f1fa9b9b81db15cd281b4056b100f9d836ccc1b"
     },
@@ -1604,7 +1604,7 @@
       "split_policy": {
         "source_group": "def-WellA",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "b0d9aaa75d2de80078e258bfba28209ffc28544a31747833432e9e31a74b45b2"
     },
@@ -1646,7 +1646,7 @@
       "split_policy": {
         "source_group": "def-WellB",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "2b62788c37450ad44fee83e22c51b233d24acce78c7423c6ea766236a8a652b2"
     },
@@ -1696,7 +1696,7 @@
       "split_policy": {
         "source_group": "def-WellMass",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "8382cf2a0d9c75dadc0aa2a250bbe95e329f2f6c851cab9277a8a4f0c5bb0bb9"
     },
@@ -1754,7 +1754,7 @@
       "split_policy": {
         "source_group": "thm-CapCoeffInverse",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.CapCoeffInverse",
@@ -1857,7 +1857,7 @@
       "split_policy": {
         "source_group": "thm-CapCoeffJetDependence",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.CapCoeffJetDependence",
@@ -1960,7 +1960,7 @@
       "split_policy": {
         "source_group": "thm-CapCoeffOne",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.CapCoeffOne",
@@ -2027,7 +2027,7 @@
       "split_policy": {
         "source_group": "thm-CapCoeffOneExample",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.CapCoeffOneExample",
@@ -2094,7 +2094,7 @@
       "split_policy": {
         "source_group": "thm-CapCoeffTwo",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.CapCoeffTwo",
@@ -2237,7 +2237,7 @@
       "split_policy": {
         "source_group": "thm-CapacityExpansion",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.CapacityExpansion",
@@ -2324,7 +2324,7 @@
       "split_policy": {
         "source_group": "thm-CorrectorSeqExistsUnique",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.CorrectorSeqExistsUnique",
@@ -2423,7 +2423,7 @@
       "split_policy": {
         "source_group": "thm-GeometricCapacity",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.GeometricCapacity",
@@ -2530,7 +2530,7 @@
       "split_policy": {
         "source_group": "thm-GeometryEstimate",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.GeometryEstimate",
@@ -2581,7 +2581,7 @@
       "split_policy": {
         "source_group": "thm-MassCoeffExplicit",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.MassCoeffExplicit",
@@ -2656,7 +2656,7 @@
       "split_policy": {
         "source_group": "thm-MeanHittingTimeExistsUnique",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.MeanHittingTimeExistsUnique",
@@ -2835,7 +2835,7 @@
       "split_policy": {
         "source_group": "thm-MeanTimeExpansion",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.MeanTimeExpansion",
@@ -2950,7 +2950,7 @@
       "split_policy": {
         "source_group": "thm-QuarticDivergence",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.QuarticDivergence",
@@ -3029,7 +3029,7 @@
       "split_policy": {
         "source_group": "thm-QuarticMeanTime",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.QuarticMeanTime",
@@ -3092,7 +3092,7 @@
       "split_policy": {
         "source_group": "thm-SaddleAxisSpec",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.SaddleAxisSpec",
@@ -3251,7 +3251,7 @@
       "split_policy": {
         "source_group": "thm-Sharpness",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.Sharpness",
@@ -3294,7 +3294,7 @@
       "split_policy": {
         "source_group": "thm-TimeCoeffExplicit",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.TimeCoeffExplicit",
@@ -3405,7 +3405,7 @@
       "split_policy": {
         "source_group": "thm-TimeCoeffJetDependence",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.TimeCoeffJetDependence",
@@ -3464,7 +3464,7 @@
       "split_policy": {
         "source_group": "thm-TwoWells",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.TwoWells",
@@ -3507,7 +3507,7 @@
       "split_policy": {
         "source_group": "thm-WeightPolyExplicit",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.WeightPolyExplicit",
@@ -3545,7 +3545,7 @@
       "split_policy": {
         "source_group": "def-DerivTensor",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "a8c38bae3b701dad129d8d743bf3b695488617ed45ccfc0397af89f84b2244ae"
     },
@@ -3579,7 +3579,7 @@
       "split_policy": {
         "source_group": "def-LaplaceTerm",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "d8c64906b3b942a728e0913d59eeffc2070990cb4dc4bb1ec3cac4321a546f8a"
     },
@@ -3645,7 +3645,7 @@
       "split_policy": {
         "source_group": "thm-MassCoeffOneDerivatives",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.MassCoeffOneDerivatives",
@@ -3756,7 +3756,7 @@
       "split_policy": {
         "source_group": "thm-CapCoeffOneDerivatives",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.CapCoeffOneDerivatives",
@@ -3875,7 +3875,7 @@
       "split_policy": {
         "source_group": "thm-TimeCoeffOneDerivatives",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.TimeCoeffOneDerivatives",
@@ -3918,7 +3918,7 @@
       "split_policy": {
         "source_group": "def-MultiwellMorsePotential",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "eab6aa11869d2bded67b2dc687b8aa3ae0e931637036f83e338166ce57457b7c"
     },
@@ -3956,7 +3956,7 @@
       "split_policy": {
         "source_group": "def-MultiwellCommonHeight",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "fecb9a939ee1a93f262d822712aa25c6ee400a51dcf5356871c358a21790e51a"
     },
@@ -3998,7 +3998,7 @@
       "split_policy": {
         "source_group": "def-MultiwellHeightSaddle",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "e7080ca143b96ff899d15d61bd0a1d314774a161f364759fb28c013fe33e4922"
     },
@@ -4040,7 +4040,7 @@
       "split_policy": {
         "source_group": "def-MultiwellIsCluster",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "36ea343e463aa6209ff759784a39257b17aaf647de94d9db16f823b8813f8a27"
     },
@@ -4086,7 +4086,7 @@
       "split_policy": {
         "source_group": "def-MultiwellHeightSaddleProj",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "46df007e449cb1973b1c732997b12b63b1eb0633327290994d5ba236aac88b98"
     },
@@ -4136,7 +4136,7 @@
       "split_policy": {
         "source_group": "def-MultiwellHeightSaddleAxis",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "02336b9ec4b4d80b4aa35cf68cae900fd628022953d3a3dbc942ac32d90cb207"
     },
@@ -4190,7 +4190,7 @@
       "split_policy": {
         "source_group": "def-MultiwellHeightSaddleLam",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "cf1eb5d77b4e7b4be402a1131c60517afbdf669d70425e75a1db581fe4061c64"
     },
@@ -4248,7 +4248,7 @@
       "split_policy": {
         "source_group": "def-MultiwellHeightSaddlePrecision",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "6c482e30c882bbe629990204581ca1c1beeaaac494a1a2de8b8619a68b0dbe82"
     },
@@ -4310,7 +4310,7 @@
       "split_policy": {
         "source_group": "def-MultiwellSaddleFrame",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "36dc37eab28ae1d6660687cc8df1007d680ab8afc5e279e81ffed62a3b04f5a8"
     },
@@ -4372,7 +4372,7 @@
       "split_policy": {
         "source_group": "thm-MultiwellHeightSaddleAxisSpec",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.Multiwell.HeightSaddleAxisSpec",
@@ -4455,7 +4455,7 @@
       "split_policy": {
         "source_group": "def-MultiwellSaddleFrameData",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "5c1e2853c702467429f8858b3d61e94257d46b21cd3b28a9120c4bbc4144fd7a"
     },
@@ -4513,7 +4513,7 @@
       "split_policy": {
         "source_group": "def-MultiwellClusterGraph",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "678ec3c3bd8a4423f3d85cbf05e7756fa6c8dd3b347d687fa02df1ce181fecac"
     },
@@ -4555,7 +4555,7 @@
       "split_policy": {
         "source_group": "def-MultiwellMinimumBalls",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "7c98240a4ac428aac044094108b664dfbfb0975a37ce8df9e302d0c2bbb66d68"
     },
@@ -4621,7 +4621,7 @@
       "split_policy": {
         "source_group": "def-MultiwellClusterStart",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "c61d94f5139eea40516b8ebdfe3e1f63e0b232d59b633f7e55a7017c0e438584"
     },
@@ -4691,7 +4691,7 @@
       "split_policy": {
         "source_group": "def-MultiwellAbsorbingSet",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "5e9ee118bb5ab10a0f9ca9a425b5d2b5e0136213da009e64b90c5cfaa2719a73"
     },
@@ -4729,7 +4729,7 @@
       "split_policy": {
         "source_group": "def-MultiwellIsMinimumBallTarget",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "c7271b148f520a53a5b1fe205795394050723ea78ada9effb1db38805b5f1dca"
     },
@@ -4771,7 +4771,7 @@
       "split_policy": {
         "source_group": "def-MultiwellIsNetworkMeanHittingTime",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "63a596d784dfe24669281e2b7e997d620df4bf703f3e3a33af28d0d79fb4600a"
     },
@@ -4817,7 +4817,7 @@
       "split_policy": {
         "source_group": "thm-MultiwellNetworkMeanHittingTimeExistsUnique",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.Multiwell.NetworkMeanHittingTimeExistsUnique",
@@ -4888,7 +4888,7 @@
       "split_policy": {
         "source_group": "def-MultiwellEdgeDifference",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "8e6949db35e97c66d9b84faca45e0e6f57c9d8ff74402a2d26fe6b0c75a277ef"
     },
@@ -4954,7 +4954,7 @@
       "split_policy": {
         "source_group": "def-MultiwellGroundedLaplacian",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "51b9203ec2504d86d555f3a5d69cdfed8f7d69d9204b7dddf745a4d68ab4967f"
     },
@@ -5024,7 +5024,7 @@
       "split_policy": {
         "source_group": "def-MultiwellGroundedGreen",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "4a77ce3f4e0a7787138188f59137417f74c76f6872addfa846f02679f4e501f5"
     },
@@ -5070,7 +5070,7 @@
       "split_policy": {
         "source_group": "def-MultiwellMinimumMassLeading",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "e520d26fe289715f989ac74eba6051be015d742f1d530edccd32720e9feeae6c"
     },
@@ -5128,7 +5128,7 @@
       "split_policy": {
         "source_group": "def-MultiwellSaddleLeading",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "16cd09cd52e19d7d3337700d528029f4a1ea1e03d1add708951507baa7deba4e"
     },
@@ -5182,7 +5182,7 @@
       "split_policy": {
         "source_group": "def-MultiwellClusterMassLeading",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "df4a390600ca07372f1a6fa6f9d527ed1852eaa65d12d7909c994203ef01abac"
     },
@@ -5252,7 +5252,7 @@
       "split_policy": {
         "source_group": "def-MultiwellClusterMassCoeff",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "d6969a8dff5dd139c0deacd1291934ba86570dacbadf902d0a221e07e8025634"
     },
@@ -5330,7 +5330,7 @@
       "split_policy": {
         "source_group": "def-MultiwellClusterMassFirst",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "961342c0a7c1d410ee91062cc71b46871e4a908053ce1dbf648e7e766e5216c2"
     },
@@ -5380,7 +5380,7 @@
       "split_policy": {
         "source_group": "def-MultiwellClusterMass",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "39414f4616bb42c81f987e07a2f27317ed6bde591bd3d45d1994a8e0e61a5386"
     },
@@ -5482,7 +5482,7 @@
       "split_policy": {
         "source_group": "def-MultiwellSaddleCorrection",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "5f5191b5ba55377d89ca5e15fb8bcff6112f08aa0170cd7478a6869368d2bda6"
     },
@@ -5544,7 +5544,7 @@
       "split_policy": {
         "source_group": "def-MultiwellSaddleQuadratics",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "5b03ef4432b755feb15ad09af89104db3ffbc5f36d1cc8af414c3ea7cc9f8610"
     },
@@ -5610,7 +5610,7 @@
       "split_policy": {
         "source_group": "def-MultiwellSaddleBox",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "593be575679ad60303d4860e1807e3ba1a9183d9cd11805d2244a8554e2a54d2"
     },
@@ -5680,7 +5680,7 @@
       "split_policy": {
         "source_group": "def-MultiwellSaddleBoxDomain",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "5a6d74bf57684c0fad4cfe84536bc6deaef0d9b8b168ca1521d1d6ac630b20da"
     },
@@ -5758,7 +5758,7 @@
       "split_policy": {
         "source_group": "def-MultiwellIsSaddleConductance",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "583161c67b27ca0d82054ad90b6095ba6d3d42f0ea346a3135b1ce9b7ead9365"
     },
@@ -5840,7 +5840,7 @@
       "split_policy": {
         "source_group": "thm-MultiwellSaddleConductanceExistsUnique",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.Multiwell.SaddleConductanceExistsUnique",
@@ -5931,7 +5931,7 @@
       "split_policy": {
         "source_group": "def-MultiwellSaddleNeighborhoods",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "fed806678a57b807d5874ef41dee263e90fb663cd3e08fca50e605758df70922"
     },
@@ -5960,7 +5960,7 @@
       "split_policy": {
         "source_group": "def-MultiwellNetworkTimeCoeff",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "full_file_sha256": "f2d1b569255a8d1bd061043c528edf1e3a982ed2d3aba08049bd4ab2b0172e38"
     },
@@ -6058,7 +6058,7 @@
       "split_policy": {
         "source_group": "thm-MultiwellClusterMassExpansion",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.Multiwell.ClusterMassExpansion",
@@ -6197,7 +6197,7 @@
       "split_policy": {
         "source_group": "thm-MultiwellSaddleConductanceExpansion",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.Multiwell.SaddleConductanceExpansion",
@@ -6328,7 +6328,7 @@
       "split_policy": {
         "source_group": "thm-MultiwellFirstLocalCoefficients",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.Multiwell.FirstLocalCoefficients",
@@ -6447,7 +6447,7 @@
       "split_policy": {
         "source_group": "thm-MultiwellSaddleCorrectionSpectral",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.Multiwell.SaddleCorrectionSpectral",
@@ -6586,7 +6586,7 @@
       "split_policy": {
         "source_group": "thm-MultiwellMeanTimeNetwork",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.Multiwell.MeanTimeNetwork",
@@ -6765,7 +6765,7 @@
       "split_policy": {
         "source_group": "thm-MultiwellNetworkMeanTimeExpansion",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.Multiwell.NetworkMeanTimeExpansion",
@@ -6940,7 +6940,7 @@
       "split_policy": {
         "source_group": "thm-MultiwellTwoClusterMeanTime",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "author decision"
+        "decision_ref": "author decision"
       },
       "implementation": {
         "module": "EyringKramer.Provider.Multiwell.TwoClusterMeanTime",

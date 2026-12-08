@@ -999,12 +999,20 @@ theorem saddleAxis_spec {d : ℕ} (V : EKPotential d) :
 ## Multiwell landscapes with tied saddles
 
 The second part of the library treats a Morse potential with arbitrarily many minima and saddles,
-in the case where all relevant saddles have the same height $H$. The wells below $H$ form a graph
-whose edges are the saddles at height $H$, and the mean hitting time of the union of small balls
-around the minima in a set of target wells is given, up to exponentially small relative errors, by a grounded network problem on this graph with
-local saddle conductances and cluster masses as data. The library proves full asymptotic
-expansions of all these ingredients, the resulting all-orders expansion of the mean hitting time,
-and explicit first-order coefficients.
+in the case where the relevant saddles all have the same height $H$ and index one. The clusters
+(connected components of $\lbrace U \lt H\rbrace$) and the saddles at height $H$ form a
+multigraph. The theorems work on a finite connected set $\mathcal V$ of clusters together with a
+finite set $\mathcal E$ of height saddles that contains every height saddle joining two distinct
+clusters at least one of which lies in $\mathcal V$ (`ClusterGraph`). Given starting data
+(`ClusterStart`: a level $h \lt H$, target clusters $D \subseteq \mathcal V$ and a starting
+cluster $u \in \mathcal V \setminus D$ containing a minimum at height $h$, where every minimum
+outside the target clusters has height at least $h$ and those of height exactly $h$ lie in
+clusters of $\mathcal V$), the mean hitting time of the union $B$ of small balls around the
+minima in the target clusters is given, uniformly on compact subsets of $u$ and up to
+exponentially small relative errors, by a grounded network problem on $(\mathcal V, \mathcal E)$
+with local saddle conductances and cluster masses as data. The library proves full asymptotic
+expansions of these ingredients, the resulting all-orders expansion of the mean hitting time on
+compact subsets of $u$, and explicit first-order coefficients.
 
 All definitions and theorems of this part are in the namespace `EyringKramer.Multiwell`, in
 [`EyringKramer/Frozen/Defs/Multiwell/`](EyringKramer/Frozen/Defs/Multiwell) and
@@ -1015,8 +1023,9 @@ $1$: each tends to its own leading term. The quantities expanded are real number
 continuous functions over compact sets, attained minima, classical solutions) divided by
 positive scales, and the theorems assert the positivity of the leading terms where a ratio
 depends on it ($S_\varepsilon$, $t_0(u)$, $M^{(0)}(u)$ and $g_z$ in the network and two-cluster
-theorems). The leading coefficient of a cluster mass, $M^{(0)}(v)$, is $0$ when the cluster $v$
-has no minimum at height $h$; the expansion then states that the normalized mass is
+theorems). The cluster mass expansion concerns the free clusters $v \in \mathcal V \setminus D$
+only. For such $v$, the leading coefficient $M^{(0)}(v)$ is $0$ when $v$ has no minimum at
+height $h$, and the expansion then states that the normalized mass of $v$ is
 $O(\varepsilon^{N+1})$ for every $N$. The polynomial calculus of the first part (`jet`,
 `gaussMean`, `CorrectorData`, `IsCorrectorSeq`, `capCoeff`, `massCoeff`, `laplaceTerm`) is reused
 unchanged. Below, $\overline B(m, r)$ is a closed ball.
@@ -1638,7 +1647,7 @@ scripts/guards/run_all.sh --all
 ```
 
 Run it after `lake build` (it reads the compiled dependencies but never builds them). It exits
-with status zero and prints `LANDING-GUARDS OK` only if all of the following pass
+with status zero and prints `GUARDS OK` only if all of the following pass
 (details in [`scripts/guards/README.md`](scripts/guards/README.md)):
 
 1. the frozen-statement check above;
@@ -1679,7 +1688,7 @@ and are not replayed by this suite.
 | [`EyringKramer/Multiwell/`](EyringKramer/Multiwell) | Multiwell landscapes: saddle spectra and sublevel geometry (`Geometry/`), exterior Poisson problems and Gibbs coercivity (`Analytic/`), local saddle boxes and conductance expansions (`LocalSaddle/`), cluster mass expansions (`Mass/`), the grounded network and time coefficients (`Network/`), the comparison with the network formula (`Comparison/`), shared foundations (`Foundations/`) |
 | [`EyringKramer/Lib/`](EyringKramer/Lib) | General-purpose lemmas (calculus, Gaussians, geometry, linear algebra, measure theory, ODE, Sobolev, topology) |
 | [`formalization/`](formalization) | `manifest.json` (statement hashes) and `environment.json` (pinned environment) |
-| [`scripts/`](scripts) | `check_frozen_anchors.py` and the guard suite `guards/` |
+| [`scripts/`](scripts) | `check_frozen_anchors.py`, the axiom check `check_axioms.sh` and the guard suite `guards/` |
 
 ## Dependencies and attribution
 

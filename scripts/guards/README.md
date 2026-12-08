@@ -7,7 +7,7 @@ scripts/guards/run_all.sh --all
 ```
 
 The command exits zero only after every gate and the mutation suite succeed.
-`LANDING-GUARDS OK` is the final success marker. Every subprocess must return
+`GUARDS OK` is the final success marker. Every subprocess must return
 zero **and** emit its exact success-marker line. A final fingerprint check rejects
 source/environment/guard changes during validation. Dependencies, toolchain,
 manifests and project sources are never edited. Python 3.10+ and the pinned
@@ -83,7 +83,7 @@ also covers indirect imports. A full run validates every library module.
 
 The suite never invokes Git. With no selection
 arguments it conservatively replays **all** library modules. `--all` explicitly
-requests the same coverage and is required before a release/seal claim.
+requests the same coverage and is required for a complete check of the library.
 
 To establish a trusted content baseline after a passing full run:
 
@@ -106,7 +106,7 @@ scripts/guards/run_all.sh --changed-file EyringKramer/Foundations/Gibbs.lean
 Repeat `--changed-file` for additional files. This mode trusts the caller to
 supply the complete list; it cannot discover an omitted file. Changed-only
 replay does not certify unchanged downstream consumers that elaborators might
-have affected. Use a full run before sealing/release.
+have affected. Use a full run (`--all`) for a complete check.
 
 ## Read-only dependency caches
 

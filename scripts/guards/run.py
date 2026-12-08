@@ -69,9 +69,9 @@ def main():
         if args.snapshot_out:
             args.snapshot_out.write_text(json.dumps(snapshot(root), indent=2) + '\n')
     except Exception as exc:
-        print(f'LANDING-GUARDS FAILED: {exc}', file=sys.stderr)
+        print(f'GUARDS FAILED: {exc}', file=sys.stderr)
         return 1
-    print('LANDING-GUARDS OK', flush=True)
+    print('GUARDS OK', flush=True)
     return 0
 
 

@@ -332,16 +332,16 @@ class Guard:
         return path
 
     def check_split_policy(self, policy: Any, label: str) -> None:
-        keys = {"source_group", "mode", "ruling_ref"}
+        keys = {"source_group", "mode", "decision_ref"}
         if not isinstance(policy, dict) or set(policy) != keys:
-            self.fail(f"{label}: require exactly source_group, mode, and ruling_ref")
+            self.fail(f"{label}: require exactly source_group, mode, and decision_ref")
             return
         if not isinstance(policy.get("source_group"), str) or not policy["source_group"]:
             self.fail(f"{label}.source_group: required nonempty string")
         if policy.get("mode") not in {"NOT_SPLIT", "INDEPENDENT_BY_AUTHOR"}:
             self.fail(f"{label}.mode: must be NOT_SPLIT or INDEPENDENT_BY_AUTHOR")
-        if not isinstance(policy.get("ruling_ref"), str) or not policy["ruling_ref"]:
-            self.fail(f"{label}.ruling_ref: required nonempty approval reference")
+        if not isinstance(policy.get("decision_ref"), str) or not policy["decision_ref"]:
+            self.fail(f"{label}.decision_ref: required nonempty decision reference")
 
     def check_split_groups(self, anchors: list[Any]) -> None:
         groups: dict[str, list[dict[str, Any]]] = {}
@@ -354,19 +354,19 @@ class Guard:
                 groups.setdefault(group, []).append(policy)
         for group, policies in groups.items():
             mode_values = [policy.get("mode") for policy in policies]
-            ruling_values = [policy.get("ruling_ref") for policy in policies]
+            decision_values = [policy.get("decision_ref") for policy in policies]
             if not all(isinstance(mode, str) for mode in mode_values):
                 self.fail(f"split_policy source_group {group}: every mode must be a string")
                 continue
-            if not all(isinstance(ruling, str) and ruling for ruling in ruling_values):
-                self.fail(f"split_policy source_group {group}: all entries must cite the same nonempty ruling_ref")
+            if not all(isinstance(decision, str) and decision for decision in decision_values):
+                self.fail(f"split_policy source_group {group}: all entries must cite the same nonempty decision_ref")
                 continue
-            modes, rulings = set(mode_values), set(ruling_values)
+            modes, decisions = set(mode_values), set(decision_values)
             if len(modes) != 1:
                 self.fail(f"split_policy source_group {group}: all entries must use the same mode")
                 continue
-            if len(rulings) != 1:
-                self.fail(f"split_policy source_group {group}: all entries must cite the same nonempty ruling_ref")
+            if len(decisions) != 1:
+                self.fail(f"split_policy source_group {group}: all entries must cite the same nonempty decision_ref")
             mode = next(iter(modes))
             if mode == "INDEPENDENT_BY_AUTHOR" and len(policies) < 2:
                 self.fail(f"split_policy source_group {group}: INDEPENDENT_BY_AUTHOR requires at least two entries")
