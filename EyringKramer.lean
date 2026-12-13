@@ -10,6 +10,9 @@ public import Mathlib
 /-!
 # Eyring–Kramers law
 
-Root module of the Eyring–Kramers library, which develops small-noise asymptotics for
-capacity and mean hitting time in a double-well potential.
+The Eyring–Kramers library proves small-noise expansions for capacity and mean hitting time
+in two-well potentials, treats multiwell landscapes with tied saddle heights, and studies the
+slow min–max spectrum of the multiwell Dirichlet form.
+
+Import frozen definitions and theorems individually from `EyringKramer/Frozen/`.
 -/

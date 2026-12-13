@@ -9,10 +9,10 @@ public import EyringKramer.Frozen.Defs.Multiwell.SaddleCorrection
 import EyringKramer.Multiwell.LocalSaddle.SpectralCorrection
 
 /-!
-# Provider for `EyringKramer.Multiwell.saddleCorrection_eq_spectral`
+# Spectral expression for the first saddle correction
 
-The theorem `EyringKramer.Provider.Multiwell.saddleCorrection_eq_spectral` proves the statement
-of `EyringKramer/Frozen/Thm/Multiwell/SaddleCorrectionSpectral.lean` exactly.
+An orthonormal eigenbasis of the saddle precision expresses the correction as sums of
+diagonal and off-diagonal contributions from the cubic derivative.
 -/
 
 public section

@@ -85,6 +85,10 @@ The suite never invokes Git. With no selection
 arguments it conservatively replays **all** library modules. `--all` explicitly
 requests the same coverage and is required for a complete check of the library.
 
+The kernel replay runs in chunks of 25 modules per Lean process, because each process maps every
+imported `.olean` and a single process for the whole library can exceed the system limit
+`vm.max_map_count`. Set `EK_REPLAY_CHUNK` to another positive integer to change the chunk size.
+
 To establish a trusted content baseline after a passing full run:
 
 ```sh

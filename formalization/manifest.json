@@ -6952,6 +6952,1734 @@
         "frozen_paths": [],
         "audit_paths": []
       }
+    },
+    {
+      "id": "def-MultiwellSpectralSlowVertices_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-11",
+        "approval_ref": "approved on 2026-12-11 by independent review under the author's delegation",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.Multiwell.Spectral.slowVertices"
+      },
+      "contract": {
+        "id": "def-MultiwellSpectralSlowVertices",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/SlowVertices.lean",
+      "export": "EyringKramer.Multiwell.Spectral.slowVertices",
+      "abi_sha256": "2dd355903f7f8170f1c388985b40819cdd115b8c5ba8b02d74383e2ae683572d",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/ClusterGraph.lean",
+          "sha256": "678ec3c3bd8a4423f3d85cbf05e7756fa6c8dd3b347d687fa02df1ce181fecac"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/CommonHeight.lean",
+          "sha256": "fecb9a939ee1a93f262d822712aa25c6ee400a51dcf5356871c358a21790e51a"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddle.lean",
+          "sha256": "e7080ca143b96ff899d15d61bd0a1d314774a161f364759fb28c013fe33e4922"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleAxis.lean",
+          "sha256": "02336b9ec4b4d80b4aa35cf68cae900fd628022953d3a3dbc942ac32d90cb207"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleProj.lean",
+          "sha256": "46df007e449cb1973b1c732997b12b63b1eb0633327290994d5ba236aac88b98"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/IsCluster.lean",
+          "sha256": "36ea343e463aa6209ff759784a39257b17aaf647de94d9db16f823b8813f8a27"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MinimumBalls.lean",
+          "sha256": "7c98240a4ac428aac044094108b664dfbfb0975a37ce8df9e302d0c2bbb66d68"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MorsePotential.lean",
+          "sha256": "eab6aa11869d2bded67b2dc687b8aa3ae0e931637036f83e338166ce57457b7c"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-MultiwellSpectralSlowVertices",
+        "mode": "NOT_SPLIT",
+        "decision_ref": "delegated decision"
+      },
+      "full_file_sha256": "551896617513e37f297a2aa46340912c8e3ee9ce634df9822d3f1b2b51390a57"
+    },
+    {
+      "id": "def-MultiwellSpectralRelayVertices_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-11",
+        "approval_ref": "approved on 2026-12-11 by independent review under the author's delegation",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.Multiwell.Spectral.relayVertices"
+      },
+      "contract": {
+        "id": "def-MultiwellSpectralRelayVertices",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/RelayVertices.lean",
+      "export": "EyringKramer.Multiwell.Spectral.relayVertices",
+      "abi_sha256": "6a374cfd9aa5d539062a46df8f3a9d921a5100c8cb96e416cb3abb7c3ad7c229",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/ClusterGraph.lean",
+          "sha256": "678ec3c3bd8a4423f3d85cbf05e7756fa6c8dd3b347d687fa02df1ce181fecac"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/CommonHeight.lean",
+          "sha256": "fecb9a939ee1a93f262d822712aa25c6ee400a51dcf5356871c358a21790e51a"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddle.lean",
+          "sha256": "e7080ca143b96ff899d15d61bd0a1d314774a161f364759fb28c013fe33e4922"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleAxis.lean",
+          "sha256": "02336b9ec4b4d80b4aa35cf68cae900fd628022953d3a3dbc942ac32d90cb207"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleProj.lean",
+          "sha256": "46df007e449cb1973b1c732997b12b63b1eb0633327290994d5ba236aac88b98"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/IsCluster.lean",
+          "sha256": "36ea343e463aa6209ff759784a39257b17aaf647de94d9db16f823b8813f8a27"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MinimumBalls.lean",
+          "sha256": "7c98240a4ac428aac044094108b664dfbfb0975a37ce8df9e302d0c2bbb66d68"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MorsePotential.lean",
+          "sha256": "eab6aa11869d2bded67b2dc687b8aa3ae0e931637036f83e338166ce57457b7c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/SlowVertices.lean",
+          "sha256": "551896617513e37f297a2aa46340912c8e3ee9ce634df9822d3f1b2b51390a57"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-MultiwellSpectralRelayVertices",
+        "mode": "NOT_SPLIT",
+        "decision_ref": "delegated decision"
+      },
+      "full_file_sha256": "6c9303012308546e30de0836f06f1f519ac9ffbd511a88ea5d32548bed9eede9"
+    },
+    {
+      "id": "def-MultiwellSpectralDepthCondition_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-11",
+        "approval_ref": "approved on 2026-12-11 by independent review under the author's delegation",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.Multiwell.Spectral.DepthCondition"
+      },
+      "contract": {
+        "id": "def-MultiwellSpectralDepthCondition",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/DepthCondition.lean",
+      "export": "EyringKramer.Multiwell.Spectral.DepthCondition",
+      "abi_sha256": "0b319ce23d8f0449446ace363bf8588dea3a315bf0fad292dea0b3b658afd82e",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/ClusterGraph.lean",
+          "sha256": "678ec3c3bd8a4423f3d85cbf05e7756fa6c8dd3b347d687fa02df1ce181fecac"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/CommonHeight.lean",
+          "sha256": "fecb9a939ee1a93f262d822712aa25c6ee400a51dcf5356871c358a21790e51a"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddle.lean",
+          "sha256": "e7080ca143b96ff899d15d61bd0a1d314774a161f364759fb28c013fe33e4922"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleAxis.lean",
+          "sha256": "02336b9ec4b4d80b4aa35cf68cae900fd628022953d3a3dbc942ac32d90cb207"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleProj.lean",
+          "sha256": "46df007e449cb1973b1c732997b12b63b1eb0633327290994d5ba236aac88b98"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/IsCluster.lean",
+          "sha256": "36ea343e463aa6209ff759784a39257b17aaf647de94d9db16f823b8813f8a27"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MinimumBalls.lean",
+          "sha256": "7c98240a4ac428aac044094108b664dfbfb0975a37ce8df9e302d0c2bbb66d68"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MorsePotential.lean",
+          "sha256": "eab6aa11869d2bded67b2dc687b8aa3ae0e931637036f83e338166ce57457b7c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/SlowVertices.lean",
+          "sha256": "551896617513e37f297a2aa46340912c8e3ee9ce634df9822d3f1b2b51390a57"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-MultiwellSpectralDepthCondition",
+        "mode": "NOT_SPLIT",
+        "decision_ref": "delegated decision"
+      },
+      "full_file_sha256": "3174142af53109fcd16334f92334bf6634ed2b25320e057fa4b3c4cfb0f01b3a"
+    },
+    {
+      "id": "def-MultiwellSpectralTargetBarrier_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-11",
+        "approval_ref": "approved on 2026-12-11 by independent review under the author's delegation",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.Multiwell.Spectral.targetBarrier"
+      },
+      "contract": {
+        "id": "def-MultiwellSpectralTargetBarrier",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/TargetBarrier.lean",
+      "export": "EyringKramer.Multiwell.Spectral.targetBarrier",
+      "abi_sha256": "b0a212452b3ec4009bde66ce9b7d7f39d8634428dc5d4f90a255172159163fd2",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/ClusterGraph.lean",
+          "sha256": "678ec3c3bd8a4423f3d85cbf05e7756fa6c8dd3b347d687fa02df1ce181fecac"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/CommonHeight.lean",
+          "sha256": "fecb9a939ee1a93f262d822712aa25c6ee400a51dcf5356871c358a21790e51a"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddle.lean",
+          "sha256": "e7080ca143b96ff899d15d61bd0a1d314774a161f364759fb28c013fe33e4922"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleAxis.lean",
+          "sha256": "02336b9ec4b4d80b4aa35cf68cae900fd628022953d3a3dbc942ac32d90cb207"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleProj.lean",
+          "sha256": "46df007e449cb1973b1c732997b12b63b1eb0633327290994d5ba236aac88b98"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/IsCluster.lean",
+          "sha256": "36ea343e463aa6209ff759784a39257b17aaf647de94d9db16f823b8813f8a27"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MinimumBalls.lean",
+          "sha256": "7c98240a4ac428aac044094108b664dfbfb0975a37ce8df9e302d0c2bbb66d68"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MorsePotential.lean",
+          "sha256": "eab6aa11869d2bded67b2dc687b8aa3ae0e931637036f83e338166ce57457b7c"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-MultiwellSpectralTargetBarrier",
+        "mode": "NOT_SPLIT",
+        "decision_ref": "delegated decision"
+      },
+      "full_file_sha256": "487bef331101dcfa9ca603bbd48ac527269f52b9386d3827f32aaeb2b45a27ee"
+    },
+    {
+      "id": "def-MultiwellSpectralFastMinima_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-11",
+        "approval_ref": "approved on 2026-12-11 by independent review under the author's delegation",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.Multiwell.Spectral.fastMinima"
+      },
+      "contract": {
+        "id": "def-MultiwellSpectralFastMinima",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/FastMinima.lean",
+      "export": "EyringKramer.Multiwell.Spectral.fastMinima",
+      "abi_sha256": "2ff981409eae0d3e90949ad636275c93f6f44ff2e00bbd34011af92977cccd3d",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/ClusterGraph.lean",
+          "sha256": "678ec3c3bd8a4423f3d85cbf05e7756fa6c8dd3b347d687fa02df1ce181fecac"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/CommonHeight.lean",
+          "sha256": "fecb9a939ee1a93f262d822712aa25c6ee400a51dcf5356871c358a21790e51a"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddle.lean",
+          "sha256": "e7080ca143b96ff899d15d61bd0a1d314774a161f364759fb28c013fe33e4922"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleAxis.lean",
+          "sha256": "02336b9ec4b4d80b4aa35cf68cae900fd628022953d3a3dbc942ac32d90cb207"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleProj.lean",
+          "sha256": "46df007e449cb1973b1c732997b12b63b1eb0633327290994d5ba236aac88b98"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/IsCluster.lean",
+          "sha256": "36ea343e463aa6209ff759784a39257b17aaf647de94d9db16f823b8813f8a27"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MinimumBalls.lean",
+          "sha256": "7c98240a4ac428aac044094108b664dfbfb0975a37ce8df9e302d0c2bbb66d68"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MorsePotential.lean",
+          "sha256": "eab6aa11869d2bded67b2dc687b8aa3ae0e931637036f83e338166ce57457b7c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/SlowVertices.lean",
+          "sha256": "551896617513e37f297a2aa46340912c8e3ee9ce634df9822d3f1b2b51390a57"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/TargetBarrier.lean",
+          "sha256": "487bef331101dcfa9ca603bbd48ac527269f52b9386d3827f32aaeb2b45a27ee"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-MultiwellSpectralFastMinima",
+        "mode": "NOT_SPLIT",
+        "decision_ref": "delegated decision"
+      },
+      "full_file_sha256": "ba3b7aa14ee4a1be796f44359d49c3b0a4693996ed950ac842d93e31818ff410"
+    },
+    {
+      "id": "def-MultiwellSpectralPathCondition_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-11",
+        "approval_ref": "approved on 2026-12-11 by independent review under the author's delegation",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.Multiwell.Spectral.PathCondition"
+      },
+      "contract": {
+        "id": "def-MultiwellSpectralPathCondition",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/PathCondition.lean",
+      "export": "EyringKramer.Multiwell.Spectral.PathCondition",
+      "abi_sha256": "f44d0b3165b7e5f445e2737a6b64298b9b53aa45b0c6a645f43daa80c012e65c",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/ClusterGraph.lean",
+          "sha256": "678ec3c3bd8a4423f3d85cbf05e7756fa6c8dd3b347d687fa02df1ce181fecac"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/CommonHeight.lean",
+          "sha256": "fecb9a939ee1a93f262d822712aa25c6ee400a51dcf5356871c358a21790e51a"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddle.lean",
+          "sha256": "e7080ca143b96ff899d15d61bd0a1d314774a161f364759fb28c013fe33e4922"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleAxis.lean",
+          "sha256": "02336b9ec4b4d80b4aa35cf68cae900fd628022953d3a3dbc942ac32d90cb207"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleProj.lean",
+          "sha256": "46df007e449cb1973b1c732997b12b63b1eb0633327290994d5ba236aac88b98"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/IsCluster.lean",
+          "sha256": "36ea343e463aa6209ff759784a39257b17aaf647de94d9db16f823b8813f8a27"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MinimumBalls.lean",
+          "sha256": "7c98240a4ac428aac044094108b664dfbfb0975a37ce8df9e302d0c2bbb66d68"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MorsePotential.lean",
+          "sha256": "eab6aa11869d2bded67b2dc687b8aa3ae0e931637036f83e338166ce57457b7c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/FastMinima.lean",
+          "sha256": "ba3b7aa14ee4a1be796f44359d49c3b0a4693996ed950ac842d93e31818ff410"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/SlowVertices.lean",
+          "sha256": "551896617513e37f297a2aa46340912c8e3ee9ce634df9822d3f1b2b51390a57"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/TargetBarrier.lean",
+          "sha256": "487bef331101dcfa9ca603bbd48ac527269f52b9386d3827f32aaeb2b45a27ee"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-MultiwellSpectralPathCondition",
+        "mode": "NOT_SPLIT",
+        "decision_ref": "delegated decision"
+      },
+      "full_file_sha256": "2e08b6de1927721937cd9894da8dd080e394fc3fccd877436146f85ec1ad0bec"
+    },
+    {
+      "id": "def-MultiwellSpectralFastBarrier_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-11",
+        "approval_ref": "approved on 2026-12-11 by independent review under the author's delegation",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.Multiwell.Spectral.fastBarrier"
+      },
+      "contract": {
+        "id": "def-MultiwellSpectralFastBarrier",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/FastBarrier.lean",
+      "export": "EyringKramer.Multiwell.Spectral.fastBarrier",
+      "abi_sha256": "555fb1445119e06ccdab9afb6cca0047191825b4219e3c7ddcc2081a9905cb46",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/ClusterGraph.lean",
+          "sha256": "678ec3c3bd8a4423f3d85cbf05e7756fa6c8dd3b347d687fa02df1ce181fecac"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/CommonHeight.lean",
+          "sha256": "fecb9a939ee1a93f262d822712aa25c6ee400a51dcf5356871c358a21790e51a"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddle.lean",
+          "sha256": "e7080ca143b96ff899d15d61bd0a1d314774a161f364759fb28c013fe33e4922"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleAxis.lean",
+          "sha256": "02336b9ec4b4d80b4aa35cf68cae900fd628022953d3a3dbc942ac32d90cb207"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleProj.lean",
+          "sha256": "46df007e449cb1973b1c732997b12b63b1eb0633327290994d5ba236aac88b98"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/IsCluster.lean",
+          "sha256": "36ea343e463aa6209ff759784a39257b17aaf647de94d9db16f823b8813f8a27"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MinimumBalls.lean",
+          "sha256": "7c98240a4ac428aac044094108b664dfbfb0975a37ce8df9e302d0c2bbb66d68"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MorsePotential.lean",
+          "sha256": "eab6aa11869d2bded67b2dc687b8aa3ae0e931637036f83e338166ce57457b7c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/FastMinima.lean",
+          "sha256": "ba3b7aa14ee4a1be796f44359d49c3b0a4693996ed950ac842d93e31818ff410"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/SlowVertices.lean",
+          "sha256": "551896617513e37f297a2aa46340912c8e3ee9ce634df9822d3f1b2b51390a57"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/TargetBarrier.lean",
+          "sha256": "487bef331101dcfa9ca603bbd48ac527269f52b9386d3827f32aaeb2b45a27ee"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-MultiwellSpectralFastBarrier",
+        "mode": "NOT_SPLIT",
+        "decision_ref": "delegated decision"
+      },
+      "full_file_sha256": "e2b42bd0d3c0a04255efdc9c78715482fa5f4e4a526caf629c6a1bafce0d5459"
+    },
+    {
+      "id": "def-MultiwellSpectralDirichletGradient_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-11",
+        "approval_ref": "approved on 2026-12-11 by independent review under the author's delegation",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.Multiwell.Spectral.DirichletGradient"
+      },
+      "contract": {
+        "id": "def-MultiwellSpectralDirichletGradient",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/DirichletGradient.lean",
+      "export": "EyringKramer.Multiwell.Spectral.DirichletGradient",
+      "abi_sha256": "9bf73ae14b3baa06a722f45e31b3c3f4acae5889c72a68cdce6f5ad736d49d05",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsWeakGradient.lean",
+          "sha256": "eb98d2b363fc4a1f9ae252e6d16998e66d5e5d03474d7b36c08c959d54d36ffa"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MorsePotential.lean",
+          "sha256": "eab6aa11869d2bded67b2dc687b8aa3ae0e931637036f83e338166ce57457b7c"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-MultiwellSpectralDirichletGradient",
+        "mode": "NOT_SPLIT",
+        "decision_ref": "delegated decision"
+      },
+      "full_file_sha256": "9da19f4e74c96cfa171e9818113274fcd43299cf1e62c1f9584a9a0696c2e99e"
+    },
+    {
+      "id": "def-MultiwellSpectralMinmaxValue_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-11",
+        "approval_ref": "approved on 2026-12-11 by independent review under the author's delegation",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.Multiwell.Spectral.minmaxValue"
+      },
+      "contract": {
+        "id": "def-MultiwellSpectralMinmaxValue",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/MinmaxValue.lean",
+      "export": "EyringKramer.Multiwell.Spectral.minmaxValue",
+      "abi_sha256": "9095632da02b57db56efd4b1c45480cb69df682c025400828aaa2c5a820c8f8d",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsWeakGradient.lean",
+          "sha256": "eb98d2b363fc4a1f9ae252e6d16998e66d5e5d03474d7b36c08c959d54d36ffa"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/CommonHeight.lean",
+          "sha256": "fecb9a939ee1a93f262d822712aa25c6ee400a51dcf5356871c358a21790e51a"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MinimumBalls.lean",
+          "sha256": "7c98240a4ac428aac044094108b664dfbfb0975a37ce8df9e302d0c2bbb66d68"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MorsePotential.lean",
+          "sha256": "eab6aa11869d2bded67b2dc687b8aa3ae0e931637036f83e338166ce57457b7c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/DirichletGradient.lean",
+          "sha256": "9da19f4e74c96cfa171e9818113274fcd43299cf1e62c1f9584a9a0696c2e99e"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-MultiwellSpectralMinmaxValue",
+        "mode": "NOT_SPLIT",
+        "decision_ref": "delegated decision"
+      },
+      "full_file_sha256": "6dfc3c67099ba106a43becc5ad4c092122b60ff0f322637cf8d1ba03338c4614"
+    },
+    {
+      "id": "def-MultiwellSpectralPencilPolynomial_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-11",
+        "approval_ref": "approved on 2026-12-11 by independent review under the author's delegation",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.Multiwell.Spectral.pencilPolynomial"
+      },
+      "contract": {
+        "id": "def-MultiwellSpectralPencilPolynomial",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/PencilPolynomial.lean",
+      "export": "EyringKramer.Multiwell.Spectral.pencilPolynomial",
+      "abi_sha256": "73810bd034e156cfd125b3a6840b1c365353c6089b9ee3eb8b8557e899d50d1a",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/ClusterGraph.lean",
+          "sha256": "678ec3c3bd8a4423f3d85cbf05e7756fa6c8dd3b347d687fa02df1ce181fecac"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/CommonHeight.lean",
+          "sha256": "fecb9a939ee1a93f262d822712aa25c6ee400a51dcf5356871c358a21790e51a"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/EdgeDifference.lean",
+          "sha256": "8e6949db35e97c66d9b84faca45e0e6f57c9d8ff74402a2d26fe6b0c75a277ef"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/GroundedLaplacian.lean",
+          "sha256": "51b9203ec2504d86d555f3a5d69cdfed8f7d69d9204b7dddf745a4d68ab4967f"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddle.lean",
+          "sha256": "e7080ca143b96ff899d15d61bd0a1d314774a161f364759fb28c013fe33e4922"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleAxis.lean",
+          "sha256": "02336b9ec4b4d80b4aa35cf68cae900fd628022953d3a3dbc942ac32d90cb207"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleProj.lean",
+          "sha256": "46df007e449cb1973b1c732997b12b63b1eb0633327290994d5ba236aac88b98"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/IsCluster.lean",
+          "sha256": "36ea343e463aa6209ff759784a39257b17aaf647de94d9db16f823b8813f8a27"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MorsePotential.lean",
+          "sha256": "eab6aa11869d2bded67b2dc687b8aa3ae0e931637036f83e338166ce57457b7c"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-MultiwellSpectralPencilPolynomial",
+        "mode": "NOT_SPLIT",
+        "decision_ref": "delegated decision"
+      },
+      "full_file_sha256": "69d2dc1c6c6798ddff905355617deccb12353c7088b229aad3d0d7630251a89e"
+    },
+    {
+      "id": "def-MultiwellSpectralPencilEigenvalue_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-11",
+        "approval_ref": "approved on 2026-12-11 by independent review under the author's delegation",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.Multiwell.Spectral.pencilEigenvalue"
+      },
+      "contract": {
+        "id": "def-MultiwellSpectralPencilEigenvalue",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/PencilEigenvalue.lean",
+      "export": "EyringKramer.Multiwell.Spectral.pencilEigenvalue",
+      "abi_sha256": "f6621d6a9ff5670df3404d9a945e4a18bcf29a73f54f7c110a8fe8e0bbe196cc",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/ClusterGraph.lean",
+          "sha256": "678ec3c3bd8a4423f3d85cbf05e7756fa6c8dd3b347d687fa02df1ce181fecac"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/CommonHeight.lean",
+          "sha256": "fecb9a939ee1a93f262d822712aa25c6ee400a51dcf5356871c358a21790e51a"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/EdgeDifference.lean",
+          "sha256": "8e6949db35e97c66d9b84faca45e0e6f57c9d8ff74402a2d26fe6b0c75a277ef"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/GroundedLaplacian.lean",
+          "sha256": "51b9203ec2504d86d555f3a5d69cdfed8f7d69d9204b7dddf745a4d68ab4967f"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddle.lean",
+          "sha256": "e7080ca143b96ff899d15d61bd0a1d314774a161f364759fb28c013fe33e4922"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleAxis.lean",
+          "sha256": "02336b9ec4b4d80b4aa35cf68cae900fd628022953d3a3dbc942ac32d90cb207"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleProj.lean",
+          "sha256": "46df007e449cb1973b1c732997b12b63b1eb0633327290994d5ba236aac88b98"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/IsCluster.lean",
+          "sha256": "36ea343e463aa6209ff759784a39257b17aaf647de94d9db16f823b8813f8a27"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MorsePotential.lean",
+          "sha256": "eab6aa11869d2bded67b2dc687b8aa3ae0e931637036f83e338166ce57457b7c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/PencilPolynomial.lean",
+          "sha256": "69d2dc1c6c6798ddff905355617deccb12353c7088b229aad3d0d7630251a89e"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-MultiwellSpectralPencilEigenvalue",
+        "mode": "NOT_SPLIT",
+        "decision_ref": "delegated decision"
+      },
+      "full_file_sha256": "da906dfa68d0048e6a6409cbe7ce5bb10f942021d245c295cdcb7d01fa6982ac"
+    },
+    {
+      "id": "def-MultiwellSpectralKronReduction_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-11",
+        "approval_ref": "approved on 2026-12-11 by independent review under the author's delegation",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.Multiwell.Spectral.kronReduction"
+      },
+      "contract": {
+        "id": "def-MultiwellSpectralKronReduction",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/KronReduction.lean",
+      "export": "EyringKramer.Multiwell.Spectral.kronReduction",
+      "abi_sha256": "9bc39e0d4e2fba368d35db8fb0683588ae19a901c11507921534ea8f6e560d1a",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/ClusterGraph.lean",
+          "sha256": "678ec3c3bd8a4423f3d85cbf05e7756fa6c8dd3b347d687fa02df1ce181fecac"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/CommonHeight.lean",
+          "sha256": "fecb9a939ee1a93f262d822712aa25c6ee400a51dcf5356871c358a21790e51a"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddle.lean",
+          "sha256": "e7080ca143b96ff899d15d61bd0a1d314774a161f364759fb28c013fe33e4922"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleAxis.lean",
+          "sha256": "02336b9ec4b4d80b4aa35cf68cae900fd628022953d3a3dbc942ac32d90cb207"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleProj.lean",
+          "sha256": "46df007e449cb1973b1c732997b12b63b1eb0633327290994d5ba236aac88b98"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/IsCluster.lean",
+          "sha256": "36ea343e463aa6209ff759784a39257b17aaf647de94d9db16f823b8813f8a27"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MinimumBalls.lean",
+          "sha256": "7c98240a4ac428aac044094108b664dfbfb0975a37ce8df9e302d0c2bbb66d68"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MorsePotential.lean",
+          "sha256": "eab6aa11869d2bded67b2dc687b8aa3ae0e931637036f83e338166ce57457b7c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/RelayVertices.lean",
+          "sha256": "6c9303012308546e30de0836f06f1f519ac9ffbd511a88ea5d32548bed9eede9"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/SlowVertices.lean",
+          "sha256": "551896617513e37f297a2aa46340912c8e3ee9ce634df9822d3f1b2b51390a57"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-MultiwellSpectralKronReduction",
+        "mode": "NOT_SPLIT",
+        "decision_ref": "delegated decision"
+      },
+      "full_file_sha256": "246948b448120d289b88f52c50d924b8ea24c211d42b6588a34b74934fcb2352"
+    },
+    {
+      "id": "def-MultiwellSpectralKronExtension_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-11",
+        "approval_ref": "approved on 2026-12-11 by independent review under the author's delegation",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.Multiwell.Spectral.kronExtension"
+      },
+      "contract": {
+        "id": "def-MultiwellSpectralKronExtension",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/KronExtension.lean",
+      "export": "EyringKramer.Multiwell.Spectral.kronExtension",
+      "abi_sha256": "2195b9f4168f0db57f85a6976ae742445646e4eba4c4a8a971ef6159b9f8f1fe",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/ClusterGraph.lean",
+          "sha256": "678ec3c3bd8a4423f3d85cbf05e7756fa6c8dd3b347d687fa02df1ce181fecac"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/CommonHeight.lean",
+          "sha256": "fecb9a939ee1a93f262d822712aa25c6ee400a51dcf5356871c358a21790e51a"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddle.lean",
+          "sha256": "e7080ca143b96ff899d15d61bd0a1d314774a161f364759fb28c013fe33e4922"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleAxis.lean",
+          "sha256": "02336b9ec4b4d80b4aa35cf68cae900fd628022953d3a3dbc942ac32d90cb207"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleProj.lean",
+          "sha256": "46df007e449cb1973b1c732997b12b63b1eb0633327290994d5ba236aac88b98"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/IsCluster.lean",
+          "sha256": "36ea343e463aa6209ff759784a39257b17aaf647de94d9db16f823b8813f8a27"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MinimumBalls.lean",
+          "sha256": "7c98240a4ac428aac044094108b664dfbfb0975a37ce8df9e302d0c2bbb66d68"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MorsePotential.lean",
+          "sha256": "eab6aa11869d2bded67b2dc687b8aa3ae0e931637036f83e338166ce57457b7c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/KronReduction.lean",
+          "sha256": "246948b448120d289b88f52c50d924b8ea24c211d42b6588a34b74934fcb2352"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/RelayVertices.lean",
+          "sha256": "6c9303012308546e30de0836f06f1f519ac9ffbd511a88ea5d32548bed9eede9"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/SlowVertices.lean",
+          "sha256": "551896617513e37f297a2aa46340912c8e3ee9ce634df9822d3f1b2b51390a57"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-MultiwellSpectralKronExtension",
+        "mode": "NOT_SPLIT",
+        "decision_ref": "delegated decision"
+      },
+      "full_file_sha256": "93ab767633865302bf3c3886d2de28fecd90ca9e410a024d902e3a3bdc7877a5"
+    },
+    {
+      "id": "def-MultiwellSpectralEnergyShare_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-11",
+        "approval_ref": "approved on 2026-12-11 by independent review under the author's delegation",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.Multiwell.Spectral.energyShare"
+      },
+      "contract": {
+        "id": "def-MultiwellSpectralEnergyShare",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/EnergyShare.lean",
+      "export": "EyringKramer.Multiwell.Spectral.energyShare",
+      "abi_sha256": "79da892d7e442facb1db3efa5311780e8e79a000fb2cc066dcd64158f5543e80",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/ClusterGraph.lean",
+          "sha256": "678ec3c3bd8a4423f3d85cbf05e7756fa6c8dd3b347d687fa02df1ce181fecac"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/CommonHeight.lean",
+          "sha256": "fecb9a939ee1a93f262d822712aa25c6ee400a51dcf5356871c358a21790e51a"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/EdgeDifference.lean",
+          "sha256": "8e6949db35e97c66d9b84faca45e0e6f57c9d8ff74402a2d26fe6b0c75a277ef"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddle.lean",
+          "sha256": "e7080ca143b96ff899d15d61bd0a1d314774a161f364759fb28c013fe33e4922"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleAxis.lean",
+          "sha256": "02336b9ec4b4d80b4aa35cf68cae900fd628022953d3a3dbc942ac32d90cb207"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleLam.lean",
+          "sha256": "cf1eb5d77b4e7b4be402a1131c60517afbdf669d70425e75a1db581fe4061c64"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleProj.lean",
+          "sha256": "46df007e449cb1973b1c732997b12b63b1eb0633327290994d5ba236aac88b98"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/IsCluster.lean",
+          "sha256": "36ea343e463aa6209ff759784a39257b17aaf647de94d9db16f823b8813f8a27"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MorsePotential.lean",
+          "sha256": "eab6aa11869d2bded67b2dc687b8aa3ae0e931637036f83e338166ce57457b7c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/SaddleLeading.lean",
+          "sha256": "16cd09cd52e19d7d3337700d528029f4a1ea1e03d1add708951507baa7deba4e"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-MultiwellSpectralEnergyShare",
+        "mode": "NOT_SPLIT",
+        "decision_ref": "delegated decision"
+      },
+      "full_file_sha256": "0ff570fd03a5f9ba51d46fd29f5af210dfa12297cac2f9440f2dc56d27266441"
+    },
+    {
+      "id": "def-MultiwellSpectralMassShare_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-11",
+        "approval_ref": "approved on 2026-12-11 by independent review under the author's delegation",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.Multiwell.Spectral.massShare"
+      },
+      "contract": {
+        "id": "def-MultiwellSpectralMassShare",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/MassShare.lean",
+      "export": "EyringKramer.Multiwell.Spectral.massShare",
+      "abi_sha256": "cfb716bbbc5248b386c5a637e44c7b2c1afecb996b24e5e1c51df4e25f4b88b0",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/ClusterGraph.lean",
+          "sha256": "678ec3c3bd8a4423f3d85cbf05e7756fa6c8dd3b347d687fa02df1ce181fecac"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/ClusterMassLeading.lean",
+          "sha256": "df4a390600ca07372f1a6fa6f9d527ed1852eaa65d12d7909c994203ef01abac"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/CommonHeight.lean",
+          "sha256": "fecb9a939ee1a93f262d822712aa25c6ee400a51dcf5356871c358a21790e51a"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddle.lean",
+          "sha256": "e7080ca143b96ff899d15d61bd0a1d314774a161f364759fb28c013fe33e4922"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleAxis.lean",
+          "sha256": "02336b9ec4b4d80b4aa35cf68cae900fd628022953d3a3dbc942ac32d90cb207"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleProj.lean",
+          "sha256": "46df007e449cb1973b1c732997b12b63b1eb0633327290994d5ba236aac88b98"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/IsCluster.lean",
+          "sha256": "36ea343e463aa6209ff759784a39257b17aaf647de94d9db16f823b8813f8a27"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MinimumBalls.lean",
+          "sha256": "7c98240a4ac428aac044094108b664dfbfb0975a37ce8df9e302d0c2bbb66d68"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MinimumMassLeading.lean",
+          "sha256": "e520d26fe289715f989ac74eba6051be015d742f1d530edccd32720e9feeae6c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MorsePotential.lean",
+          "sha256": "eab6aa11869d2bded67b2dc687b8aa3ae0e931637036f83e338166ce57457b7c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/SlowVertices.lean",
+          "sha256": "551896617513e37f297a2aa46340912c8e3ee9ce634df9822d3f1b2b51390a57"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-MultiwellSpectralMassShare",
+        "mode": "NOT_SPLIT",
+        "decision_ref": "delegated decision"
+      },
+      "full_file_sha256": "0c6098640c1488acf79dfaa2ba7a8524f1056ceb70b4ec3f51cf955d5d67d8e3"
+    },
+    {
+      "id": "def-MultiwellSpectralEigenvalueRecursion_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-11",
+        "approval_ref": "approved on 2026-12-11 by independent review under the author's delegation",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.Multiwell.Spectral.EigenvalueRecursion"
+      },
+      "contract": {
+        "id": "def-MultiwellSpectralEigenvalueRecursion",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/EigenvalueRecursion.lean",
+      "export": "EyringKramer.Multiwell.Spectral.EigenvalueRecursion",
+      "abi_sha256": "786cc5af14188544049b7ecb34d099dafe8bc1cbd9c887fd83807c64a7db56f3",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/ClusterGraph.lean",
+          "sha256": "678ec3c3bd8a4423f3d85cbf05e7756fa6c8dd3b347d687fa02df1ce181fecac"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/CommonHeight.lean",
+          "sha256": "fecb9a939ee1a93f262d822712aa25c6ee400a51dcf5356871c358a21790e51a"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/EdgeDifference.lean",
+          "sha256": "8e6949db35e97c66d9b84faca45e0e6f57c9d8ff74402a2d26fe6b0c75a277ef"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/GroundedLaplacian.lean",
+          "sha256": "51b9203ec2504d86d555f3a5d69cdfed8f7d69d9204b7dddf745a4d68ab4967f"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddle.lean",
+          "sha256": "e7080ca143b96ff899d15d61bd0a1d314774a161f364759fb28c013fe33e4922"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleAxis.lean",
+          "sha256": "02336b9ec4b4d80b4aa35cf68cae900fd628022953d3a3dbc942ac32d90cb207"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleProj.lean",
+          "sha256": "46df007e449cb1973b1c732997b12b63b1eb0633327290994d5ba236aac88b98"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/IsCluster.lean",
+          "sha256": "36ea343e463aa6209ff759784a39257b17aaf647de94d9db16f823b8813f8a27"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MorsePotential.lean",
+          "sha256": "eab6aa11869d2bded67b2dc687b8aa3ae0e931637036f83e338166ce57457b7c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/PencilEigenvalue.lean",
+          "sha256": "da906dfa68d0048e6a6409cbe7ce5bb10f942021d245c295cdcb7d01fa6982ac"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/PencilPolynomial.lean",
+          "sha256": "69d2dc1c6c6798ddff905355617deccb12353c7088b229aad3d0d7630251a89e"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "def-MultiwellSpectralEigenvalueRecursion",
+        "mode": "NOT_SPLIT",
+        "decision_ref": "delegated decision"
+      },
+      "full_file_sha256": "b999f68aef288b151e48f2f9645785e30df5733a596ab32b26f77ac3c6b5f41b"
+    },
+    {
+      "id": "thm-MultiwellSpectralNetworkComparison_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-11",
+        "approval_ref": "approved on 2026-12-11 by independent review under the author's delegation",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.Multiwell.Spectral.networkComparison"
+      },
+      "contract": {
+        "id": "thm-MultiwellSpectralNetworkComparison",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Thm/Multiwell/Spectral/NetworkComparison.lean",
+      "export": "EyringKramer.Multiwell.Spectral.networkComparison",
+      "abi_sha256": "77b905c7a3260a1f61cf919489e25fb756db5b79201c093da4ffa5288263d52e",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsWeakGradient.lean",
+          "sha256": "eb98d2b363fc4a1f9ae252e6d16998e66d5e5d03474d7b36c08c959d54d36ffa"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/ClusterGraph.lean",
+          "sha256": "678ec3c3bd8a4423f3d85cbf05e7756fa6c8dd3b347d687fa02df1ce181fecac"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/ClusterMass.lean",
+          "sha256": "39414f4616bb42c81f987e07a2f27317ed6bde591bd3d45d1994a8e0e61a5386"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/CommonHeight.lean",
+          "sha256": "fecb9a939ee1a93f262d822712aa25c6ee400a51dcf5356871c358a21790e51a"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/EdgeDifference.lean",
+          "sha256": "8e6949db35e97c66d9b84faca45e0e6f57c9d8ff74402a2d26fe6b0c75a277ef"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/GroundedLaplacian.lean",
+          "sha256": "51b9203ec2504d86d555f3a5d69cdfed8f7d69d9204b7dddf745a4d68ab4967f"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddle.lean",
+          "sha256": "e7080ca143b96ff899d15d61bd0a1d314774a161f364759fb28c013fe33e4922"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleAxis.lean",
+          "sha256": "02336b9ec4b4d80b4aa35cf68cae900fd628022953d3a3dbc942ac32d90cb207"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleLam.lean",
+          "sha256": "cf1eb5d77b4e7b4be402a1131c60517afbdf669d70425e75a1db581fe4061c64"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddlePrecision.lean",
+          "sha256": "6c482e30c882bbe629990204581ca1c1beeaaac494a1a2de8b8619a68b0dbe82"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleProj.lean",
+          "sha256": "46df007e449cb1973b1c732997b12b63b1eb0633327290994d5ba236aac88b98"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/IsCluster.lean",
+          "sha256": "36ea343e463aa6209ff759784a39257b17aaf647de94d9db16f823b8813f8a27"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/IsSaddleConductance.lean",
+          "sha256": "583161c67b27ca0d82054ad90b6095ba6d3d42f0ea346a3135b1ce9b7ead9365"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MinimumBalls.lean",
+          "sha256": "7c98240a4ac428aac044094108b664dfbfb0975a37ce8df9e302d0c2bbb66d68"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MorsePotential.lean",
+          "sha256": "eab6aa11869d2bded67b2dc687b8aa3ae0e931637036f83e338166ce57457b7c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/SaddleBox.lean",
+          "sha256": "593be575679ad60303d4860e1807e3ba1a9183d9cd11805d2244a8554e2a54d2"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/SaddleBoxDomain.lean",
+          "sha256": "5a6d74bf57684c0fad4cfe84536bc6deaef0d9b8b168ca1521d1d6ac630b20da"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/SaddleNeighborhoods.lean",
+          "sha256": "fed806678a57b807d5874ef41dee263e90fb663cd3e08fca50e605758df70922"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/SaddleQuadratics.lean",
+          "sha256": "5b03ef4432b755feb15ad09af89104db3ffbc5f36d1cc8af414c3ea7cc9f8610"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/DepthCondition.lean",
+          "sha256": "3174142af53109fcd16334f92334bf6634ed2b25320e057fa4b3c4cfb0f01b3a"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/DirichletGradient.lean",
+          "sha256": "9da19f4e74c96cfa171e9818113274fcd43299cf1e62c1f9584a9a0696c2e99e"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/FastMinima.lean",
+          "sha256": "ba3b7aa14ee4a1be796f44359d49c3b0a4693996ed950ac842d93e31818ff410"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/MinmaxValue.lean",
+          "sha256": "6dfc3c67099ba106a43becc5ad4c092122b60ff0f322637cf8d1ba03338c4614"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/PathCondition.lean",
+          "sha256": "2e08b6de1927721937cd9894da8dd080e394fc3fccd877436146f85ec1ad0bec"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/PencilEigenvalue.lean",
+          "sha256": "da906dfa68d0048e6a6409cbe7ce5bb10f942021d245c295cdcb7d01fa6982ac"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/PencilPolynomial.lean",
+          "sha256": "69d2dc1c6c6798ddff905355617deccb12353c7088b229aad3d0d7630251a89e"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/SlowVertices.lean",
+          "sha256": "551896617513e37f297a2aa46340912c8e3ee9ce634df9822d3f1b2b51390a57"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/TargetBarrier.lean",
+          "sha256": "487bef331101dcfa9ca603bbd48ac527269f52b9386d3827f32aaeb2b45a27ee"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "thm-MultiwellSpectralNetworkComparison",
+        "mode": "NOT_SPLIT",
+        "decision_ref": "delegated decision"
+      },
+      "implementation": {
+        "module": "EyringKramer.Provider.Multiwell.Spectral.NetworkComparison",
+        "export": "EyringKramer.Provider.Multiwell.Spectral.networkComparison"
+      },
+      "prefix_sha256": "6e8cb4187294875aac452196399487f2c896f973729c47f7ace49e9ff777574c",
+      "suffix_sha256": "8918f770bfbab19142555427b51bafe931def6a204f3ac2ae7e5f3d332780658",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "thm-MultiwellSpectralCountAndGap_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-11",
+        "approval_ref": "approved on 2026-12-11 by independent review under the author's delegation",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.Multiwell.Spectral.countAndGap"
+      },
+      "contract": {
+        "id": "thm-MultiwellSpectralCountAndGap",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Thm/Multiwell/Spectral/CountAndGap.lean",
+      "export": "EyringKramer.Multiwell.Spectral.countAndGap",
+      "abi_sha256": "9cad55f3b96d64797fed3e259f27cec2285d12cafc8e78580d117aa9b462fcf9",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsWeakGradient.lean",
+          "sha256": "eb98d2b363fc4a1f9ae252e6d16998e66d5e5d03474d7b36c08c959d54d36ffa"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/ClusterGraph.lean",
+          "sha256": "678ec3c3bd8a4423f3d85cbf05e7756fa6c8dd3b347d687fa02df1ce181fecac"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/CommonHeight.lean",
+          "sha256": "fecb9a939ee1a93f262d822712aa25c6ee400a51dcf5356871c358a21790e51a"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddle.lean",
+          "sha256": "e7080ca143b96ff899d15d61bd0a1d314774a161f364759fb28c013fe33e4922"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleAxis.lean",
+          "sha256": "02336b9ec4b4d80b4aa35cf68cae900fd628022953d3a3dbc942ac32d90cb207"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleProj.lean",
+          "sha256": "46df007e449cb1973b1c732997b12b63b1eb0633327290994d5ba236aac88b98"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/IsCluster.lean",
+          "sha256": "36ea343e463aa6209ff759784a39257b17aaf647de94d9db16f823b8813f8a27"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MinimumBalls.lean",
+          "sha256": "7c98240a4ac428aac044094108b664dfbfb0975a37ce8df9e302d0c2bbb66d68"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MorsePotential.lean",
+          "sha256": "eab6aa11869d2bded67b2dc687b8aa3ae0e931637036f83e338166ce57457b7c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/DepthCondition.lean",
+          "sha256": "3174142af53109fcd16334f92334bf6634ed2b25320e057fa4b3c4cfb0f01b3a"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/DirichletGradient.lean",
+          "sha256": "9da19f4e74c96cfa171e9818113274fcd43299cf1e62c1f9584a9a0696c2e99e"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/FastBarrier.lean",
+          "sha256": "e2b42bd0d3c0a04255efdc9c78715482fa5f4e4a526caf629c6a1bafce0d5459"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/FastMinima.lean",
+          "sha256": "ba3b7aa14ee4a1be796f44359d49c3b0a4693996ed950ac842d93e31818ff410"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/MinmaxValue.lean",
+          "sha256": "6dfc3c67099ba106a43becc5ad4c092122b60ff0f322637cf8d1ba03338c4614"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/PathCondition.lean",
+          "sha256": "2e08b6de1927721937cd9894da8dd080e394fc3fccd877436146f85ec1ad0bec"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/SlowVertices.lean",
+          "sha256": "551896617513e37f297a2aa46340912c8e3ee9ce634df9822d3f1b2b51390a57"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/TargetBarrier.lean",
+          "sha256": "487bef331101dcfa9ca603bbd48ac527269f52b9386d3827f32aaeb2b45a27ee"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "thm-MultiwellSpectralCountAndGap",
+        "mode": "NOT_SPLIT",
+        "decision_ref": "delegated decision"
+      },
+      "implementation": {
+        "module": "EyringKramer.Provider.Multiwell.Spectral.CountAndGap",
+        "export": "EyringKramer.Provider.Multiwell.Spectral.countAndGap"
+      },
+      "prefix_sha256": "34b296fbd2a6f15c53f483c4126820fcfe1f076c47f776335c9c09a026308579",
+      "suffix_sha256": "8918f770bfbab19142555427b51bafe931def6a204f3ac2ae7e5f3d332780658",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "thm-MultiwellSpectralSpectralExpansion_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-11",
+        "approval_ref": "approved on 2026-12-11 by independent review under the author's delegation",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.Multiwell.Spectral.spectralExpansion"
+      },
+      "contract": {
+        "id": "thm-MultiwellSpectralSpectralExpansion",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Thm/Multiwell/Spectral/SpectralExpansion.lean",
+      "export": "EyringKramer.Multiwell.Spectral.spectralExpansion",
+      "abi_sha256": "ab128547c4a49b75ce5e5024b941c05a15cd02093bcaf16785ef65076c971a63",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/CapCoeff.lean",
+          "sha256": "20ea0111e2d1e1124082a3054f638685489ec795da5e13147848d695987d59c8"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorData.lean",
+          "sha256": "29fe5314ec0d24dc2cf7dfd60184ceb0b146ab04dc8dbd8772d5a30989a81c85"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/CorrectorField.lean",
+          "sha256": "1def222afe7c437f2680bd1b444a074e240ac818e098203b562877590308cefd"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/GaussMean.lean",
+          "sha256": "2b32d99065671f9cae5facb334a864de1e16fb4157ce1ef4c3d7e462c903c07c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsCorrectorSeq.lean",
+          "sha256": "5921e2265c575aa75eadb938d621f08b2485909fe4a17933a3f509e4f8f9b84c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsWeakGradient.lean",
+          "sha256": "eb98d2b363fc4a1f9ae252e6d16998e66d5e5d03474d7b36c08c959d54d36ffa"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Jet.lean",
+          "sha256": "dca0e701d674af2831cc4851a208b5aef6d5f5b31738ee41166ba97f92f98325"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/MassCoeff.lean",
+          "sha256": "0e8c5921b509e434fc6068955afee20a9df22b26ece7c846e63f22c1a91df278"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/ClusterGraph.lean",
+          "sha256": "678ec3c3bd8a4423f3d85cbf05e7756fa6c8dd3b347d687fa02df1ce181fecac"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/ClusterMassCoeff.lean",
+          "sha256": "d6969a8dff5dd139c0deacd1291934ba86570dacbadf902d0a221e07e8025634"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/ClusterMassFirst.lean",
+          "sha256": "961342c0a7c1d410ee91062cc71b46871e4a908053ce1dbf648e7e766e5216c2"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/ClusterMassLeading.lean",
+          "sha256": "df4a390600ca07372f1a6fa6f9d527ed1852eaa65d12d7909c994203ef01abac"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/CommonHeight.lean",
+          "sha256": "fecb9a939ee1a93f262d822712aa25c6ee400a51dcf5356871c358a21790e51a"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/EdgeDifference.lean",
+          "sha256": "8e6949db35e97c66d9b84faca45e0e6f57c9d8ff74402a2d26fe6b0c75a277ef"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/GroundedLaplacian.lean",
+          "sha256": "51b9203ec2504d86d555f3a5d69cdfed8f7d69d9204b7dddf745a4d68ab4967f"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddle.lean",
+          "sha256": "e7080ca143b96ff899d15d61bd0a1d314774a161f364759fb28c013fe33e4922"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleAxis.lean",
+          "sha256": "02336b9ec4b4d80b4aa35cf68cae900fd628022953d3a3dbc942ac32d90cb207"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleLam.lean",
+          "sha256": "cf1eb5d77b4e7b4be402a1131c60517afbdf669d70425e75a1db581fe4061c64"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddlePrecision.lean",
+          "sha256": "6c482e30c882bbe629990204581ca1c1beeaaac494a1a2de8b8619a68b0dbe82"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleProj.lean",
+          "sha256": "46df007e449cb1973b1c732997b12b63b1eb0633327290994d5ba236aac88b98"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/IsCluster.lean",
+          "sha256": "36ea343e463aa6209ff759784a39257b17aaf647de94d9db16f823b8813f8a27"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MinimumBalls.lean",
+          "sha256": "7c98240a4ac428aac044094108b664dfbfb0975a37ce8df9e302d0c2bbb66d68"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MinimumMassLeading.lean",
+          "sha256": "e520d26fe289715f989ac74eba6051be015d742f1d530edccd32720e9feeae6c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MorsePotential.lean",
+          "sha256": "eab6aa11869d2bded67b2dc687b8aa3ae0e931637036f83e338166ce57457b7c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/SaddleFrame.lean",
+          "sha256": "36dc37eab28ae1d6660687cc8df1007d680ab8afc5e279e81ffed62a3b04f5a8"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/SaddleFrameData.lean",
+          "sha256": "5c1e2853c702467429f8858b3d61e94257d46b21cd3b28a9120c4bbc4144fd7a"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/SaddleLeading.lean",
+          "sha256": "16cd09cd52e19d7d3337700d528029f4a1ea1e03d1add708951507baa7deba4e"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/DepthCondition.lean",
+          "sha256": "3174142af53109fcd16334f92334bf6634ed2b25320e057fa4b3c4cfb0f01b3a"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/DirichletGradient.lean",
+          "sha256": "9da19f4e74c96cfa171e9818113274fcd43299cf1e62c1f9584a9a0696c2e99e"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/EigenvalueRecursion.lean",
+          "sha256": "b999f68aef288b151e48f2f9645785e30df5733a596ab32b26f77ac3c6b5f41b"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/EnergyShare.lean",
+          "sha256": "0ff570fd03a5f9ba51d46fd29f5af210dfa12297cac2f9440f2dc56d27266441"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/FastMinima.lean",
+          "sha256": "ba3b7aa14ee4a1be796f44359d49c3b0a4693996ed950ac842d93e31818ff410"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/KronExtension.lean",
+          "sha256": "93ab767633865302bf3c3886d2de28fecd90ca9e410a024d902e3a3bdc7877a5"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/KronReduction.lean",
+          "sha256": "246948b448120d289b88f52c50d924b8ea24c211d42b6588a34b74934fcb2352"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/MassShare.lean",
+          "sha256": "0c6098640c1488acf79dfaa2ba7a8524f1056ceb70b4ec3f51cf955d5d67d8e3"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/MinmaxValue.lean",
+          "sha256": "6dfc3c67099ba106a43becc5ad4c092122b60ff0f322637cf8d1ba03338c4614"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/PathCondition.lean",
+          "sha256": "2e08b6de1927721937cd9894da8dd080e394fc3fccd877436146f85ec1ad0bec"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/PencilEigenvalue.lean",
+          "sha256": "da906dfa68d0048e6a6409cbe7ce5bb10f942021d245c295cdcb7d01fa6982ac"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/PencilPolynomial.lean",
+          "sha256": "69d2dc1c6c6798ddff905355617deccb12353c7088b229aad3d0d7630251a89e"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/RelayVertices.lean",
+          "sha256": "6c9303012308546e30de0836f06f1f519ac9ffbd511a88ea5d32548bed9eede9"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/SlowVertices.lean",
+          "sha256": "551896617513e37f297a2aa46340912c8e3ee9ce634df9822d3f1b2b51390a57"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/TargetBarrier.lean",
+          "sha256": "487bef331101dcfa9ca603bbd48ac527269f52b9386d3827f32aaeb2b45a27ee"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/OuOperator.lean",
+          "sha256": "d69cabba06f58d0380925c0c7f25850fb74ffcd2360bfd2c379991f9f432a531"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/WeightPoly.lean",
+          "sha256": "66323ad2d5e3b703e87b9823435c9f8508ea9961cfb7869e8b0b35f449bcfb79"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "thm-MultiwellSpectralSpectralExpansion",
+        "mode": "NOT_SPLIT",
+        "decision_ref": "delegated decision"
+      },
+      "implementation": {
+        "module": "EyringKramer.Provider.Multiwell.Spectral.SpectralExpansion",
+        "export": "EyringKramer.Provider.Multiwell.Spectral.spectralExpansion"
+      },
+      "prefix_sha256": "5d3c9334e7a535114da8f82288ca92019b137977e20ac30b683f8edd50dee91f",
+      "suffix_sha256": "8918f770bfbab19142555427b51bafe931def6a204f3ac2ae7e5f3d332780658",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "thm-MultiwellSpectralOneSlowWell_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Benny Avelin",
+        "approved_at": "2026-12-11",
+        "approval_ref": "approved on 2026-12-11 by independent review under the author's delegation",
+        "approval_version": "2"
+      },
+      "source": {
+        "revision": "statement",
+        "range": "EyringKramer.Multiwell.Spectral.oneSlowWell"
+      },
+      "contract": {
+        "id": "thm-MultiwellSpectralOneSlowWell",
+        "version": "1"
+      },
+      "path": "EyringKramer/Frozen/Thm/Multiwell/Spectral/OneSlowWell.lean",
+      "export": "EyringKramer.Multiwell.Spectral.oneSlowWell",
+      "abi_sha256": "755617b21f4b157610bd35bc7f60c0ff700439bc5f3c5e26deee0a6f1bdb610c",
+      "definition_closure": [
+        {
+          "path": "EyringKramer/Frozen/Defs/HessianMatrix.lean",
+          "sha256": "e7281047e800443ce4c70ab541e9ee781a96d2bfca056778baee236abb115c51"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/IsWeakGradient.lean",
+          "sha256": "eb98d2b363fc4a1f9ae252e6d16998e66d5e5d03474d7b36c08c959d54d36ffa"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/AbsorbingSet.lean",
+          "sha256": "5e9ee118bb5ab10a0f9ca9a425b5d2b5e0136213da009e64b90c5cfaa2719a73"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/ClusterGraph.lean",
+          "sha256": "678ec3c3bd8a4423f3d85cbf05e7756fa6c8dd3b347d687fa02df1ce181fecac"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/ClusterStart.lean",
+          "sha256": "c61d94f5139eea40516b8ebdfe3e1f63e0b232d59b633f7e55a7017c0e438584"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/CommonHeight.lean",
+          "sha256": "fecb9a939ee1a93f262d822712aa25c6ee400a51dcf5356871c358a21790e51a"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddle.lean",
+          "sha256": "e7080ca143b96ff899d15d61bd0a1d314774a161f364759fb28c013fe33e4922"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleAxis.lean",
+          "sha256": "02336b9ec4b4d80b4aa35cf68cae900fd628022953d3a3dbc942ac32d90cb207"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/HeightSaddleProj.lean",
+          "sha256": "46df007e449cb1973b1c732997b12b63b1eb0633327290994d5ba236aac88b98"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/IsCluster.lean",
+          "sha256": "36ea343e463aa6209ff759784a39257b17aaf647de94d9db16f823b8813f8a27"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/IsMinimumBallTarget.lean",
+          "sha256": "c7271b148f520a53a5b1fe205795394050723ea78ada9effb1db38805b5f1dca"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/IsNetworkMeanHittingTime.lean",
+          "sha256": "63a596d784dfe24669281e2b7e997d620df4bf703f3e3a33af28d0d79fb4600a"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MinimumBalls.lean",
+          "sha256": "7c98240a4ac428aac044094108b664dfbfb0975a37ce8df9e302d0c2bbb66d68"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/MorsePotential.lean",
+          "sha256": "eab6aa11869d2bded67b2dc687b8aa3ae0e931637036f83e338166ce57457b7c"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/DirichletGradient.lean",
+          "sha256": "9da19f4e74c96cfa171e9818113274fcd43299cf1e62c1f9584a9a0696c2e99e"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/FastMinima.lean",
+          "sha256": "ba3b7aa14ee4a1be796f44359d49c3b0a4693996ed950ac842d93e31818ff410"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/MinmaxValue.lean",
+          "sha256": "6dfc3c67099ba106a43becc5ad4c092122b60ff0f322637cf8d1ba03338c4614"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/PathCondition.lean",
+          "sha256": "2e08b6de1927721937cd9894da8dd080e394fc3fccd877436146f85ec1ad0bec"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/SlowVertices.lean",
+          "sha256": "551896617513e37f297a2aa46340912c8e3ee9ce634df9822d3f1b2b51390a57"
+        },
+        {
+          "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/TargetBarrier.lean",
+          "sha256": "487bef331101dcfa9ca603bbd48ac527269f52b9386d3827f32aaeb2b45a27ee"
+        }
+      ],
+      "state": "SEALED",
+      "split_policy": {
+        "source_group": "thm-MultiwellSpectralOneSlowWell",
+        "mode": "NOT_SPLIT",
+        "decision_ref": "delegated decision"
+      },
+      "implementation": {
+        "module": "EyringKramer.Provider.Multiwell.Spectral.OneSlowWell",
+        "export": "EyringKramer.Provider.Multiwell.Spectral.oneSlowWell"
+      },
+      "prefix_sha256": "b2bfad27c62370274dd124907fbe6a618188eeb479ca51c3ef4f949972064c02",
+      "suffix_sha256": "8918f770bfbab19142555427b51bafe931def6a204f3ac2ae7e5f3d332780658",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
     }
   ]
 }

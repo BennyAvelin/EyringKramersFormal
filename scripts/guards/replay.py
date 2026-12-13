@@ -141,12 +141,16 @@ def closure_order(targets, project, edges):
     return order
 
 
-def replay_artifacts(root, targets, search_path, lean):
+def replay_artifacts(root, targets, search_path, lean, chunk_size):
     env = {**os.environ, 'LEAN_PATH': os.pathsep.join(map(str, search_path)),
            'LEAN_SYSROOT': str(lean.parent.parent)}
-    output = checked(['nice', '-n', '5', str(lean), '--run',
-                      str(ROOT / 'scripts/guards/KernelReplay.lean'), *targets],
-                     'KERNEL-REPLAY OK', cwd=root, env=env)
+    output = ''
+    targets = sorted(targets)
+    for start in range(0, len(targets), chunk_size):
+        chunk = targets[start:start + chunk_size]
+        output += checked(['nice', '-n', '5', str(lean), '--run',
+                           str(ROOT / 'scripts/guards/KernelReplay.lean'), *chunk],
+                          'KERNEL-REPLAY OK', cwd=root, env=env)
     actual = [line.split()[2] for line in output.splitlines() if line.startswith('KERNEL-MODULE OK ')]
     if sorted(actual) != sorted(targets):
         raise ValueError(f'replay target mismatch: requested {targets}, received {actual}')
@@ -193,6 +197,14 @@ def replay(root, targets, *, built=False, recompile=()):
     if not targets:
         print('0 changed modules; kernel replay is VACUOUS (use --all for certification)', flush=True)
         return
+    # Lean maps the imported .olean files. Bounded chunks help stay within vm.max_map_count limits.
+    raw_chunk_size = os.environ.get('EK_REPLAY_CHUNK', '25')
+    try:
+        chunk_size = int(raw_chunk_size)
+    except ValueError:
+        chunk_size = 0
+    if chunk_size <= 0:
+        raise ValueError(f'EK_REPLAY_CHUNK must be a positive integer, got {raw_chunk_size!r}')
     project, _, _, edges = graph(root)
     lean, stdlib = toolchain(root)
     deps = external_paths(root)
@@ -222,4 +234,4 @@ def replay(root, targets, *, built=False, recompile=()):
                 raise ValueError(f'project compile failed for {module}: '
                                  f'{result.stdout}{result.stderr}')
             print(f'PROJECT-BUILD OK {module}', flush=True)
-        replay_artifacts(root, targets, search_path, lean)
+        replay_artifacts(root, targets, search_path, lean, chunk_size)
