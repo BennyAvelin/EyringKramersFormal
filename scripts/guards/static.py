@@ -22,19 +22,19 @@ IMPORT = re.compile(
 
 
 def manifest(root):
-    return json.loads((root / 'formalization/manifest.json').read_text())
+    return frozen_checker(root).load_manifest(root / 'formalization/manifest.json')
 
 
 def frozen(root):
     guard = frozen_checker(root).Guard(root)
     data = manifest(root)
     guard.check(data)
+    if guard.errors:
+        raise ValueError('\n'.join(guard.errors))
     owned = [a['path'] for a in data['anchors']]
     actual = {str(p.relative_to(root)) for p in files(root / 'EyringKramer/Frozen', '.lean')}
     if set(owned) != actual or len(owned) != len(set(owned)):
-        guard.errors.append('frozen files must have exactly one manifest owner')
-    if guard.errors:
-        raise ValueError('\n'.join(guard.errors))
+        raise ValueError('frozen files must have exactly one manifest owner')
     return guard
 
 

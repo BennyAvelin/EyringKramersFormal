@@ -209,7 +209,7 @@ class Mutations:
             solution.unlink()
 
     def audit_negatives(self):
-        # The four identity fixtures mutate REAL frozen declarations.
+        # Five cases exercise four kinds of changes to frozen declarations.
         # Mechanical rejection is byte fidelity, not a claim to automate source semantics.
         original = self.theorem.read_text()
         text = original.replace('theorem timeCoeff_explicit', 'theorem timeCoeff_explicit ' +

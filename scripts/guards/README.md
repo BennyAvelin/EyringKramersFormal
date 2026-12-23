@@ -43,12 +43,12 @@ are required. The Python 3.10 TOML fallback accepts the repository's simple
    library set with `isolation.json`, whose values are the allowed library
    names for each consumer. Check every module's transitive project import
    closure, plus draft-anchor and provider quarantine. Newly introduced
-   libraries require explicit policy review. Adding `lakefile.lean` also fails
+   libraries require an entry in the isolation policy. Adding `lakefile.lean` also fails
    closed because this guard reads the pinned TOML configuration. Missing/unknown imports fail;
    external imports must resolve in manifest-package sources/caches or the
    pinned toolchain. External packages are the explicit trust boundary;
    project-to-project edges are never treated as external. Provider-to-own-anchor
-   reachability is checked even when every anchor is SEALED. A zero-draft quarantine is
+   reachability is checked even when every frozen theorem has a proof. A zero-draft quarantine is
    explicitly reported `VACUOUS`.
 5. Compile the selected modules' project import closure, one target at a time
    under `nice -n 5`, into a fresh temporary directory. Invoke the pinned Lean
@@ -62,12 +62,15 @@ are required. The Python 3.10 TOML fallback accepts the repository's simple
    `.olean.private` constant map with `Lean.Kernel.Environment.replay` against
    its imports. Private theorem proofs are included. Missing artifact parts,
    unrecognized unsafe/partial project constants, replay errors and missing target
-   records fail. Explicit `unsafe`/`partial` source declarations are lint errors;
-   the trusted replay driver is the sole tool exception to that extra rule.
+   records fail. [`KernelReplay.lean`](KernelReplay.lean) is the standalone driver for this
+   check. Its entry point calls an `unsafe` replay routine so it can use Lean's
+   `Environment.freeRegions` to release the imported environment's compacted regions
+   after each replay. No library declaration uses `unsafe`. The static lint exempts
+   only `scripts/guards/KernelReplay.lean` from the `unsafe`/`partial` source rule.
    Compiler-generated `._unsafe_rec` runtime helpers are logged as skipped,
    matching Lean's replay API; safe definitions and proofs cannot use these
-   unsafe implementations as logical evidence. The driver derives from LeanChecker with upstream attribution; it
-   does not use `leanchecker`'s module-prefix selection.
+   unsafe implementations as logical evidence. The driver derives from LeanChecker
+   with upstream attribution and selects modules by exact name.
 6. Run `mutations/run.py`. It copies two real frozen anchors and their provider
    into a disposable project and plants violations there, never in the live
    tree. Each negative must fail in its intended layer with the expected
@@ -77,7 +80,8 @@ are required. The Python 3.10 TOML fallback accepts the repository's simple
 The import graph uses source headers across the whole project. For every
 module in the replay build closure, the compiler validates that parser against
 its resolved direct dependencies; the subsequent closure traversal therefore
-also covers indirect imports. A full run validates every library module.
+also covers indirect imports. A full run validates every library module, including the
+two-well, tied-saddle, slow-spectrum and merger-hierarchy results.
 
 ## Changed-module selection without Git
 
@@ -129,8 +133,7 @@ the pinned local package before the extra cache is accepted. Its artifacts
 are read only, just like the normal dependency cache. Extra caches take
 priority for their module prefixes and must contain the needed import closure. Cache paths are never
 automatically discovered. Normal compiled dependencies remain within the
-project's approved trust boundary; this guard does not independently rebuild
-or certify dependency packages.
+project's trust boundary. The guard reads dependency artifacts from the specified caches.
 
 
 ## Mutation coverage and limits
@@ -150,14 +153,13 @@ The kernel mutation compiles an environment-hacked proof of `False` with
 A separate exact-name control puts that forged artifact below a valid root
 and verifies that replaying the root does not select the child.
 
-Four identity mutations are permanent generators:
-65 excess explicit hypotheses; the same obligations hidden in a bundle or
-Prop alias; a zero/default definition at the correct codomain; and a definition
-with deferred source characterization. They alter real frozen declarations
-and must be rejected by the frozen **identity** gate. These regressions do
-not automate mathematical fidelity: a newly approved but mathematically wrong
-baseline would still be accepted; the guards check that the code proves the
-recorded statements, not that the statements say what was intended.
+Five test cases cover four kinds of changes to frozen declarations. The cases
+add 65 excess explicit hypotheses, hide those obligations in a bundle or in a
+Prop alias, substitute a zero/default definition at the correct codomain, or
+defer a definition's characterization. The frozen **identity** gate must reject
+each change.
+Compilation and kernel replay check the proofs separately. Checking mathematical
+fidelity requires comparing the recorded statements with their intended meaning.
 
 Changes to these guards should extend the mutation suite so that every new
 check has a negative control.

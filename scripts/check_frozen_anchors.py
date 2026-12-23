@@ -35,6 +35,29 @@ SECTION = re.compile(
 END = re.compile(r"^[ \t]*end(?:\s+[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*)?[ \t]*$")
 PLACEHOLDER = re.compile(r"\b(?:sorry|admit)\b")
 MODULE_KEYWORD = re.compile(r"module(?![\w'.!?])")
+THEOREM_DIR = Path("EyringKramer/Frozen/Thm")
+DEFINITION_DIR = Path("EyringKramer/Frozen/Defs")
+
+
+def unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key {key!r}")
+        result[key] = value
+    return result
+
+
+def reject_constant(token: str) -> None:
+    raise ValueError(f"invalid JSON constant {token}")
+
+
+def load_manifest(path: Path) -> dict[str, Any]:
+    data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object,
+                      parse_constant=reject_constant)
+    if not isinstance(data, dict):
+        raise ValueError("manifest: expected JSON object")
+    return data
 
 
 def has_module_header(text: str) -> bool:
@@ -222,30 +245,42 @@ class Guard:
         return True
 
     def check(self, data: Any) -> None:
+        parsed = self.check_manifest(data)
+        if self.errors:
+            return
+        modules = {self.module_name(path): path for _, path, _ in parsed}
+        modules.update({anchor["implementation"]["module"]: implementation
+                        for anchor, _, implementation in parsed if implementation is not None})
+        self.check_import_graph(modules, parsed)
+        self.check_draft_quarantine(parsed)
+        self.check_all_sorries()
+        self.check_forbidden_axioms_constants()
+
+    def check_manifest(self, data: Any) -> list[tuple[dict[str, Any], Path, Path | None]]:
+        """Validate all rows and frozen files before using any of the entries."""
         if not isinstance(data, dict):
             self.fail("manifest: expected JSON object")
-            return
+            return []
         if set(data) != {"schema_version", "manifest_state", "seal_limits", "anchors"}:
             self.fail("manifest: schema has missing or unauthorized top-level fields")
-        if data.get("schema_version") != 1:
+        if type(data.get("schema_version")) is not int or data["schema_version"] != 1:
             self.fail("manifest: unsupported or missing schema_version (only 1 is authorized)")
         if data.get("manifest_state") != "AUTHOR_APPROVED":
             self.fail("manifest: state must be AUTHOR_APPROVED")
         limits = data.get("seal_limits")
         if (not isinstance(limits, dict) or set(limits) != {"max_body_lines", "max_body_bytes"}
-                or not isinstance(limits.get("max_body_lines"), int)
-                or not isinstance(limits.get("max_body_bytes"), int)
+                or type(limits.get("max_body_lines")) is not int
+                or type(limits.get("max_body_bytes")) is not int
                 or limits["max_body_lines"] < 1 or limits["max_body_bytes"] < 1):
             self.fail("manifest: seal_limits must have positive max_body_lines and max_body_bytes")
             limits = {"max_body_lines": 1, "max_body_bytes": 1}
         anchors = data.get("anchors")
         if not isinstance(anchors, list) or not anchors:
             self.fail("manifest: anchors must be a nonempty array")
-            return
+            return []
         paths: set[str] = set()
         exports: set[str] = set()
         ids: set[str] = set()
-        modules: dict[str, Path] = {}
         parsed: list[tuple[dict[str, Any], Path, Path | None]] = []
         for number, item in enumerate(anchors):
             if not isinstance(item, dict):
@@ -254,18 +289,19 @@ class Guard:
             path = self.check_entry(item, number, paths, exports, ids, limits)
             if path is None:
                 continue
-            modules[self.module_name(path)] = path
             implementation = None
             if item.get("kind") == "theorem":
                 implementation = self.implementation_path(item, number)
-                if implementation is not None:
-                    modules[item["implementation"]["module"]] = implementation
             parsed.append((item, path, implementation))
         self.check_split_groups(anchors)
-        self.check_import_graph(modules, parsed)
-        self.check_draft_quarantine(parsed)
-        self.check_all_sorries()
-        self.check_forbidden_axioms_constants()
+        theorems = {anchor["path"] for anchor, _, _ in parsed if anchor["kind"] == "theorem"}
+        files = {path.relative_to(self.root).as_posix()
+                 for path in (self.root / THEOREM_DIR).rglob("*.lean") if path.is_file()}
+        for path in sorted(files - theorems):
+            self.fail(f"theorem file has no manifest theorem anchor: {path}")
+        for path in sorted(theorems - files):
+            self.fail(f"theorem anchor has no frozen theorem file: {path}")
+        return parsed
 
     def check_entry(self, anchor: dict[str, Any], number: int, paths: set[str],
                     exports: set[str], ids: set[str], limits: dict[str, int]) -> Path | None:
@@ -278,6 +314,7 @@ class Guard:
             ids.add(anchor["id"])
         if kind not in ("theorem", "definition"):
             self.fail(f"{label}.kind: must be theorem or definition")
+            return None
         if state not in ("DRAFT_SORRY", "SEALED"):
             self.fail(f"{label}.state: must be DRAFT_SORRY or SEALED")
         common = {"id", "kind", "author_approval", "source", "contract", "path", "export",
@@ -295,10 +332,15 @@ class Guard:
                     or any(not isinstance(value.get(key), str) or not value[key] for key in keys)):
                 self.fail(f"{label}.{group}: missing or unauthorized approval/provenance fields")
         path_value, export = anchor.get("path"), anchor.get("export")
-        if isinstance(path_value, str) and path_value in paths:
+        directory = THEOREM_DIR if kind == "theorem" else DEFINITION_DIR
+        relative = Path(path_value) if isinstance(path_value, str) else None
+        if (relative is None or "\0" in path_value or not relative.is_relative_to(directory)
+                or relative.as_posix() != path_value or ".." in relative.parts):
+            self.fail(f"{label}.path: expected a canonical relative .lean path under {directory}")
+            return None
+        if path_value in paths:
             self.fail(f"{label}.path: duplicate {path_value}")
-        elif isinstance(path_value, str):
-            paths.add(path_value)
+        paths.add(path_value)
         if not isinstance(export, str) or not FQ.fullmatch(export):
             self.fail(f"{label}.export: expected fully-qualified export")
         elif export in exports:
@@ -338,7 +380,7 @@ class Guard:
             return
         if not isinstance(policy.get("source_group"), str) or not policy["source_group"]:
             self.fail(f"{label}.source_group: required nonempty string")
-        if policy.get("mode") not in {"NOT_SPLIT", "INDEPENDENT_BY_AUTHOR"}:
+        if policy.get("mode") not in ("NOT_SPLIT", "INDEPENDENT_BY_AUTHOR"):
             self.fail(f"{label}.mode: must be NOT_SPLIT or INDEPENDENT_BY_AUTHOR")
         if not isinstance(policy.get("decision_ref"), str) or not policy["decision_ref"]:
             self.fail(f"{label}.decision_ref: required nonempty decision reference")
@@ -633,12 +675,15 @@ def main(argv: list[str] | None = None) -> int:
                         help="accept non-module frozen files when the project has not adopted the module system")
     args = parser.parse_args(argv)
     try:
-        data = json.loads(args.manifest.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
+        data = load_manifest(args.manifest)
+    except (OSError, ValueError, RecursionError) as exc:
         print(f"FROZEN-ANCHOR GUARD FAILED: cannot read manifest: {exc}", file=sys.stderr)
         return 2
     guard = Guard(args.root, allow_non_module=args.allow_non_module)
-    guard.check(data)
+    try:
+        guard.check(data)
+    except (OSError, ValueError) as exc:
+        guard.fail(ascii(str(exc)))
     if guard.errors:
         print("FROZEN-ANCHOR GUARD FAILED:", file=sys.stderr)
         for error in guard.errors:

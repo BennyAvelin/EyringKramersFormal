@@ -31,8 +31,11 @@ The stochastic process itself is not formalized.
 A third part compares the slow min–max values of the multiwell Dirichlet form to a grounded
 network pencil, counts them and estimates the gap, and gives all-orders expansions of the scaled
 slow min–max values whose corresponding leading reduced-pencil roots are simple. For a single
-slow cluster it relates the first min–max value to the reciprocal mean hitting time. All 37 main
-theorems are proved.
+slow cluster it relates the first min–max value to the reciprocal mean hitting time.
+A fourth part treats the hierarchy of separating saddle heights. It compares Dirichlet min–max
+values to a pool of merger pencils, derives all-orders expansions for the scaled positive values
+in that pool's range, and gives the effect of pinning deeper minima, including ties.
+All 45 theorem statements are proved.
 Each of them depends only on the three standard axioms `propext`, `Classical.choice` and
 `Quot.sound`, and the kernel replays every module of the library.
 
@@ -45,6 +48,7 @@ on its own; the Lean files linked below are the authoritative statements.
 - [Main theorems](#main-theorems)
 - [Multiwell landscapes with tied saddles](#multiwell-landscapes-with-tied-saddles)
 - [Slow spectrum of multiwell landscapes](#slow-spectrum-of-multiwell-landscapes)
+- [Hierarchy of multiwell landscapes](#hierarchy-of-multiwell-landscapes)
 - [Verification](#verification)
 - [Repository layout](#repository-layout)
 - [Dependencies and attribution](#dependencies-and-attribution)
@@ -2081,21 +2085,662 @@ theorem oneSlowWell {d : ℕ} {U : MorsePotential d} {L : CommonHeight U}
 [spectral-expansion]: EyringKramer/Frozen/Thm/Multiwell/Spectral/SpectralExpansion.lean
 [one-slow-well]: EyringKramer/Frozen/Thm/Multiwell/Spectral/OneSlowWell.lean
 
+## Hierarchy of multiwell landscapes
+
+The hierarchy applies to every [`MorsePotential`](#the-potential-and-the-common-height).
+Its separating saddles can occur at different heights. At each separating height, the saddles
+join components of the strict sublevel set into mergers. The mergers form a tree with the
+minima as leaves. Descending through the mergers assigns each minimum a label height, and
+its depth is that height minus its potential value. The initial minimum has infinite depth.
+
+A finite set $D$ of minima specifies the closed balls on which the Dirichlet condition is
+imposed. For small noise, the hierarchy compares the variational min–max values of this
+Dirichlet form to a sorted list of roots from finite matrix pencils, scaled by the
+corresponding depth factors. The comparison gives the count below a fixed threshold and
+all-orders expansions of the scaled positive values, with the first correction determined
+even for repeated leading roots. The second result describes how pinning deeper minima
+affects a depth block, including what happens when minima of equal potential tie at a merger.
+The continuum quantities here are the variational values of the weighted Dirichlet form.
+
+### Hierarchy setting and definitions
+
+Write $U$ for the smooth Morse potential on $\mathbb R^d$, $d \ge 1$, with the quadratic lower
+bound and exterior confinement of `MorsePotential`. The hierarchy uses the unnormalized Gibbs
+measure $\mu_\varepsilon(\mathrm dx)=e^{-U(x)/\varepsilon}\ \mathrm dx$ and noise
+$\varepsilon \in (0,1]$. The new hierarchy definitions and theorems use the namespace
+`EyringKramer.Multiwell.Hierarchy`.
+
+#### Separating saddles and the merger tree
+
+- [`IndexOnePoint`][hierarchy-index-one] consists of the critical points whose Hessian
+  characteristic polynomial has exactly one negative root, counted with multiplicity.
+- [`saddleGeometry`][hierarchy-geometry] gives $(e,\lambda,B)$ at an index-one point $z$.
+  If $\Pi$ is the negative spectral projection of $H_z=D^2U(z)$, choose the first coordinate
+  attaining the maximum of $\Pi_{ii}$. Then $e=\Pi e_i/\sqrt{\Pi_{ii}}$,
+  $\lambda=-e^{\mathsf T}H_z e$, and $B=H_z+2\lambda ee^{\mathsf T}$.
+- [`SeparatingEdge`][hierarchy-edge] $U\ z\ v\ w$ requires an index-one point $z$ and distinct
+  components $v,w$ of $\lbrace U\lt U(z)\rbrace$. In every sufficiently small open ball about
+  $z$, its intersection with that sublevel has exactly two components, both with $z$ in
+  their closures. They lie in $v,w$ and contain initial segments of the negative and positive
+  $e$ half-axes, respectively.
+- [`IsSeparatingSaddle`][hierarchy-saddle] holds for $z$ if there is such an ordered edge at $z$.
+- [`separatingSaddlePoint`][hierarchy-point] regards a separating saddle as an `IndexOnePoint`.
+- [`Merger`][hierarchy-merger] consists of a height $H$ and a connected component containing
+  an edge in the undirected multigraph of separating saddles at $H$. Its vertices are
+  components of $\lbrace U\lt H\rbrace$, and adjacency is the existence of an edge in either
+  orientation.
+- [`Merger.children`][hierarchy-children] enumerates the vertices of that component as a
+  finite set. Each child is a component of the strict sublevel at the merger height.
+- [`Merger.edges`][hierarchy-edges] enumerates the separating saddles at $H$ incident to a
+  child, with one edge per saddle even if several saddles have the same endpoints.
+- [`minima`][hierarchy-minima] is the finite set of all local minima of $U$.
+
+At the next separating height above a merger, or at $+\infty$ if there is none, there is a
+unique component containing its children as exactly the components from the earlier height
+that lie inside it. The minima in each child are either a singleton leaf or exactly the
+minima below a unique lower merger. When there are at least two minima, a unique top merger
+contains all of them below its children. With one minimum there are no mergers
+([`mergerTree`][hierarchy-tree-thm]).
+
+#### Labels, depths and absorbing minima
+
+- [`LabellingChoices`][hierarchy-choices] stores an initial minimum, an inherited minimum for
+  each merger, a representative minimum for each child, and a label in
+  $\mathbb R\cup\lbrace+\infty\rbrace$ for each minimum.
+- [`MergerLabelling`][hierarchy-labelling] restricts these choices to a traversal of every
+  merger once in nonincreasing height order. Start with a global minimum labelled $+\infty$.
+  At each merger, its inherited minimum is an already labelled minimum in one child and
+  stays that child's representative. In each other child choose a lowest minimum and
+  assign it the merger height. The pairs assigned by the traversal are exactly the graph
+  of the resulting label function. All legal choices of the initial and new minima are
+  realized ([`mergerLabellingDescending`][hierarchy-descending-thm]).
+- [`depth`][hierarchy-depth] is the label height plus $-U(m)$, with $+\infty$ retained for the
+  initial minimum.
+- [`deeperMinima`][hierarchy-deeper] is the set of minima with depth strictly greater than
+  a real cutoff $s$.
+- [`MergerTie`][hierarchy-tie] at depth $s$ means a child representative distinct from the
+  inherited minimum has depth $s$ and the same potential as the inherited minimum.
+- [`tieCorrectedMinima`][hierarchy-corrected] starts with `deeperMinima` and removes the
+  inherited minimum of every merger with such a tie at $s$.
+
+#### The continuum Dirichlet form
+
+- [`MinimumBallFamily`][hierarchy-balls] gives positive-radius, pairwise disjoint closed
+  balls $A_m$ centered at the minima, with a uniformly positive Hessian on each ball.
+  At a separating height $H$, a ball centered strictly below or above $H$ stays on that
+  strict side. If $U(m)=H$, its intersection with $\lbrace U\le H\rbrace$ is $\lbrace m\rbrace$.
+- [`minmaxValue`][hierarchy-minmax] $A\ D\ \varepsilon\ k$ for $k\ge 1$ is
+  $\lambda_k^D(\varepsilon)$. It is the infimum over $k$-dimensional real subspaces of
+  $L^2(\mu_\varepsilon)$ whose elements have a weak gradient in $L^2(\mu_\varepsilon)$ and
+  vanish Lebesgue-a.e. on $\bigcup_{m\in D}A_m$. For each subspace take the supremum of
+  $\varepsilon\int |g|^2\ \mathrm d\mu_\varepsilon/\int |f|^2\ \mathrm d\mu_\varepsilon$
+  over its nonzero elements $f$ and their admissible weak gradients $g$.
+
+#### Local saddle boxes and conductances
+
+- [`localSaddleQuadratics`][hierarchy-quadratics] at $z$ are
+  $Q_-=\lambda u^2/2$ and $Q_+=y^{\mathsf T}By/2$, where $u=(x-z)\cdot e$ and
+  $y=x-z-ue$.
+- [`LocalSaddleBox`][hierarchy-box] gives a radius parameter $r\gt0$ and a smooth
+  nondecreasing profile $p\colon\mathbb R\to[0,1]$, equal to $\mathbf 1_{u\gt0}$ when
+  $\lambda u^2/2\ge r/256$. On $Q_-\le4r$, $Q_+\le r$, the Taylor error relative to
+  $U(z)-Q_-+Q_+$ is at most $(Q_-+Q_+)/8$. Where also $Q_-\ge r/256$, it requires
+  $\mathrm{sign}(u)D_eU\le -(7/8)\lambda|u|$.
+- [`LocalSaddleBox.domain`][hierarchy-domain] is the open box $N_z$ given by
+  $Q_-\lt4r$ and $Q_+\lt r$.
+- [`IsLocalSaddleConductance`][hierarchy-conductance] on $N_z$ means $q=p(u)+v$ a.e. there
+  for some $v\in W_0^{1,2}(N_z)$, with $v$ minimizing the energy over that space and
+  $\kappa$ equal to the attained value
+  $\varepsilon\int_{N_z}|\nabla p(u)+\nabla v|^2 e^{-U/\varepsilon}\ \mathrm dx$.
+- [`SaddleBoxFamily`][hierarchy-boxes] gives one fixed box for each separating saddle and
+  a level $t(H)\lt H$ at each separating height. Every critical point below $H$ lies
+  strictly below $t(H)$, as does each minimum ball centered strictly below $H$. The box
+  closures at $H$ lie strictly above $t(H)$. All box closures are pairwise disjoint, avoid
+  the closed minimum balls, and contain no other critical points. On each closure the outward
+  derivative inequality above is also required wherever $Q_+\le9Q_-/7$ and $u\ne0$.
+
+#### The pencils at a merger
+
+For a merger $P$ of height $H$ and a pin set $D$, call a child pinned if it contains a minimum
+in $D$. At a chosen available bottom $b$, the children are active, relays, or grounded. The
+ground consists of the pinned children together with children of bottom strictly below $b$.
+
+- [`childBottom`][hierarchy-bottom] $b_v$ is the infimum of $U$ over the local minima of
+  the child $v$, attained by a lowest minimum.
+- [`childMass`][hierarchy-mass] $m_v(\varepsilon)$ sums the unnormalized Gibbs masses of the
+  closed balls $A_m$ for minima $m$ in $v$.
+- [`thermalScale`][hierarchy-scale] is $K_t(\varepsilon)=\varepsilon^{d/2}e^{-t/\varepsilon}$.
+- [`mergerLaplacian`][hierarchy-laplacian] forms the matrix on all children with one
+  contribution per saddle $z$: add $g_z$ to both endpoint diagonal entries and $-g_z$
+  to both off-diagonal entries joining the endpoints.
+- [`availableBottoms`][hierarchy-bottoms] is the set of distinct bottoms of unpinned
+  children.
+- [`activeChildren`][hierarchy-active] at $b$ are the unpinned children with bottom $b$.
+- [`relayChildren`][hierarchy-relays] at $b$ are the unpinned children with bottom strictly
+  above $b$.
+- [`reducedStiffness`][hierarchy-stiffness] for the Laplacian $C$ at $b$ is the Schur
+  complement $S=C_{aa}-C_{ar}C_{rr}^{-1}C_{ra}$, where $a$ and $r$ index active children
+  and relays. Its input includes invertibility of $C_{rr}$. Ground rows and columns are
+  absent from this formula.
+- [`harmonicExtension`][hierarchy-extension] is the matrix $T$ extending active data to
+  all children by the identity on the active set, $-C_{rr}^{-1}C_{ra}$ on the relays,
+  and zero on the ground, with the same invertibility requirement.
+- [`childMassCoeff`][hierarchy-coeff] $M_j(v)$ sums, over minima $m$ in $v$ with $U(m)=b_v$,
+  the coefficient $a_j(m)$ from [`massCoeff`](EyringKramer/Frozen/Defs/MassCoeff.lean)
+  multiplied by $(2\pi)^{d/2}/\sqrt{\det D^2U(m)}$. It takes proofs of positive definiteness
+  of the Hessians at the minima.
+- [`firstSplitting`][hierarchy-splitting] is the matrix
+  $(TV)^{\mathsf T} C_1(TV)-\mu V^{\mathsf T}\mathrm{diag}(M_1)V$.
+  In the leading pencil the theorem uses it with an eigenspace basis $V$ for $\mu$
+  that is orthonormal for the leading mass inner product.
+- [`pooledSpectrum`][hierarchy-pool] uses all mergers and the positive local conductances
+  $\kappa_z$. It uses $g_z=\kappa_z/K_H(\varepsilon)$ and computes the multiset of
+  positive real roots $\xi$ of $\det(S-X\ \mathrm{diag}(m_v(\varepsilon)/K_b(\varepsilon)))$
+  for each available $b$, with masses indexed by active children. Each root contributes
+  $e^{-(H-b)/\varepsilon}\xi$ with its multiplicity. Sort these contributions in increasing
+  order and prepend one zero exactly when $D=\emptyset$. The definition takes a complete
+  finite set of mergers, proofs that the conductances are positive and attained, and
+  invertibility of each relay block.
+
+[hierarchy-index-one]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/IndexOnePoint.lean
+[hierarchy-geometry]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/SaddleGeometry.lean
+[hierarchy-edge]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/SeparatingEdge.lean
+[hierarchy-saddle]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/IsSeparatingSaddle.lean
+[hierarchy-point]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/SeparatingSaddlePoint.lean
+[hierarchy-merger]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/Merger.lean
+[hierarchy-children]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/MergerChildren.lean
+[hierarchy-edges]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/MergerEdges.lean
+[hierarchy-minima]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/Minima.lean
+[hierarchy-choices]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/LabellingChoices.lean
+[hierarchy-labelling]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/MergerLabelling.lean
+[hierarchy-depth]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/Depth.lean
+[hierarchy-deeper]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/DeeperMinima.lean
+[hierarchy-tie]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/MergerTie.lean
+[hierarchy-corrected]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/TieCorrectedMinima.lean
+[hierarchy-balls]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/MinimumBallFamily.lean
+[hierarchy-minmax]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/MinmaxValue.lean
+[hierarchy-quadratics]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/LocalSaddleQuadratics.lean
+[hierarchy-box]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/LocalSaddleBox.lean
+[hierarchy-domain]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/LocalSaddleBoxDomain.lean
+[hierarchy-conductance]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/IsLocalSaddleConductance.lean
+[hierarchy-boxes]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/SaddleBoxFamily.lean
+[hierarchy-bottom]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/ChildBottom.lean
+[hierarchy-mass]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/ChildMass.lean
+[hierarchy-scale]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/ThermalScale.lean
+[hierarchy-laplacian]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/MergerLaplacian.lean
+[hierarchy-bottoms]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/AvailableBottoms.lean
+[hierarchy-active]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/ActiveChildren.lean
+[hierarchy-relays]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/RelayChildren.lean
+[hierarchy-stiffness]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/ReducedStiffness.lean
+[hierarchy-extension]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/HarmonicExtension.lean
+[hierarchy-coeff]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/ChildMassCoeff.lean
+[hierarchy-splitting]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/FirstSplitting.lean
+[hierarchy-pool]: EyringKramer/Frozen/Defs/Multiwell/Hierarchy/PooledSpectrum.lean
+
+### Hierarchy main theorems
+
+Let $n$ be the number of minima. Use one-based indices for continuum values and for entries
+of sorted lists in the statements below.
+
+#### globalComparison
+
+**Uniform comparison, count and expansions for all pin sets.**
+`EyringKramer.Multiwell.Hierarchy.globalComparison`,
+[EyringKramer/Frozen/Thm/Multiwell/Hierarchy/GlobalComparison.lean][hierarchy-global-thm]
+
+Minimum-ball families exist. For every such family $A$ there are a complete finite set of
+mergers, a merger labelling and a saddle-box family. For every such box family, one can
+choose positive minimizing conductances for all separating saddles and noise values, and all
+relay blocks are invertible for every pin set, merger, available bottom and noise value.
+Write $\Lambda^D$ for the resulting sorted physical list. If $n\ge2$, a merger with all
+minima below its children exists. There are $\delta,\varepsilon_0,C,c\gt0$ with
+$\varepsilon_0\le1$ that work throughout the comparison window
+$0\lt\varepsilon\le\varepsilon_0$.
+
+- For every $D$, $\lambda_k^D\lt\delta$ exactly when $k\le n-|D|$, and $\Lambda^D$ has
+  length $n-|D|$.
+  For each index of this list,
+  $|\lambda_k^D-\Lambda_k^D|\le Ce^{-c/\varepsilon}\Lambda_k^D$, and
+  $\lambda_k^D\gt0$ if $\Lambda_k^D\gt0$.
+- For every $D$, a root from strictly larger $s=H-b$ gives a strictly smaller contribution
+  than any positive root from a smaller $s$.
+- For $D=\emptyset$, $\lambda_1^\emptyset=0$ and $\lambda_k^\emptyset\gt0$ for $k\gt1$.
+  The constant one is admissible, and an admissible function has zero weak gradient
+  exactly when it is constant a.e. for $\mu_\varepsilon$. If $n=1$, the merger set is
+  empty and $\Lambda^\emptyset=[0]$.
+- If $n\ge2$, at any merger with all minima below its children, use
+  the full Laplacian with physical weights $\kappa_z$ and all physical child masses.
+  Its sorted real root list has the same length as the list given by zero and the sorted
+  positive physical contributions of that merger. These lists agree entrywise up to
+  relative error $Ce^{-c/\varepsilon}$ measured against the latter list. Replacing the
+  merger's contributions and the zero with the full-pencil roots, then pooling and sorting
+  with the other mergers, gives a list of length $n$ with the same relative error bound
+  for the unpinned min–max values, measured against this replacement list.
+- For every labelling and every real $s$, the unpinned pool has as many positive roots
+  at $s=H-b$ as there are minima of depth $s$.
+
+There are positive-definiteness proofs for the minimum Hessians and corrector data for every
+separating saddle, given by `saddleGeometry` and the Taylor jets. Corrector sequences exist.
+For every such choice, let $a_j(m)$ and $\beta_j(z)$ be the coefficients from
+`massCoeff` and `capCoeff`.
+They start at $1$. Write $G(x;C)$ for `laplaceTerm`. Then
+$a_1(m)=G(m;D^2U(m)^{-1})$. At each separating saddle $z$, there exists an orthonormal
+eigenbasis $(w_i)$ of $B$ with positive eigenvalues $\gamma_i$. For every such basis put
+$F_{ij}=\tfrac12 D^3U(z)[e,w_i,w_j]$. Then $\beta_1(z)=G(z;B^{-1})-R_z$, where
+
+$$
+R_z=\lambda^{-1}\Bigl(\sum_i F_{ii}/\gamma_i\Bigr)^2
+ +\sum_i\frac{2F_{ii}^2}{\gamma_i^2(\lambda+2\gamma_i)}
+ +\sum_{i\lt j}\frac{4F_{ij}^2}{\gamma_i\gamma_j(\lambda+\gamma_i+\gamma_j)}.
+$$
+
+Put $g_0(z)=(2\pi)^{d/2}\lambda/(2\pi\sqrt{|\det D^2U(z)|})$. Through every finite order $N$,
+the expansions for the following three normalized quantities have coefficients as listed:
+
+- $\kappa_z/K_{U(z)}$ has coefficients $g_0(z)\beta_j(z)$.
+- $\mu_\varepsilon(A_m)/K_{U(m)}$ has coefficients
+  $(2\pi)^{d/2}a_j(m)/\sqrt{\det D^2U(m)}$.
+- $m_v/K_{b_v}$ has coefficients $M_j(v)$ from `childMassCoeff`.
+
+For each $N$ there are $C_N\gt0$ and $0\lt\varepsilon_N\le1$ such that for every
+$0\lt\varepsilon\le\varepsilon_N$ the remainders are bounded by $C_N\varepsilon^{N+1}$
+for all separating saddles, minima and merger children.
+
+Form $C_j$ using the weights $g_0(z)\beta_j(z)$. The leading relay blocks are invertible.
+At each $D,P,b$, use $C_0$ to form the leading reduced stiffness $S_0$ and extension $T_0$.
+For each distinct positive leading root $\mu$ of the pencil with stiffness $S_0$ and active
+masses $M_0(v)$, there is a basis $V$ of the solutions
+$S_0\phi=\mu\ \mathrm{diag}(M_0)\phi$, orthonormal for the leading mass inner product
+and with column count equal to the root multiplicity.
+The roots $\tau$ of the first splitting matrix with $T_0,C_1,M_1,\mu,V$ and identity mass,
+counted with multiplicity, are independent of this basis choice.
+
+For each $D$, collect the triples $(s,\mu,\tau)$ with $s=H-b$ over the mergers, available
+bottoms, positive leading roots and their splitting roots. For every
+$0\lt\varepsilon\le\varepsilon_0$ their depth multiset is the depth multiset of the
+positive root pool for $D$. Order the triples by decreasing $s$, then increasing $\mu$,
+then increasing $\tau$. There is one family of coefficient sequences $\nu_{D,k,j}$ with
+$\nu_{D,k,0}=\mu\gt0$ and $\nu_{D,k,1}=\tau$ at the $k$-th triple for each $D$.
+For every truncation order $N$ there are $C_N\gt0$ and $0\lt\varepsilon_N\le\varepsilon_0$
+such that for every $D$, every triple index $k$ and every $0\lt\varepsilon\le\varepsilon_N$,
+
+$$
+e^{s/\varepsilon}\lambda^D_{k+\mathbf 1_{D=\emptyset}}(\varepsilon)
+ = \sum_{j=0}^N\nu_{D,k,j}\varepsilon^j + R_{D,k,N}(\varepsilon),
+$$
+
+with $|R_{D,k,N}(\varepsilon)|\le C_N\varepsilon^{N+1}$.
+
+<details><summary>Lean statement</summary>
+
+```lean
+theorem globalComparison {d : ℕ} (U : MorsePotential d) :
+  Nonempty (MinimumBallFamily U) ∧ ∀ A : MinimumBallFamily U,
+  let Noise := Ioc (0 : ℝ) 1
+  let Pins := Finset ↥(minima U)
+  let Saddle := {z : EuclideanSpace ℝ (Fin d) // IsSeparatingSaddle U z}
+  let n := (minima U).card
+  let value := fun (D : Pins) (ε : Noise) (k : ℕ+) =>
+    minmaxValue A D ε k
+  let zeroSlot := fun (D : Pins) => if D = ∅ then 1 else 0
+  ∃ (Pset : Finset (Merger U)) (complete : ∀ P, P ∈ Pset),
+    Nonempty (MergerLabelling U) ∧ Nonempty (SaddleBoxFamily A) ∧
+    ∀ B : SaddleBoxFamily A,
+
+    ∃ (κ : Noise → Saddle → ℝ),
+      ∃ (hκ : ∀ ε z, (∃ q, IsLocalSaddleConductance (B.boxes z) ε q (κ ε z)) ∧ 0 < κ ε z),
+      let C := fun (ε : Noise) (P : Merger U) =>
+        mergerLaplacian P (fun z => κ ε z.val / thermalScale d P.val.1 ε)
+      ∃ (hR : ∀ (ε : Noise) (D : Pins) (P : Merger U)
+          (b : ↥(availableBottoms D P)),
+          IsUnit ((C ε P).submatrix
+            (Subtype.val : ↥(relayChildren D P b) → ↥P.children) Subtype.val).det),
+        let roots := fun (ε : Noise) (D : Pins) (P : Merger U)
+            (b : ↥(availableBottoms D P)) =>
+          (Spectral.pencilPolynomial (reducedStiffness D P b (C ε P) (hR ε D P b))
+            (fun v => childMass A P v.val ε / thermalScale d b.val ε)).roots
+
+        let pool := fun (ps : Finset (Merger U)) (ε : Noise) (D : Pins) =>
+          ps.val.bind fun P => (availableBottoms D P).attach.val.bind fun b =>
+            ((roots ε D P b).filter (0 < ·)).map fun ν => (P.val.1 - b.val, ν)
+        let Λ := fun (ε : Noise) (D : Pins) =>
+          pooledSpectrum B D ε Pset complete (κ ε) (hκ ε) (hR ε D)
+        ∃ δ ε₀ Ccmp c : ℝ, 0 < δ ∧ 0 < ε₀ ∧ ε₀ ≤ 1 ∧ 0 < Ccmp ∧ 0 < c ∧
+          (∀ D : Pins, ∀ ε : Noise, (ε : ℝ) ≤ ε₀ →
+            (∀ k : ℕ+, value D ε k < δ ↔ (k : ℕ) ≤ n - D.card) ∧
+            (Λ ε D).length = n - D.card ∧
+            (∀ k : Fin (Λ ε D).length,
+              let L := (Λ ε D).get k
+              |value D ε ⟨k.val + 1, Nat.succ_pos _⟩ - L| ≤ Ccmp * Real.exp (-c / ε) * L ∧
+              (0 < L → 0 < value D ε ⟨k.val + 1, Nat.succ_pos _⟩)) ∧
+            (∀ x ∈ pool Pset ε D, ∀ y ∈ pool Pset ε D, y.1 < x.1 →
+              Real.exp (-x.1 / ε) * x.2 < Real.exp (-y.1 / ε) * y.2)) ∧
+          (2 ≤ n →
+            ∃ P : Merger U, ∀ m : ↥(minima U), ∃ v ∈ P.children, m.val ∈ v) ∧
+          (∀ ε : Noise, (ε : ℝ) ≤ ε₀ →
+            let μ := volume.withDensity fun x => ENNReal.ofReal (Real.exp (-U.U x / ε))
+            value ∅ ε 1 = 0 ∧ (∀ k : ℕ+, 1 < k → 0 < value ∅ ε k) ∧
+            (∃ f : Lp ℝ 2 μ,
+              Spectral.DirichletGradient U ε ∅ f 0 ∧ ∀ᵐ x ∂μ, f x = 1) ∧
+            (∀ (f : Lp ℝ 2 μ) (g : Lp (EuclideanSpace ℝ (Fin d)) 2 μ),
+              Spectral.DirichletGradient U ε ∅ f g →
+                (g = 0 ↔ ∃ a : ℝ, ∀ᵐ x ∂μ, f x = a)) ∧
+            (n = 1 → Pset = ∅ ∧ Λ ε ∅ = [0]) ∧
+            (∀ P : Merger U, 2 ≤ n →
+              (∀ m : ↥(minima U), ∃ v ∈ P.children, m.val ∈ v) →
+                let full := (Spectral.pencilPolynomial
+                  (mergerLaplacian P (fun z => κ ε z.val)) (fun v => childMass A P v ε)).roots
+                let fullList := full.sort
+                let grouped := 0 :: ((pool {P} ε ∅).map
+                  fun (s, ν) => Real.exp (-s / ε) * ν).sort
+                (∃ h : grouped.length = fullList.length, ∀ k : Fin grouped.length,
+                  |fullList.get ⟨k.val, h ▸ k.isLt⟩ - grouped.get k| ≤
+                    Ccmp * Real.exp (-c / ε) * grouped.get k) ∧
+                let other := (pool (Pset.erase P) ε ∅).map
+                  fun (s, ν) => Real.exp (-s / ε) * ν
+                let topList := (full + other).sort
+                topList.length = n ∧
+                ∀ k : Fin topList.length,
+                  |value ∅ ε ⟨k.val + 1, Nat.succ_pos _⟩ - topList.get k| ≤
+                    Ccmp * Real.exp (-c / ε) * topList.get k)) ∧
+          (∀ M : MergerLabelling U, ∀ s : ℝ, ∀ ε : Noise, (ε : ℝ) ≤ ε₀ →
+            ((pool Pset ε ∅).filter fun x => x.1 = s).card =
+              (Finset.univ.filter fun m : ↥(minima U) =>
+                depth M m = (s : WithTop ℝ)).card) ∧
+          ∃ (Q : ∀ m : ↥(minima U), (hessianMatrix U.U U.smooth m.val).PosDef)
+            (F : Saddle → CorrectorData d),
+            let geom := fun z : Saddle => saddleGeometry (separatingSaddlePoint z)
+            (∀ z, (F z).e = (geom z).1 ∧ (F z).lam = (geom z).2.1 ∧
+              (F z).S = (geom z).2.2 ∧ (F z).P = jet U.U U.smooth z.val) ∧
+            (∃ p : Saddle → ℕ → MvPolynomial (Fin d) ℝ, ∀ z, IsCorrectorSeq (F z) (p z)) ∧
+            ∀ (p : Saddle → ℕ → MvPolynomial (Fin d) ℝ)
+              (hp : ∀ z, IsCorrectorSeq (F z) (p z)),
+            let a := fun (m : ↥(minima U)) j =>
+              massCoeff (hessianMatrix U.U U.smooth m.val) (Q m) (jet U.U U.smooth m.val) j
+            let β := fun z j => capCoeff (F z) (p z) (hp z) j
+            let g₀ := fun z : Saddle => (2 * Real.pi) ^ ((d : ℝ) / 2) * (geom z).2.1 /
+              (2 * Real.pi * Real.sqrt |(hessianMatrix U.U U.smooth z.val).det|)
+            let Cj := fun (P : Merger U) j =>
+              mergerLaplacian P (fun z => g₀ z.val * β z.val j)
+            let Mj := fun (P : Merger U) (v : ↥P.children) j => childMassCoeff P v Q j
+            (∀ m, a m 0 = 1 ∧ a m 1 =
+              laplaceTerm U.U U.smooth m.val (hessianMatrix U.U U.smooth m.val)⁻¹) ∧
+            (∀ z, β z 0 = 1 ∧
+              let Basis := OrthonormalBasis (Fin d) ℝ (EuclideanSpace ℝ (Fin d))
+              let isEigenbasis := fun (w : Basis) (γ : Fin d → ℝ) =>
+                ∀ i, 0 < γ i ∧ (geom z).2.2 *ᵥ WithLp.ofLp (w i) = γ i • WithLp.ofLp (w i)
+              (∃ w γ, isEigenbasis w γ) ∧
+              ∀ w γ, isEigenbasis w γ →
+                let lam := (geom z).2.1
+                let Fij := fun i j =>
+                  (1 / 2) * iteratedFDeriv ℝ 3 U.U z.val ![(geom z).1, w i, w j]
+                let f₀ := ∑ i, Fij i i / γ i
+                let Rz := f₀ ^ 2 / lam +
+                  (∑ i, 2 * Fij i i ^ 2 / (γ i ^ 2 * (lam + 2 * γ i))) +
+                  ∑ i, ∑ j, if i < j then
+                    4 * Fij i j ^ 2 / (γ i * γ j * (lam + γ i + γ j)) else 0
+                β z 1 = laplaceTerm U.U U.smooth z.val (geom z).2.2⁻¹ - Rz) ∧
+            (∀ N : ℕ, ∃ Cn εn : ℝ, 0 < Cn ∧ 0 < εn ∧ εn ≤ 1 ∧
+              ∀ ε : Noise, (ε : ℝ) ≤ εn →
+                let rem := Cn * (ε : ℝ) ^ (N + 1)
+                (∀ z : Saddle, |κ ε z / thermalScale d (U.U z.val) ε -
+                  g₀ z * (∑ j ∈ Finset.range (N + 1), β z j * (ε : ℝ) ^ j)| ≤ rem) ∧
+                (∀ m : ↥(minima U),
+                  let mass := ∫ x in Metric.closedBall m.val (A.radius m),
+                    Real.exp (-U.U x / ε)
+                  |mass / thermalScale d (U.U m.val) ε -
+                    ((2 * Real.pi) ^ ((d : ℝ) / 2) /
+                      Real.sqrt (hessianMatrix U.U U.smooth m.val).det) *
+                      (∑ j ∈ Finset.range (N + 1), a m j * (ε : ℝ) ^ j)| ≤ rem) ∧
+                (∀ (P : Merger U) (v : ↥P.children),
+                  |childMass A P v ε / thermalScale d (childBottom P v) ε -
+                    ∑ j ∈ Finset.range (N + 1), Mj P v j * (ε : ℝ) ^ j| ≤ rem)) ∧
+            ∃ (hR₀ : ∀ (D : Pins) (P : Merger U) (b : ↥(availableBottoms D P)),
+                IsUnit ((Cj P 0).submatrix
+                  (Subtype.val : ↥(relayChildren D P b) → ↥P.children) Subtype.val).det),
+              let S₀ := fun (D : Pins) (P : Merger U) (b : ↥(availableBottoms D P)) =>
+                reducedStiffness D P b (Cj P 0) (hR₀ D P b)
+              let mass := fun (D : Pins) (P : Merger U) (b : ↥(availableBottoms D P))
+                  j (v : ↥(activeChildren D P b)) => Mj P v.val j
+              let lead := fun (D : Pins) (P : Merger U) (b : ↥(availableBottoms D P)) =>
+                ((Spectral.pencilPolynomial (S₀ D P b) (mass D P b 0)).roots).filter (0 < ·)
+              let Cols := fun (D : Pins) (P : Merger U) (b : ↥(availableBottoms D P))
+                  (μ : ↥(lead D P b).toFinset) => Fin ((lead D P b).count μ.val)
+              let isBasis := fun (D : Pins) (P : Merger U) (b : ↥(availableBottoms D P))
+                  (μ : ↥(lead D P b).toFinset)
+                  (W : Matrix ↥(activeChildren D P b) (Cols D P b μ) ℝ) =>
+                let M₀ := Matrix.diagonal (mass D P b 0)
+                let eig := fun φ => S₀ D P b *ᵥ φ = μ.val • (M₀ *ᵥ φ)
+                Wᵀ * M₀ * W = 1 ∧
+                (∀ j, eig (fun v => W v j)) ∧
+                ∀ φ, eig φ → φ ∈ Submodule.span ℝ (Set.range fun j v => W v j)
+              let splitRoots := fun (D : Pins) (P : Merger U)
+                  (b : ↥(availableBottoms D P)) (μ : ↥(lead D P b).toFinset)
+                  (W : Matrix ↥(activeChildren D P b) (Cols D P b μ) ℝ) =>
+                let T₀ := harmonicExtension D P b (Cj P 0) (hR₀ D P b)
+                let B₁ := firstSplitting T₀ (Cj P 1) (mass D P b 1) μ.val W
+                (Spectral.pencilPolynomial B₁ (fun _ => 1)).roots
+              ∃ (V : ∀ (D : Pins) (P : Merger U) (b : ↥(availableBottoms D P))
+                  (μ : ↥(lead D P b).toFinset),
+                  Matrix ↥(activeChildren D P b) (Cols D P b μ) ℝ),
+                (∀ D P b μ, isBasis D P b μ (V D P b μ)) ∧
+                (∀ D P b μ W, isBasis D P b μ W →
+                  splitRoots D P b μ W = splitRoots D P b μ (V D P b μ)) ∧
+                let triples := fun (D : Pins) => Pset.val.bind fun P =>
+                  (availableBottoms D P).attach.val.bind fun b =>
+                    ((lead D P b).toFinset.attach.val.bind fun μ =>
+                      (splitRoots D P b μ (V D P b μ)).map fun τ => (P.val.1 - b.val, μ.val, τ))
+                let ordered := fun (D : Pins) =>
+                  (((triples D).map fun (s, μ, τ) => toLex (-s, toLex (μ, τ))).sort).map
+                    fun t => (-(ofLex t).1, (ofLex (ofLex t).2).1, (ofLex (ofLex t).2).2)
+                (∀ D : Pins, ∀ ε : Noise, (ε : ℝ) ≤ ε₀ →
+                  (pool Pset ε D).map Prod.fst = (triples D).map Prod.fst) ∧
+                ∃ ν : (D : Pins) → Fin (ordered D).length → ℕ → ℝ,
+                  (∀ D k, let t := (ordered D).get k
+                    0 < ν D k 0 ∧ ν D k 0 = t.2.1 ∧ ν D k 1 = t.2.2) ∧
+                  ∀ N : ℕ, ∃ Cn εn : ℝ, 0 < Cn ∧ 0 < εn ∧ εn ≤ ε₀ ∧
+                    ∀ (D : Pins) (k : Fin (ordered D).length) (ε : Noise), (ε : ℝ) ≤ εn →
+                      let s := ((ordered D).get k).1
+                      let i := k.val + zeroSlot D
+                      |Real.exp (s / ε) * value D ε ⟨i + 1, Nat.succ_pos _⟩ -
+                        ∑ j ∈ Finset.range (N + 1), ν D k j * (ε : ℝ) ^ j| ≤
+                          Cn * (ε : ℝ) ^ (N + 1)
+```
+
+</details>
+
+#### absorptionAndTies
+
+**Absorption at a given depth and the effect of tied minima.**
+`EyringKramer.Multiwell.Hierarchy.absorptionAndTies`,
+[EyringKramer/Frozen/Thm/Multiwell/Hierarchy/AbsorptionAndTies.lean][hierarchy-absorption-thm]
+
+Fix a potential, a minimum-ball family and a merger labelling. Saddle-box families exist.
+For every such family there are a complete merger set and positive minimizing conductances
+for every separating saddle and every noise value. All relay blocks are invertible for
+every noise value, pin set, merger and available bottom. One set of constants
+$C,c,\varepsilon_0\gt0$ with $\varepsilon_0\le1$ serves for the pooled comparison, the
+corrected-pin comparison and the embedding estimates below.
+
+At any real depth $s$ attained by a labelled minimum, let $D$ be `deeperMinima M s` and
+$D'$ be `tieCorrectedMinima M s`, where `M` is the labelling. Set $\ell=|D|$ and
+$r=|D\setminus D'|$, and let $q$ count the minima of depth $s$. For each noise value, the
+depth block is the sorted list of positive pencil roots for $D$ pooled over pairs $(P,b)$
+with $H-b=s$.
+
+The following condition is equivalent to the absence of a merger tie at $s$.
+There exist $C_s,c_s\gt0$ and $0\lt\varepsilon_s\le1$ such that for every
+$1\le j\le q$ and $0\lt\varepsilon\le\varepsilon_s$,
+
+$$
+|\lambda_j^D-\lambda_{\ell+j}^{\emptyset}|
+   \le C_s e^{-c_s/\varepsilon}\lambda_{\ell+j}^{\emptyset}.
+$$
+
+For each $0\lt\varepsilon\le\varepsilon_0$ the depth block has length $q$. For every
+$1\le j\le q$, if $y_j$ is its $j$-th root times $e^{-s/\varepsilon}$, then
+$|\lambda_j^D-y_j|\le Ce^{-c/\varepsilon}y_j$.
+
+For every merger tied at $s$, the potential $b=U(m_\ast)$ of the inherited minimum is an
+available bottom for both $D$ and the singleton pin set $\lbrace m_\ast\rbrace$. Here
+$H-b=s$. Both pin sets give the same active and relay children and the same real root
+multiset for every noise value. For each $0\lt\varepsilon\le\varepsilon_0$ there is an
+order-preserving embedding of the sorted positive singleton-pin roots into the depth
+block. It matches equal roots, with the preceding comparison estimate at each
+embedded index.
+
+With the corrected pin set, for every $1\le j\le q$ and $0\lt\varepsilon\le\varepsilon_0$,
+
+$$
+|\lambda_{r+j}^{D'}-\lambda_{\ell+j}^{\emptyset}|
+   \le Ce^{-c/\varepsilon}\lambda_{\ell+j}^{\emptyset}.
+$$
+
+Finally, at any merger and any bottom $b$ available with no pins, pin all minima of
+potential strictly below $b$. The bottom remains available. The active and relay children
+and the real root multiset at that merger and bottom coincide for the two pin sets at every
+noise value. For each $0\lt\varepsilon\le\varepsilon_0$, the sorted positive roots admit
+order-preserving embeddings into the first $n$ unpinned and the first $n-|D|$ pinned indices,
+where $D$ now denotes these lower-potential minima. Each corresponding min–max value differs
+from the matched root times $e^{-(H-b)/\varepsilon}$ by relative error at most
+$Ce^{-c/\varepsilon}$, measured against the scaled root.
+
+<details><summary>Lean statement</summary>
+
+```lean
+theorem absorptionAndTies {d : ℕ} (U : MorsePotential d)
+    (A : MinimumBallFamily U) (M : MergerLabelling U) :
+  Nonempty (SaddleBoxFamily A) ∧ ∀ B : SaddleBoxFamily A,
+  let Noise := Ioc (0 : ℝ) 1
+  let Pins := Finset ↥(minima U)
+  let Saddle := {z : EuclideanSpace ℝ (Fin d) // IsSeparatingSaddle U z}
+  let n := (minima U).card
+  let value := fun (D : Pins) (ε : Noise) (k : ℕ+) =>
+    minmaxValue A D ε k
+
+    ∃ Pset : Finset (Merger U), (∀ P, P ∈ Pset) ∧
+    ∃ (κ : Noise → Saddle → ℝ),
+      (∀ ε z, (∃ q, IsLocalSaddleConductance (B.boxes z) ε q (κ ε z)) ∧ 0 < κ ε z) ∧
+      let C := fun (ε : Noise) (P : Merger U) =>
+        mergerLaplacian P (fun z => κ ε z.val / thermalScale d P.val.1 ε)
+      ∃ (hR : ∀ (ε : Noise) (D : Pins) (P : Merger U)
+          (b : ↥(availableBottoms D P)),
+          IsUnit ((C ε P).submatrix
+            (Subtype.val : ↥(relayChildren D P b) → ↥P.children) Subtype.val).det),
+        let roots := fun (ε : Noise) (D : Pins) (P : Merger U)
+            (b : ↥(availableBottoms D P)) =>
+          (Spectral.pencilPolynomial (reducedStiffness D P b (C ε P) (hR ε D P b))
+            (fun v => childMass A P v.val ε / thermalScale d b.val ε)).roots
+
+        ∃ ε₀ Ccmp c : ℝ, 0 < ε₀ ∧ ε₀ ≤ 1 ∧ 0 < Ccmp ∧ 0 < c ∧
+        (∀ s : ℝ, (∃ m, depth M m = (s : WithTop ℝ)) →
+          let D := deeperMinima M s
+          let D' := tieCorrectedMinima M s
+          let l := D.card
+          let q := (Finset.univ.filter fun m : ↥(minima U) =>
+            depth M m = (s : WithTop ℝ)).card
+          let r := (D \ D').card
+          let block := fun ε : Noise => (Pset.val.bind fun P =>
+            ((availableBottoms D P).attach.filter (fun b => P.val.1 - b.val = s)).val.bind
+              fun b => (roots ε D P b).filter (0 < ·)).sort
+          ((∃ ε₀ Ccmp c : ℝ, 0 < ε₀ ∧ ε₀ ≤ 1 ∧ 0 < Ccmp ∧ 0 < c ∧
+            ∀ (j : Fin q) (ε : Noise), (ε : ℝ) ≤ ε₀ →
+              let full := value ∅ ε ⟨l + j.val + 1, Nat.succ_pos _⟩
+              |value D ε ⟨j.val + 1, Nat.succ_pos _⟩ - full| ≤
+                Ccmp * Real.exp (-c / ε) * full) ↔ ¬ ∃ P, MergerTie M s P) ∧
+          (∀ ε : Noise, (ε : ℝ) ≤ ε₀ →
+            ∃ h : (block ε).length = q, ∀ j : Fin q,
+              let y := Real.exp (-s / ε) * (block ε).get ⟨j.val, h.symm ▸ j.isLt⟩
+              |value D ε ⟨j.val + 1, Nat.succ_pos _⟩ - y| ≤
+                Ccmp * Real.exp (-c / ε) * y) ∧
+          (∀ P, MergerTie M s P →
+            ∃ (b : ↥(availableBottoms D P))
+              (bpin : ↥(availableBottoms ({M.val.inherited P} : Pins) P)),
+              b.val = U.U (M.val.inherited P).val ∧ bpin.val = b.val ∧
+              activeChildren D P b = activeChildren {M.val.inherited P} P bpin ∧
+              relayChildren D P b = relayChildren {M.val.inherited P} P bpin ∧
+              P.val.1 - b.val = s ∧
+              (∀ ε : Noise, roots ε D P b = roots ε {M.val.inherited P} P bpin) ∧
+              ∀ ε : Noise, (ε : ℝ) ≤ ε₀ →
+                let L := ((roots ε {M.val.inherited P} P bpin).filter (0 < ·)).sort
+                ∃ (h : (block ε).length = q) (i : Fin L.length ↪o Fin q),
+                  ∀ k : Fin L.length,
+                    let x := L.get k
+                    let y := Real.exp (-s / ε) * x
+                    x = (block ε).get ⟨(i k).val, h.symm ▸ (i k).isLt⟩ ∧
+                    |value D ε ⟨(i k).val + 1, Nat.succ_pos _⟩ - y| ≤
+                      Ccmp * Real.exp (-c / ε) * y) ∧
+          ∀ (j : Fin q) (ε : Noise), (ε : ℝ) ≤ ε₀ →
+            let full := value ∅ ε ⟨l + j.val + 1, Nat.succ_pos _⟩
+            |value D' ε ⟨r + j.val + 1, Nat.succ_pos _⟩ - full| ≤
+              Ccmp * Real.exp (-c / ε) * full) ∧
+        ∀ (P : Merger U) (b : ↥(availableBottoms ∅ P)),
+          let D := (Finset.univ : Pins).filter fun m => U.U m.val < b.val
+          ∃ bD : ↥(availableBottoms D P), bD.val = b.val ∧
+            activeChildren D P bD = activeChildren ∅ P b ∧
+            relayChildren D P bD = relayChildren ∅ P b ∧
+            (∀ ε : Noise, roots ε D P bD = roots ε ∅ P b) ∧
+            ∀ ε : Noise, (ε : ℝ) ≤ ε₀ →
+                let L := ((roots ε ∅ P b).filter (0 < ·)).sort
+                ∃ (i : Fin L.length ↪o Fin n) (j : Fin L.length ↪o Fin (n - D.card)),
+                  ∀ k : Fin L.length,
+                    let x := L.get k
+                    let y := Real.exp (-(P.val.1 - b.val) / ε) * x
+                    |value ∅ ε ⟨(i k).val + 1, Nat.succ_pos _⟩ - y| ≤
+                      Ccmp * Real.exp (-c / ε) * y ∧
+                    |value D ε ⟨(j k).val + 1, Nat.succ_pos _⟩ - y| ≤
+                      Ccmp * Real.exp (-c / ε) * y
+```
+
+</details>
+
+### Supporting hierarchy results
+
+- [`saddleSideIncidence`][hierarchy-incidence-thm] identifies both local descending sides at
+  an index-one saddle and the sublevel components whose closures contain that saddle.
+- [`mergerTree`][hierarchy-tree-thm] identifies closure adjacencies, assigns separating
+  saddles to mergers, and gives the containment tree of mergers and minima.
+- [`mergerLabellingDescending`][hierarchy-descending-thm] gives a unique labelling for each
+  choice of a global lowest initial minimum and prescribed lowest-minimum picks, using
+  those picks in children that lack the inherited minimum. It relates the descendant depths
+  to the merger height and the child bottom.
+- [`minimumBallRealization`][hierarchy-minimum-thm] realizes the minimum balls below a regular
+  level with the same radii, leading masses given by the Hessian determinants, and equal
+  Dirichlet min–max values for every pin set, noise and index.
+- [`localSaddleConductance_existsUnique`][hierarchy-exists-thm] gives a positive attained
+  conductance, uniqueness of its minimizer modulo a.e. equality, and the weak equation.
+- [`saddleBoxRealization`][hierarchy-realization-thm] realizes the boxes at any separating
+  saddle height using a potential with the same critical points and critical Hessians.
+  It preserves the local energy and the attainable conductances.
+
+[hierarchy-global-thm]: EyringKramer/Frozen/Thm/Multiwell/Hierarchy/GlobalComparison.lean
+[hierarchy-absorption-thm]: EyringKramer/Frozen/Thm/Multiwell/Hierarchy/AbsorptionAndTies.lean
+[hierarchy-incidence-thm]: EyringKramer/Frozen/Thm/Multiwell/Hierarchy/SaddleSideIncidence.lean
+[hierarchy-tree-thm]: EyringKramer/Frozen/Thm/Multiwell/Hierarchy/MergerTree.lean
+[hierarchy-descending-thm]:
+  EyringKramer/Frozen/Thm/Multiwell/Hierarchy/MergerLabellingDescending.lean
+[hierarchy-minimum-thm]: EyringKramer/Frozen/Thm/Multiwell/Hierarchy/MinimumBallRealization.lean
+[hierarchy-exists-thm]:
+  EyringKramer/Frozen/Thm/Multiwell/Hierarchy/LocalSaddleConductanceExistsUnique.lean
+[hierarchy-realization-thm]: EyringKramer/Frozen/Thm/Multiwell/Hierarchy/SaddleBoxRealization.lean
+
 ## Verification
 
 ### What is checked
 
-- **Statements.** Each frozen definition and main theorem has its own file under
-  [`EyringKramer/Frozen/`](EyringKramer/Frozen), with 89 definitions in `Defs/` and 37 theorems
-  in `Thm/`. There are 32 definitions and 10 theorems directly in the `Multiwell/` subdirectories,
-  and 16 definitions and 4 theorems in their nested `Spectral/` subdirectories. Each file has
-  exactly one declaration. [`formalization/manifest.json`](formalization/manifest.json)
+- **Statements.** Each frozen definition and theorem has its own file under
+  [`EyringKramer/Frozen/`](EyringKramer/Frozen), with 123 definitions in `Defs/` and 45 theorems
+  in `Thm/`. The directories contain 41 definitions and 23 theorems at the top level, 32
+  definitions and 10 theorems directly in `Multiwell/`, 16 definitions and 4 theorems in
+  `Multiwell/Spectral/`, and 34 definitions and 8 theorems in `Multiwell/Hierarchy/`.
+  Each file has exactly one declaration. The [manifest](formalization/manifest.json)
   records SHA-256 hashes of each definition file and, for each theorem file, of all bytes before
   and after the proof body, together with the files of the definitions it uses. Each proof body
   delegates with `by exact` to a theorem in `EyringKramer.Provider`,
-  `EyringKramer.Provider.Multiwell` or `EyringKramer.Provider.Multiwell.Spectral`. The frozen
-  statements and their definitions specify the results proved by the library.
-- **Proofs.** All 37 theorems are proved without `sorry`, and each depends only on the axioms
+  `EyringKramer.Provider.Multiwell`, or its `HeightSaddle`, `Spectral` and `Hierarchy`
+  subnamespaces. The frozen statements and their definitions specify the results proved
+  by the library.
+- **Proofs.** All 45 theorems are proved without `sorry`, and each depends only on the axioms
   `propext`, `Classical.choice` and `Quot.sound`.
 - **Kernel.** The guard suite recompiles the project and replays every module's environment in
   the Lean kernel.
@@ -2137,7 +2782,7 @@ proofs.
 
 ### Axioms
 
-For each main theorem, a file such as
+For each theorem in the manifest, a file such as
 
 ```lean
 import EyringKramer.Frozen.Thm.CapacityExpansion
@@ -2151,16 +2796,27 @@ run with `lake env lean Axioms.lean` prints
 'EyringKramer.capacity_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-To check all 37 theorems, one Lean process per theorem (this is what CI runs):
+To check all 45 theorems, one Lean process per theorem (this is what CI runs):
 
 ```sh
 bash scripts/check_axioms.sh
 ```
 
-It prints the axioms of each theorem and ends with `AXIOMS OK` only if every theorem depends on
-exactly these three axioms. (Importing all 37 theorem modules into a single Lean process maps
-every `.olean` of the dependency closure into memory and can exceed the default Linux limit
-`vm.max_map_count`; one process per theorem avoids this.)
+The Python 3 checker shares manifest validation with the frozen-statement checker. It validates
+every entry and requires the theorem entries to cover exactly the Lean files under
+`EyringKramer/Frozen/Thm/` before starting any probes. It runs `lake env lean` with standard
+input redirected to `/dev/null` and a 120-second timeout per probe. It checks the combined
+standard output and standard error for valid UTF-8 and rejects control and nonprinting characters
+other than newlines and tabs.
+Each probe must exit successfully and produce exactly one Lean report for the exact theorem name.
+The dependency list must be nonempty and contain distinct names from `propext`, `Classical.choice`
+and `Quot.sound`. Strict subsets are allowed. A theorem with zero axioms must use Lean's
+`does not depend on any axioms` form. The checker prints each validated axiom list and escapes
+the output of failed probes in its diagnostics. It exits successfully and prints `AXIOMS OK`
+as its final line only after every theorem passes.
+Importing all 45 theorem modules into a single Lean process maps every `.olean` of the dependency
+closure into memory and can exceed the default Linux limit `vm.max_map_count`. One process per
+theorem avoids this.
 
 ### Frozen statements
 
@@ -2168,9 +2824,11 @@ every `.olean` of the dependency closure into memory and can exceed the default 
 python3 scripts/check_frozen_anchors.py --root . --manifest formalization/manifest.json
 ```
 
-prints `FROZEN-ANCHOR GUARD OK` when every file in `EyringKramer/Frozen/` matches its recorded
-hashes and contains exactly one declaration with the recorded name. Each theorem body delegates
-to its recorded provider theorem.
+The checkers reject invalid UTF-8, duplicate JSON keys at any depth, non-JSON constants such as
+`NaN` and `Infinity`, and manifests whose top-level value is anything other than an object.
+The frozen-statement checker prints `FROZEN-ANCHOR GUARD OK` when the frozen statements match
+their recorded hashes and each file contains exactly one declaration with the recorded name.
+Each theorem body delegates to its recorded provider theorem.
 
 ### Guard suite and kernel replay
 
@@ -2186,7 +2844,9 @@ with status zero and prints `GUARDS OK` only if all of the following pass
 2. module-header, visibility and line-length checks on every Lean file;
 3. a source lint rejecting `sorry`, `admit`, `axiom`/`constant` declarations, `sorryAx`,
    `native_decide`, custom elaborators, macros and syntax extensions, `run_*` commands and
-   `debug.*` options;
+   `debug.*` options. It also checks for `unsafe` and `partial`, with a single
+   exception for the standalone replay driver `scripts/guards/KernelReplay.lean`,
+   which uses `unsafe` to release imported environment data after replay;
 4. an import-isolation check of every module's project import closure;
 5. a fresh project-only compile of every module, invoking the pinned `lean` executable directly
    into a temporary directory (no Lake, no reused project artifacts), followed by a kernel
@@ -2199,11 +2859,15 @@ with status zero and prints `GUARDS OK` only if all of the following pass
 Mathlib and Tau Ceti are the trust boundary: their compiled artifacts are used as built by Lake
 and are not replayed by this suite.
 
+These scripts check that an unmodified checkout builds and satisfies the properties listed above.
+The checks rely on the manifest, frozen files, file layout, and scripts as shipped.
+Examine the repository history and its commits to assess deliberate changes to any of them.
+
 ## Repository layout
 
-- [`EyringKramer/Frozen/`][frozen] — 89 definitions and 37 main theorem statements, one per file
-- [`EyringKramer/Provider/`](EyringKramer/Provider) — One module per main theorem, proving it from
-  the rest of the library
+- [`EyringKramer/Frozen/`][frozen] — 123 definitions and 45 theorem statements, one per file
+- [`EyringKramer/Provider/`](EyringKramer/Provider) — One module per listed theorem, proving it
+  from the rest of the library
 - [`EyringKramer/Foundations/`](EyringKramer/Foundations) — Gibbs measure, generator, weak
   gradients, weighted Sobolev spaces, saddle coordinates
 - [`EyringKramer/Setting/`](EyringKramer/Setting) — Consequences of the assumptions: saddle spectrum
@@ -2234,6 +2898,7 @@ and are not replayed by this suite.
   the grounded network and time coefficients (`Network/`), the comparison with the network formula
   (`Comparison/`), shared foundations (`Foundations/`)
 - [`EyringKramer/Multiwell/Spectral/`][spectral-code] — Slow min–max and network pencil estimates
+- [`EyringKramer/Multiwell/Hierarchy/`][hierarchy-code] — Merger trees, pencils and absorption
 - [`EyringKramer/Lib/`](EyringKramer/Lib) — General-purpose lemmas (calculus, Gaussians, geometry,
   linear algebra, measure theory, ODE, Sobolev, topology)
 - [`formalization/`](formalization) — `manifest.json` (statement hashes) and `environment.json`
@@ -2243,6 +2908,7 @@ and are not replayed by this suite.
 
 [frozen]: EyringKramer/Frozen
 [spectral-code]: EyringKramer/Multiwell/Spectral
+[hierarchy-code]: EyringKramer/Multiwell/Hierarchy
 
 ## Dependencies and attribution
 
