@@ -1,0 +1,16 @@
+{
+  "challenge_module": "RegistryEntries.Challenge.TiedSaddleNetwork",
+  "solution_module": "RegistryEntries.Solution.TiedSaddleNetwork",
+  "theorem_names": [
+    "EyringKramer.Multiwell.meanTime_network",
+    "EyringKramer.Multiwell.networkMeanTime_expansion",
+    "EyringKramer.Multiwell.saddleConductance_expansion",
+    "EyringKramer.Multiwell.clusterMass_expansion"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "definition_names": []
+}

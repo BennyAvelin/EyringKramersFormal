@@ -39,9 +39,7 @@ def kronExtension {d : ℕ} {U : MorsePotential d} {L : CommonHeight U}
     (fun v : ↥(relayVertices G A D h) => v.val)
     (fun v : ↥(slowVertices G A D h) => v.val)
   fun v => if hv : v ∈ slowVertices G A D h then φ ⟨v, hv⟩
-    else -(rr⁻¹ *ᵥ (rh *ᵥ φ)) ⟨v, by
-      simp only [relayVertices, Finset.mem_sdiff, Finset.mem_univ, true_and]
-      exact hv⟩
+    else -(rr⁻¹ *ᵥ (rh *ᵥ φ)) ⟨v, Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, hv⟩⟩
 
 end EyringKramer.Multiwell.Spectral
 

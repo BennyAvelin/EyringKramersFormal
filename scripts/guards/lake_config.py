@@ -7,6 +7,27 @@ arrays. Unsupported library/config table syntax fails closed; it is never ignore
 import json
 import re
 
+REGISTRY_LIBRARIES = {
+    'EyringKramer': {'name': 'EyringKramer', 'globs': ['EyringKramer', 'EyringKramer.+']},
+    'RegistryChallenges': {
+        'name': 'RegistryChallenges',
+        'roots': ['RegistryEntries.Challenge'],
+        'globs': ['RegistryEntries.Challenge.+'],
+    },
+    'RegistrySolutions': {
+        'name': 'RegistrySolutions',
+        'roots': ['RegistryEntries.Solution'],
+        'globs': ['RegistryEntries.Solution.+'],
+    },
+}
+
+
+def check_registry_libraries(text):
+    libraries = loads(text).get('lean_lib', [])
+    by_name = {library.get('name'): library for library in libraries}
+    if len(libraries) != len(by_name) or by_name != REGISTRY_LIBRARIES:
+        raise ValueError('lakefile.toml: expected the reviewed registry lean_lib tables')
+
 
 def loads(text):
     try:

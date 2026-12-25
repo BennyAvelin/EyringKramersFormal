@@ -1,0 +1,72 @@
+name: Palomar Comparator (Lean kernel)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  comparator:
+    name: ${{ matrix.entry }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        entry: [two-well, tied-saddle-network, slow-spectrum, global-comparison, absorption-and-ties]
+    env:
+      LEAN_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Free runner disk space
+        run: |
+          set -Eeuo pipefail
+          # Only remove preinstalled, unused SDKs on disposable hosted runners.
+          if [[ "${RUNNER_ENVIRONMENT:-}" == github-hosted ]]; then
+            sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+              /usr/share/swift /opt/hostedtoolcache
+            sudo docker image prune --all --force > /dev/null || true
+          fi
+          df -h .
+          available_kib="$(df -Pk . | awk 'NR==2 {print $4}')"
+          if (( available_kib < 24 * 1024 * 1024 )); then
+            echo 'Comparator needs at least 24 GiB free before toolchain and dependency setup.' >&2
+            exit 1
+          fi
+
+      - name: Raise the memory-map limit for Lean processes
+        run: |
+          set -Eeuo pipefail
+          # Each Lean process maps every imported .olean; large import closures can exceed
+          # the default vm.max_map_count (65530) on some images.
+          echo "vm.max_map_count before: $(sysctl -n vm.max_map_count)"
+          if [ "$(sysctl -n vm.max_map_count)" -lt 1048576 ]; then
+            sudo sysctl -w vm.max_map_count=1048576
+          fi
+
+      - name: Install elan
+        run: |
+          set -Eeuo pipefail
+          # elan v4.2.4
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/227caca133724d5516bee25c2aeb3e609478f2d8/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Install bubblewrap and enable the sandbox
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Fetch the Mathlib cache
+        run: lake exe cache get
+
+      - name: Compare statements, audit axioms and replay with Lean
+        env:
+          ENTRY: ${{ matrix.entry }}
+        run: lake comparator --config "palomar/$ENTRY/comparator.json"

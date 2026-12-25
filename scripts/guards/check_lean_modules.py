@@ -13,9 +13,10 @@ a git checkout, every file outside `.git` and `.lake`) must:
 - have at most 10,000 physical lines;
 - not be a symbolic link.
 
-Every `comparator.json` must name existing Challenge and Solution modules that
-declare each of its `theorem_names`. Its `permitted_axioms` may only name the
-standard three, and `enable_nanoda` must be true. The Challenge file has at
+Every `comparator.json` must name existing Challenge and Solution modules.
+Each `theorem_names` target must be declared in the Challenge and provided by
+the Solution, which may be an import-only public reexport of project modules.
+Its `permitted_axioms` may only name the standard three. The Challenge file has at
 most 1,000 lines and 100 KiB; above 300 lines or 32 KiB is reported for review.
 
 The helpers `has_module_header`, `code_mask`, `IMPORT`, `is_import_only` and
@@ -51,6 +52,8 @@ SCAFFOLD_LINE = re.compile(
     r"open[ \t].*|set_option[ \t].*)?[ \t]*")
 IDENT = r"(?:[A-Za-z_][A-Za-z0-9_'!?]*|«[^»\n]+»)"
 NAME = rf"{IDENT}(?:\.{IDENT})*"
+PUBLIC_IMPORT = re.compile(
+    r"(?m)^[ \t]*public[ \t]+import[ \t]+([A-Za-z_][\w']*(?:\.[A-Za-z_][\w']*)*)[ \t]*$")
 NAMESPACE = re.compile(rf"^[ \t]*namespace[ \t]+({NAME})")
 SECTION = re.compile(
     rf"^[ \t]*(?:@\[[^\]\n]*\][ \t]*)*((?:(?:public|private|noncomputable)[ \t]+)*)section(?:[ \t]+{NAME})?[ \t]*$")
@@ -228,6 +231,29 @@ def check_file(root: Path, path: Path, max_lines: int, errors: list[str]) -> Non
         errors.append(f"{rel}: {lines} lines exceeds {max_lines}")
 
 
+def public_theorems(text: str) -> set[str]:
+    return {name for kind, name, exported in declarations(text)
+            if exported and kind in {"theorem", "lemma"}}
+
+
+def reexported_theorems(root: Path, text: str, targets: set[str]) -> set[str]:
+    """Find public theorem exports in the Solution's project import closure."""
+    seen = set()
+    found = set()
+    pending = PUBLIC_IMPORT.findall(code_mask(text))
+    while pending and not targets <= found:
+        module = pending.pop()
+        if module in seen:
+            continue
+        seen.add(module)
+        path = root / (module.replace(".", "/") + ".lean")
+        if path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(root):
+            dependency = path.read_text(encoding="utf-8")
+            found.update(public_theorems(dependency))
+            pending.extend(PUBLIC_IMPORT.findall(code_mask(dependency)))
+    return found
+
+
 def check_comparator(root: Path, config: Path, errors: list[str], warnings: list[str]) -> None:
     rel = config.relative_to(root).as_posix()
     try:
@@ -245,8 +271,6 @@ def check_comparator(root: Path, config: Path, errors: list[str], warnings: list
     axioms = data.get("permitted_axioms")
     if not isinstance(axioms, list) or not set(axioms) <= STANDARD_AXIOMS:
         errors.append(f"{rel}: permitted_axioms must name only {sorted(STANDARD_AXIOMS)}")
-    if data.get("enable_nanoda") is not True:
-        errors.append(f"{rel}: enable_nanoda must be true")
     for key in ("challenge_module", "solution_module"):
         module = data.get(key)
         if not isinstance(module, str) or not module:
@@ -261,11 +285,16 @@ def check_comparator(root: Path, config: Path, errors: list[str], warnings: list
         except (OSError, UnicodeDecodeError) as exc:
             errors.append(f"{rel}: {key} {module} unreadable: {exc}")
             continue
-        declared = {name for kind, name, exported in declarations(text)
-                    if exported and kind in {"theorem", "lemma"}}
+        reexports = key == "solution_module" and is_import_only(text)
+        declared = (reexported_theorems(root, text, set(names)) if reexports
+                    else public_theorems(text))
+        if key == "solution_module" and (not reexports or "enable_nanoda" in data):
+            if data.get("enable_nanoda") is not True:
+                errors.append(f"{rel}: enable_nanoda must be true")
         for name in names:
             if name not in declared:
-                errors.append(f"{rel}: {key} {module} does not declare public theorem {name}")
+                verb = "reexport" if reexports else "declare"
+                errors.append(f"{rel}: {key} {module} does not {verb} public theorem {name}")
         if key == "challenge_module":
             lines, size = len(text.splitlines()), len(text.encode("utf-8"))
             if lines > CHALLENGE_MAX_LINES or size > CHALLENGE_MAX_BYTES:

@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+
+project:
+  name: EyringKramersFormal
+  description: >-
+    A Lean formalization of sharp small-noise asymptotics for reversible diffusions with
+    smooth confining potentials. It proves all-orders capacity and mean hitting time
+    expansions for two wells, with explicit coefficients and examples of sharpness and
+    divergence. For multiple wells it proves a tied-saddle network formula for mean hitting
+    times, compares the slow Dirichlet spectrum with a finite network pencil, and describes
+    the hierarchy of separating saddle heights and the effect of pinning deeper minima.
+  authors: [Benny Avelin]
+  responsible_maintainers: [Benny Avelin]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.PR, math.AP, math.SP]
+  msc2020: [60J60, 35P15]
+
+sources:
+  - title: Capacity, hitting-time and slow-spectrum results in EyringKramersFormal
+    type: original-proof
+    relationship: other
+    note: The results formalized in this repository are first presented here.
+
+status:
+  scope: >-
+    The mean hitting time is characterized by the generator's Poisson equation. The
+    development uses this analytic characterization in place of a construction of the
+    stochastic process. Detailed hypotheses and the range of each expansion or comparison
+    are given in the theorem statements and summarized in the README.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI Codex]
+      tool_setup: AI coding agents wrote and reviewed the Lean code under the author's direction.
+    - method: agent
+      models: [Anthropic Claude]
+      tool_setup: Coordinated the formalization and audited its statements under the author's direction.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    The frozen statements had independent AI statement audits. The two-well and tied-saddle
+    statements were approved by Benny Avelin. The slow-spectrum and hierarchy statements were
+    approved under the author's delegation after independent AI statement audits by two model
+    families. Proof review consisted of automated review and mechanical verification. This
+    record claims no human line-by-line proof review.

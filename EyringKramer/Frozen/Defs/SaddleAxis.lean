@@ -28,7 +28,7 @@ namespace EyringKramer
 largest absolute value (the first such) is positive. -/
 def saddleAxis {d : ℕ} (V : EKPotential d) : EuclideanSpace ℝ (Fin d) :=
   have hd : (Finset.univ : Finset (Fin d)).Nonempty :=
-    ⟨⟨0, by have := V.isEKPotential.two_le_dim; omega⟩, Finset.mem_univ _⟩
+    ⟨⟨0, Nat.lt_of_lt_of_le (Nat.succ_pos 1) V.isEKPotential.two_le_dim⟩, Finset.mem_univ _⟩
   let k := (Finset.univ.filter fun i => saddleProj V i i =
       Finset.univ.sup' hd fun j => saddleProj V j j).min' (by
     obtain ⟨j, hj, hjeq⟩ := Finset.exists_mem_eq_sup' hd fun j => saddleProj V j j

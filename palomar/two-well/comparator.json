@@ -1,0 +1,14 @@
+{
+  "challenge_module": "RegistryEntries.Challenge.TwoWell",
+  "solution_module": "RegistryEntries.Solution.TwoWell",
+  "theorem_names": [
+    "EyringKramer.capacity_expansion",
+    "EyringKramer.meanTime_expansion"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "definition_names": []
+}

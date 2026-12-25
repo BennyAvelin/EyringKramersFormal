@@ -14,7 +14,8 @@ manifests and project sources are never edited. Python 3.10+ and the pinned
 Lean executable under `$ELAN_HOME/toolchains` (default `~/.elan/toolchains`)
 are required. The Python 3.10 TOML fallback accepts the repository's simple
 `[[lean_lib]]` tables and rejects unsupported table/library syntax; Python
-3.11+ uses `tomllib`.
+3.11+ uses `tomllib`. In a Palomar checkout the generator check reads the
+compiled proof library and its dependencies to recover declaration ranges.
 
 ## Gates
 
@@ -35,10 +36,19 @@ are required. The Python 3.10 TOML fallback accepts the repository's simple
    Interpolated strings currently fail closed because their holes execute Lean
    terms and cannot safely be masked as ordinary string contents.
    A draft `sorry` must occupy the exact manifest-validated proof span. A
-   Comparator exception comes exclusively from `challenge_module` in JSON;
-   Challenge must differ from Solution and have no project importer. The import
-   restriction is also checked with the independent multi-import header parser. `admit`
-   is never excepted. There are no directory-wide placeholder exceptions.
+   Comparator exception requires a config under `palomar/`, a module in the
+   dedicated `RegistryChallenges` library, and a byte-for-byte match from the
+   generator check. The guard checks the reviewed Lake library tables, then Lake
+   confirms that each Challenge and Solution has exactly one library owner.
+   Regeneration reads the frozen declarations and parses each supporting theorem
+   at its compiler-recorded range. Support proofs must use a direct `:= by`
+   layout. The guard also checks for a statement-level hole for each configured
+   theorem. Only these proof holes, the complete
+   cache-reset command before each copied declaration, and its two exact Lean
+   imports qualify. A Challenge may
+   import only trusted dependencies and must have no project importer.
+   Solutions contain public imports of proof library modules. `admit` is never
+   excepted.
 4. Read library names and roots from `lakefile.toml`. Compare the complete
    library set with `isolation.json`, whose values are the allowed library
    names for each consumer. Check every module's transitive project import
@@ -74,7 +84,7 @@ are required. The Python 3.10 TOML fallback accepts the repository's simple
 6. Run `mutations/run.py`. It copies two real frozen anchors and their provider
    into a disposable project and plants violations there, never in the live
    tree. Each negative must fail in its intended layer with the expected
-   diagnostic. Positive controls ensure masking and JSON-named Challenge
+   diagnostic. Positive controls ensure masking and generated Challenge
    exceptions work and exact replay excludes a forged child module.
 
 The import graph uses source headers across the whole project. For every

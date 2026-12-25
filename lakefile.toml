@@ -21,8 +21,18 @@ rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
 [[require]]
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
-rev = "1fb0789b2d6f20cffded6f99a9f4739c45dbb791"
+rev = "main-2026-12-02"
 
 [[lean_lib]]
 name = "EyringKramer"
 globs = ["EyringKramer", "EyringKramer.+"]
+
+[[lean_lib]]
+name = "RegistryChallenges"
+roots = ["RegistryEntries.Challenge"]
+globs = ["RegistryEntries.Challenge.+"]
+
+[[lean_lib]]
+name = "RegistrySolutions"
+roots = ["RegistryEntries.Solution"]
+globs = ["RegistryEntries.Solution.+"]

@@ -1,6 +1,8 @@
 {
   "schema_version": 1,
   "libraries": {
-    "EyringKramer": ["EyringKramer"]
+    "EyringKramer": ["EyringKramer"],
+    "RegistryChallenges": ["RegistryChallenges"],
+    "RegistrySolutions": ["RegistrySolutions", "EyringKramer"]
   }
 }

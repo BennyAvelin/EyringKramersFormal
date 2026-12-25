@@ -8,9 +8,11 @@ rebaseline command.
 from __future__ import annotations
 
 import argparse
+from functools import cached_property
 import hashlib
 import json
 import re
+import runpy
 import sys
 from pathlib import Path
 from typing import Any
@@ -34,9 +36,46 @@ SECTION = re.compile(
     r"section(?:\s+[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*)?[ \t]*$")
 END = re.compile(r"^[ \t]*end(?:\s+[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*)?[ \t]*$")
 PLACEHOLDER = re.compile(r"\b(?:sorry|admit)\b")
+MODULE_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*")
+COMPARATOR_IMPORT = re.compile(
+    r"(?m)^[ \t]*(?:(public)\s+)?(?:(meta)\s+)?import\s+(?:(all)\s+)?"
+    r"([\w'.«»]+(?:[ \t]+[\w'.«»]+)*)[ \t]*$")
+CHALLENGE_ROOT = "RegistryEntries.Challenge"
+SOLUTION_ROOT = "RegistryEntries.Solution"
+TOP_LEVEL = re.compile(r"(?m)^\S[^\n]*(?:\n(?!\S)[^\n]*)*")
+THEOREM_HOLE = re.compile(r":= by(?: |\n  )(?P<sorry>sorry)\s*\Z")
 MODULE_KEYWORD = re.compile(r"module(?![\w'.!?])")
 THEOREM_DIR = Path("EyringKramer/Frozen/Thm")
 DEFINITION_DIR = Path("EyringKramer/Frozen/Defs")
+
+
+def special_import_offsets(text: str, code: str, is_challenge: bool) -> set[int]:
+    """Offsets of private matcher imports and Lean reexports outside their exception."""
+    forbidden = set()
+    for match in COMPARATOR_IMPORT.finditer(code):
+        public, _, private, names = match.groups()
+        names = set(names.replace("«", "").replace("»", "").split())
+        if not ((private and "Lean.Meta.Match.Match" in names) or (public and "Lean" in names)):
+            continue
+        line = text[match.start():match.end()]
+        if not is_challenge or line not in {"public import Lean", "import all Lean.Meta.Match.Match"}:
+            forbidden.add(match.start())
+    return forbidden
+
+
+def at_statement_level(prefix: str) -> bool:
+    """The hole must follow the statement, outside brackets and before any proof body."""
+    stack = []
+    pairs = {")": "(", "]": "[", "}": "{", "⟩": "⟨"}
+    for token in re.findall(r":=|[()\[\]{}⟨⟩]", prefix):
+        if token in pairs.values():
+            stack.append(token)
+        elif token in pairs:
+            if not stack or stack.pop() != pairs[token]:
+                return False
+        elif not stack:
+            return False
+    return not stack
 
 
 def unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -93,6 +132,7 @@ class Guard:
         self.allow_non_module = allow_non_module
         self.errors: list[str] = []
         self.allowed_sorry: dict[Path, set[tuple[int, int]]] = {}
+        self.frozen_statements: dict[str, str] = {}
 
     def fail(self, message: str) -> None:
         self.errors.append(message)
@@ -468,6 +508,11 @@ class Guard:
         prefix, suffix, body = text[:body_start], text[body_end:], text[body_start:body_end]
         if self.hash(anchor.get("prefix_sha256"), f"{label}.prefix_sha256") and self.digest(prefix) != anchor["prefix_sha256"]:
             self.fail(f"{label}: frozen prefix hash drift (all bytes before proof body changed)")
+        elif isinstance(anchor.get("export"), str):
+            declaration = DECL.search(self.code_mask(prefix))
+            if declaration:
+                statement_end = prefix.rfind("\n", 0, positions[1])
+                self.frozen_statements[anchor["export"]] = prefix[declaration.start():statement_end]
         if self.hash(anchor.get("suffix_sha256"), f"{label}.suffix_sha256") and self.digest(suffix) != anchor["suffix_sha256"]:
             self.fail(f"{label}: frozen suffix hash drift (all bytes after proof body changed)")
         if anchor.get("state") == "DRAFT_SORRY":
@@ -615,49 +660,164 @@ class Guard:
                     if provider_token.search(code):
                         self.fail(f"{anchor['id']}: DRAFT provider export used outside its provider and frozen anchor: {path.relative_to(self.root)}")
 
-    def comparator_challenges(self) -> set[Path]:
-        """The Challenge file named by the `challenge_module` of each tracked `comparator.json`.
-
-        A Comparator Challenge states its theorems with `sorry` by design; the comparator judges
-        the Solution. The Challenge must differ from the `solution_module`, and no project module
-        may import it, so its placeholders cannot flow into any proof.
-        """
-        found: set[Path] = set()
-        configs = sorted(self.project_paths("comparator.json"))
-        if not configs:
-            return found
-        modules, graph = self.project_module_graph()
-        for config in configs:
+    @cached_property
+    def comparator_config(self) -> tuple[dict[Path, set[str]], set[Path]]:
+        challenges: dict[Path, set[str]] = {}
+        solutions: set[Path] = set()
+        for config in sorted(self.project_paths("comparator.json")):
             label = str(config.relative_to(self.root))
+            if not config.is_relative_to(self.root / "palomar") or config.resolve() != config:
+                self.fail(f"{label}: Comparator configuration must be a regular file under palomar/")
+                continue
             try:
-                data = json.loads(config.read_text(encoding="utf-8"))
-            except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+                data = json.loads(config.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+            except (OSError, ValueError) as exc:
                 self.fail(f"{label}: cannot read: {exc}")
                 continue
             module = data.get("challenge_module") if isinstance(data, dict) else None
-            if not isinstance(module, str) or not module or module == data.get("solution_module"):
+            solution = data.get("solution_module") if isinstance(data, dict) else None
+            if not isinstance(module, str) or not MODULE_NAME.fullmatch(module) or module == solution:
                 self.fail(f"{label}: challenge_module must be a module name other than solution_module")
                 continue
+            if not module.startswith(CHALLENGE_ROOT + "."):
+                self.fail(f"{label}: challenge_module must be under {CHALLENGE_ROOT}")
+                continue
+            if not isinstance(solution, str) or not MODULE_NAME.fullmatch(solution):
+                self.fail(f"{label}: solution_module must be a module name")
+                continue
+            if not solution.startswith(SOLUTION_ROOT + "."):
+                self.fail(f"{label}: solution_module must be under {SOLUTION_ROOT}")
+                continue
+            targets = data.get("theorem_names")
+            if (not isinstance(targets, list) or not targets
+                    or not all(isinstance(t, str) and MODULE_NAME.fullmatch(t) for t in targets)
+                    or len(set(targets)) != len(targets)):
+                self.fail(f"{label}: theorem_names must list distinct theorem names")
+                continue
             path = self.path(module.replace(".", "/") + ".lean", f"{label}: challenge_module")
-            if path is None:
+            solution_path = self.path(solution.replace(".", "/") + ".lean", f"{label}: solution_module")
+            if path is None or solution_path is None:
                 continue
-            importers = sorted(name for name, imports in graph.items() if module in imports)
-            if importers:
-                self.fail(f"{label}: Challenge module {module} is imported by {', '.join(importers)}")
+            if self.module_name(path) != module:
+                self.fail(f"{label}: Challenge path may not use symlinks: {module}")
                 continue
-            found.add(path)
-        return found
+            if self.module_name(solution_path) != solution:
+                self.fail(f"{label}: Solution path may not use symlinks: {solution}")
+                continue
+            if path in challenges:
+                self.fail(f"{label}: duplicate Challenge module {module}")
+            challenges[path] = set(targets)
+            solutions.add(solution_path)
+        if challenges.keys() & solutions:
+            self.fail("a Challenge module is also configured as a Solution")
+        if challenges and not self.errors:
+            if (self.root / "lakefile.lean").exists():
+                raise ValueError("Challenge exceptions require the pinned TOML Lake configuration")
+            library_policy = runpy.run_path(str(self.root / "scripts/guards/lake_config.py"))
+            library_policy["check_registry_libraries"](self.read_utf8(self.root / "lakefile.toml"))
+        return challenges, solutions
+
+    @cached_property
+    def comparator_modules(self):
+        """Check configuration scope and regenerate before exposing any exceptions."""
+        challenges, solutions = self.comparator_config
+        generator = self.root / "scripts/palomar/generate.py"
+        if self.errors or not (challenges or generator.is_file()):
+            return {}, set()
+        # This is the same check as generate.py --check, with its source ranges retained.
+        verified = runpy.run_path(str(generator))["check"]()
+        if verified.keys() != challenges.keys():
+            raise ValueError("configured and generated Challenge inventories differ")
+        return verified, solutions
+
+    def challenge_holes(self, path: Path, text: str, targets: set[str]) -> set[tuple[int, int]]:
+        """Check each configured public theorem has its own direct proof hole."""
+        code = self.code_mask(text)
+        spans: set[tuple[int, int]] = set()
+        found: set[str] = set()
+        for command in TOP_LEVEL.finditer(code):
+            decl = DECL.match(command[0])
+            if not decl or decl[2] not in {"theorem", "lemma"}:
+                continue
+            hole = THEOREM_HOLE.search(command[0])
+            if not hole:
+                continue
+            start = command.start()
+            lo, hi = hole.span("sorry")
+            if text[start + hole.start():start + hi] != hole[0].rstrip():
+                continue
+            declarations = self.declarations(code[:command.end()])
+            modifier, _, _, name = declarations[-1]
+            if modifier == "private" or name not in targets or name in found:
+                continue
+            frozen = self.frozen_statements.get(name)
+            if frozen is not None:
+                if text[start:start + hole.start() + len(":=")] != frozen:
+                    continue
+            elif not at_statement_level(command[0][decl.end():hole.start()]):
+                continue
+            found.add(name)
+            spans.add((start + lo, start + hi))
+        if missing := targets - found:
+            names = ", ".join(sorted(missing))
+            raise ValueError(f"{path.relative_to(self.root)}: missing exact theorem holes for {names}")
+        return spans
+
+    def challenge_exceptions(self, path: Path, text: str):
+        challenges, _ = self.comparator_modules
+        challenge = challenges.get(path)
+        if challenge is not None and challenge.text != text:
+            raise ValueError(f"{path.relative_to(self.root)}: Challenge changed after generation check")
+        return challenge
+
+    def check_comparator_imports(self, path: Path, text: str, code: str, is_challenge: bool,
+                                 is_solution: bool, challenges: set[str]) -> None:
+        label = path.relative_to(self.root)
+        for pos in sorted(special_import_offsets(text, code, is_challenge)):
+            self.fail(f"{label}:{code.count(chr(10), 0, pos) + 1}: forbidden Palomar import")
+        if not challenges:
+            return
+        leftover = COMPARATOR_IMPORT.sub("", code)
+        if re.search(r"\bimport\b", leftover):
+            self.fail(f"{label}: unsupported import syntax")
+        if is_solution and leftover.strip() != "module":
+            self.fail(f"{label}: Solution must contain only public library imports")
+        for match in COMPARATOR_IMPORT.finditer(code):
+            public, meta, private, names = match.groups()
+            for name in names.replace("«", "").replace("»", "").split():
+                source = self.root / (name.replace(".", "/") + ".lean")
+                if name in challenges:
+                    self.fail(f"Challenge imported: {label} -> Challenge module {name}")
+                root = name.partition(".")[0]
+                if is_challenge and (source.is_file() or root not in {"Init", "Lean", "Mathlib", "TauCeti"}):
+                    self.fail(f"{label}: Challenge imports a non-trusted module: {name}")
+                if is_challenge and private and text[match.start():match.end()] != "import all Lean.Meta.Match.Match":
+                    self.fail(f"{label}: forbidden private Challenge import: {name}")
+                if is_solution and (not public or meta or private or root != "EyringKramer"
+                                    or not source.is_file()):
+                    self.fail(f"{label}: Solution imports a non-library module: {name}")
 
     def check_all_sorries(self) -> None:
-        challenges = self.comparator_challenges()
+        challenges, solutions = self.comparator_modules
+        targets, _ = self.comparator_config
+        for path, challenge in challenges.items():
+            if self.challenge_holes(path, challenge.text, targets[path]) != challenge.holes:
+                raise ValueError(f"{path.relative_to(self.root)}: inconsistent theorem hole offsets")
+        challenge_modules = {self.module_name(path) for path in challenges}
         for path in self.project_files():
-            code = self.code_mask(self.read_utf8(path))
-            allowed = self.allowed_sorry.get(path.resolve(), set())
+            text = self.read_utf8(path)
+            code = self.code_mask(text)
+            resolved = path.resolve()
+            challenge = self.challenge_exceptions(path, text)
+            self.check_comparator_imports(path, text, code, challenge is not None,
+                                          path in solutions, challenge_modules)
+            allowed = self.allowed_sorry.get(resolved, set())
+            if challenge is not None:
+                allowed = allowed | challenge.holes
             for match in PLACEHOLDER.finditer(code):
-                authorized = match.group() == "sorry" and (
-                    (match.start(), match.end()) in allowed or path.resolve() in challenges)
+                authorized = match.group() == "sorry" and match.span() in allowed
                 if not authorized:
-                    self.fail(f"unauthorized `{match.group()}` outside manifest-listed DRAFT proof region: {path.relative_to(self.root)}")
+                    self.fail(f"unauthorized `{match.group()}` outside a DRAFT or Challenge theorem hole: {path.relative_to(self.root)}")
 
     def check_forbidden_axioms_constants(self) -> None:
         for path in self.project_files():

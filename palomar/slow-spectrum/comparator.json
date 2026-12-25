@@ -1,0 +1,16 @@
+{
+  "challenge_module": "RegistryEntries.Challenge.SlowSpectrum",
+  "solution_module": "RegistryEntries.Solution.SlowSpectrum",
+  "theorem_names": [
+    "EyringKramer.Multiwell.Spectral.networkComparison",
+    "EyringKramer.Multiwell.Spectral.countAndGap",
+    "EyringKramer.Multiwell.Spectral.spectralExpansion",
+    "EyringKramer.Multiwell.Spectral.oneSlowWell"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "definition_names": []
+}

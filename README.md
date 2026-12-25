@@ -2,6 +2,7 @@
 
 [![Build][build-badge]][build-workflow]
 [![Kernel replay][kernel-replay-badge]][kernel-replay-workflow]
+[![Palomar Comparator][comparator-badge]][comparator-workflow]
 
 [build-badge]:
   https://github.com/BennyAvelin/EyringKramersFormal/actions/workflows/build.yml/badge.svg
@@ -10,6 +11,10 @@
   https://github.com/BennyAvelin/EyringKramersFormal/actions/workflows/kernel-replay.yml/badge.svg
 [kernel-replay-workflow]:
   https://github.com/BennyAvelin/EyringKramersFormal/actions/workflows/kernel-replay.yml
+[comparator-badge]:
+  https://github.com/BennyAvelin/EyringKramersFormal/actions/workflows/palomar-comparator.yml/badge.svg
+[comparator-workflow]:
+  https://github.com/BennyAvelin/EyringKramersFormal/actions/workflows/palomar-comparator.yml
 
 A Lean 4 / Mathlib formalization of sharp Eyring–Kramers asymptotics for the reversible diffusion
 $\mathrm dX_t = -\nabla U(X_t)\ \mathrm dt + \sqrt{2\varepsilon}\ \mathrm dW_t$ on $\mathbb R^d$,
@@ -49,6 +54,7 @@ on its own; the Lean files linked below are the authoritative statements.
 - [Multiwell landscapes with tied saddles](#multiwell-landscapes-with-tied-saddles)
 - [Slow spectrum of multiwell landscapes](#slow-spectrum-of-multiwell-landscapes)
 - [Hierarchy of multiwell landscapes](#hierarchy-of-multiwell-landscapes)
+- [Palomar entries](#palomar-entries)
 - [Verification](#verification)
 - [Repository layout](#repository-layout)
 - [Dependencies and attribution](#dependencies-and-attribution)
@@ -2724,6 +2730,61 @@ theorem absorptionAndTies {d : ℕ} (U : MorsePotential d)
   EyringKramer/Frozen/Thm/Multiwell/Hierarchy/LocalSaddleConductanceExistsUnique.lean
 [hierarchy-realization-thm]: EyringKramer/Frozen/Thm/Multiwell/Hierarchy/SaddleBoxRealization.lean
 
+## Palomar entries
+
+Each config pairs a Challenge module with a Solution module. The Challenge copies the library
+definitions verbatim and gives the exact statements of the selected theorems with `sorry` in place
+of their proofs. The Solution publicly imports the modules that prove those theorems. Each cache
+reset clears Lean's caches for generated auxiliary proofs and pattern matchers so the next copied
+declaration elaborates as it did in its own library file.
+
+Lake builds `RegistryEntries.Challenge.<Entry>` through `RegistryChallenges` and
+`RegistryEntries.Solution.<Entry>` through `RegistrySolutions`. The theorem names keep their
+`EyringKramer` namespace.
+
+- [Two-well](palomar/two-well/comparator.json) checks `capacity_expansion` and
+  `meanTime_expansion`. It has no supporting theorem holes.
+- [Tied-saddle network](palomar/tied-saddle-network/comparator.json) checks `meanTime_network`,
+  `networkMeanTime_expansion`, `saddleConductance_expansion`, and `clusterMass_expansion`.
+  It has no supporting theorem holes.
+- [Slow spectrum](palomar/slow-spectrum/comparator.json) checks `networkComparison`,
+  `countAndGap`, `spectralExpansion`, and `oneSlowWell`. It has no supporting theorem holes.
+- [Global comparison](palomar/global-comparison/comparator.json) checks `globalComparison`.
+  Its supporting holes are `finite_critical_sublevel`, `finite_local_minima`, and
+  `sublevel_component_minimum`.
+- [Absorption and ties](palomar/absorption-and-ties/comparator.json) checks `absorptionAndTies`.
+  Its supporting holes are `finite_critical_sublevel`, `finite_local_minima`, and
+  `sublevel_component_minimum`.
+
+The configs list the fully qualified Lean names. The three supporting theorems establish
+finiteness and minimum attainment for the definitions used in the two hierarchy entries.
+
+After [building the library](#build), regenerate the entries with the first command or check that
+the shipped files match the generator byte for byte with the second.
+
+```sh
+python3 scripts/palomar/generate.py --write
+python3 scripts/palomar/generate.py --check
+```
+
+Run Comparator on Linux with [bubblewrap](https://github.com/containers/bubblewrap) installed
+and unprivileged user namespaces enabled. Use the config path `palomar/<entry>/comparator.json`,
+for example the two-well config below.
+
+```sh
+lake comparator --config palomar/two-well/comparator.json
+```
+
+The Comparator workflow runs one entry per hosted job, checking statement agreement, permitted
+axioms and the default Lean kernel. The build workflow checks the generated files, frozen
+statements, axioms and static guards. The kernel replay workflow checks the generated files and
+runs the full guard suite, including fresh compilation and Lean kernel replay.
+
+Solution exports measured about 1.1 GB per entry. The Comparator job checks for 24 GiB of
+free disk after cleanup to accommodate the toolchain, dependencies, compiled modules and both
+exports. Independent con-ron replay measured about 19 GB peak RAM, above the hosted runner's
+16 GB. It runs separately on machines with sufficient memory.
+
 ## Verification
 
 ### What is checked
@@ -2753,7 +2814,7 @@ theorem absorptionAndTies {d : ℕ} (U : MorsePotential d)
   [`formalization/environment.json`](formalization/environment.json)):
   - Mathlib `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`
     ([leanprover-community/mathlib4](https://github.com/leanprover-community/mathlib4));
-  - Tau Ceti `1fb0789b2d6f20cffded6f99a9f4739c45dbb791`
+  - Tau Ceti `main-2026-12-02` (`f84473ed07d942eadb7c03b49f24256837200ab6`)
     ([TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti)), which pins the same
     toolchain and Mathlib commit;
   - the transitive Mathlib dependencies (batteries, aesop, Qq, ProofWidgets, plausible,
@@ -2842,11 +2903,12 @@ with status zero and prints `GUARDS OK` only if all of the following pass
 
 1. the frozen-statement check above;
 2. module-header, visibility and line-length checks on every Lean file;
-3. a source lint rejecting `sorry`, `admit`, `axiom`/`constant` declarations, `sorryAx`,
+3. a source lint rejecting unlisted `sorry` holes, `admit`, `axiom`/`constant` declarations, `sorryAx`,
    `native_decide`, custom elaborators, macros and syntax extensions, `run_*` commands and
    `debug.*` options. It also checks for `unsafe` and `partial`, with a single
    exception for the standalone replay driver `scripts/guards/KernelReplay.lean`,
-   which uses `unsafe` to release imported environment data after replay;
+   which uses `unsafe` to release imported environment data after replay. Configured Challenges
+   permit their listed theorem holes and the exact cache reset shown in the generated files;
 4. an import-isolation check of every module's project import closure;
 5. a fresh project-only compile of every module, invoking the pinned `lean` executable directly
    into a temporary directory (no Lake, no reused project artifacts), followed by a kernel
@@ -2901,10 +2963,13 @@ Examine the repository history and its commits to assess deliberate changes to a
 - [`EyringKramer/Multiwell/Hierarchy/`][hierarchy-code] — Merger trees, pencils and absorption
 - [`EyringKramer/Lib/`](EyringKramer/Lib) — General-purpose lemmas (calculus, Gaussians, geometry,
   linear algebra, measure theory, ODE, Sobolev, topology)
+- [`RegistryEntries/`](RegistryEntries) — Generated Challenge and Solution modules
+- [`palomar/`](palomar) — Entry configs for Comparator
+- [`formalization.yaml`](formalization.yaml) — Project metadata
 - [`formalization/`](formalization) — `manifest.json` (statement hashes) and `environment.json`
   (pinned environment)
 - [`scripts/`](scripts) — `check_frozen_anchors.py`, the axiom check `check_axioms.sh` and the guard
-  suite `guards/`
+  suite `guards/`, and the [Palomar generator](scripts/palomar/generate.py)
 
 [frozen]: EyringKramer/Frozen
 [spectral-code]: EyringKramer/Multiwell/Spectral

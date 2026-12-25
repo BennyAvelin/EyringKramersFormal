@@ -1,0 +1,16 @@
+{
+  "challenge_module": "RegistryEntries.Challenge.AbsorptionAndTies",
+  "solution_module": "RegistryEntries.Solution.AbsorptionAndTies",
+  "theorem_names": [
+    "EyringKramer.Multiwell.Hierarchy.absorptionAndTies",
+    "EyringKramer.Multiwell.Geometry.finite_critical_sublevel",
+    "EyringKramer.Multiwell.Spectral.Interfaces.finite_local_minima",
+    "EyringKramer.Multiwell.Spectral.Interfaces.sublevel_component_minimum"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "definition_names": []
+}

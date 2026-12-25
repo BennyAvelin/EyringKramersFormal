@@ -262,7 +262,7 @@
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
-          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+          "sha256": "b5cbd31349470540add66932665c745268b67df94580f6b71e74293eb020eb97"
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleLam.lean",
@@ -965,7 +965,7 @@
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
-          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+          "sha256": "b5cbd31349470540add66932665c745268b67df94580f6b71e74293eb020eb97"
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleLam.lean",
@@ -991,7 +991,7 @@
         "approved_by": "Benny Avelin",
         "approved_at": "2026-12-01",
         "approval_ref": "approved by the author on 2026-12-01",
-        "approval_version": "2"
+        "approval_version": "3"
       },
       "source": {
         "revision": "statement",
@@ -1003,7 +1003,7 @@
       },
       "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
       "export": "EyringKramer.saddleAxis",
-      "abi_sha256": "0446aef72f32696cc0bd07b00203700e2e92f12d364b29f3e62c3d28a9574de1",
+      "abi_sha256": "1db3f1dc4d5555031c99645881adc76fbaab025e32cb39eb1e5d300fe2511987",
       "definition_closure": [
         {
           "path": "EyringKramer/Frozen/Defs/EKPotential.lean",
@@ -1028,7 +1028,7 @@
         "mode": "NOT_SPLIT",
         "decision_ref": "author decision"
       },
-      "full_file_sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+      "full_file_sha256": "b5cbd31349470540add66932665c745268b67df94580f6b71e74293eb020eb97"
     },
     {
       "id": "def-SaddleCorrectorData_v1",
@@ -1077,7 +1077,7 @@
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
-          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+          "sha256": "b5cbd31349470540add66932665c745268b67df94580f6b71e74293eb020eb97"
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleLam.lean",
@@ -1131,7 +1131,7 @@
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
-          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+          "sha256": "b5cbd31349470540add66932665c745268b67df94580f6b71e74293eb020eb97"
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleLam.lean",
@@ -1185,7 +1185,7 @@
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
-          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+          "sha256": "b5cbd31349470540add66932665c745268b67df94580f6b71e74293eb020eb97"
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleI.lean",
@@ -1247,7 +1247,7 @@
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
-          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+          "sha256": "b5cbd31349470540add66932665c745268b67df94580f6b71e74293eb020eb97"
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleProj.lean",
@@ -1339,7 +1339,7 @@
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
-          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+          "sha256": "b5cbd31349470540add66932665c745268b67df94580f6b71e74293eb020eb97"
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleProj.lean",
@@ -1834,7 +1834,7 @@
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
-          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+          "sha256": "b5cbd31349470540add66932665c745268b67df94580f6b71e74293eb020eb97"
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleCorrectorData.lean",
@@ -1937,7 +1937,7 @@
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
-          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+          "sha256": "b5cbd31349470540add66932665c745268b67df94580f6b71e74293eb020eb97"
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleCorrectorData.lean",
@@ -2190,7 +2190,7 @@
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
-          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+          "sha256": "b5cbd31349470540add66932665c745268b67df94580f6b71e74293eb020eb97"
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleCorrectorData.lean",
@@ -2305,7 +2305,7 @@
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
-          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+          "sha256": "b5cbd31349470540add66932665c745268b67df94580f6b71e74293eb020eb97"
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleCorrectorData.lean",
@@ -2487,7 +2487,7 @@
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
-          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+          "sha256": "b5cbd31349470540add66932665c745268b67df94580f6b71e74293eb020eb97"
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleI.lean",
@@ -2784,7 +2784,7 @@
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
-          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+          "sha256": "b5cbd31349470540add66932665c745268b67df94580f6b71e74293eb020eb97"
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleCorrectorData.lean",
@@ -2923,7 +2923,7 @@
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
-          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+          "sha256": "b5cbd31349470540add66932665c745268b67df94580f6b71e74293eb020eb97"
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleCorrectorData.lean",
@@ -3077,7 +3077,7 @@
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
-          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+          "sha256": "b5cbd31349470540add66932665c745268b67df94580f6b71e74293eb020eb97"
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleLam.lean",
@@ -3208,7 +3208,7 @@
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
-          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+          "sha256": "b5cbd31349470540add66932665c745268b67df94580f6b71e74293eb020eb97"
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleCorrectorData.lean",
@@ -3378,7 +3378,7 @@
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
-          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+          "sha256": "b5cbd31349470540add66932665c745268b67df94580f6b71e74293eb020eb97"
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleCorrectorData.lean",
@@ -3733,7 +3733,7 @@
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
-          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+          "sha256": "b5cbd31349470540add66932665c745268b67df94580f6b71e74293eb020eb97"
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleCorrectorData.lean",
@@ -3848,7 +3848,7 @@
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleAxis.lean",
-          "sha256": "083fcfcd85069d0944fbf02d21c260ff8508d9db7b4cd6e9825462c6eaf9da56"
+          "sha256": "b5cbd31349470540add66932665c745268b67df94580f6b71e74293eb020eb97"
         },
         {
           "path": "EyringKramer/Frozen/Defs/SaddleCorrectorData.lean",
@@ -7776,7 +7776,7 @@
         "approved_by": "Benny Avelin",
         "approved_at": "2026-12-11",
         "approval_ref": "approved on 2026-12-11 by independent review under the author's delegation",
-        "approval_version": "2"
+        "approval_version": "3"
       },
       "source": {
         "revision": "statement",
@@ -7845,7 +7845,7 @@
         "mode": "NOT_SPLIT",
         "decision_ref": "delegated decision"
       },
-      "full_file_sha256": "93ab767633865302bf3c3886d2de28fecd90ca9e410a024d902e3a3bdc7877a5"
+      "full_file_sha256": "9bea6203dc7f515b348e764ca0161bcd93267ac745c0afa2c4990df995be1151"
     },
     {
       "id": "def-MultiwellSpectralEnergyShare_v1",
@@ -8498,7 +8498,7 @@
         },
         {
           "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/KronExtension.lean",
-          "sha256": "93ab767633865302bf3c3886d2de28fecd90ca9e410a024d902e3a3bdc7877a5"
+          "sha256": "9bea6203dc7f515b348e764ca0161bcd93267ac745c0afa2c4990df995be1151"
         },
         {
           "path": "EyringKramer/Frozen/Defs/Multiwell/Spectral/KronReduction.lean",

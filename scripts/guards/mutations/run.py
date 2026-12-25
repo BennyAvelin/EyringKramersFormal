@@ -12,10 +12,11 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import HERE, ROOT, checked, files, mask
+from common import HERE, ROOT, checked, files, frozen_checker, mask
 from replay import external_paths, selected, snapshot, toolchain
 from static import manifest
 from inputs import fingerprint
+from palomar_fixture import CHALLENGE, CONFIG, PROOFS, SOLUTION, install, reject_support_helper
 
 
 class Mutations:
@@ -134,6 +135,11 @@ class Mutations:
     def _after_draft_cases(self):
         self.library_bridge()
         self.comparator()
+        if (self.source / 'RegistryEntries').is_dir():
+            diagnostic = reject_support_helper(self.source)
+            self.count += 1
+            print(f'MUTATION CAUGHT [generator] real support proof under where: {diagnostic}',
+                  flush=True)
         self.audit_negatives()
         self.selection()
         self.subprocess_contract()
@@ -160,9 +166,10 @@ class Mutations:
         policy_old = policy_path.read_bytes()
         config.write_text(old + '\n[[lean_lib]]\nname = "Bridge"\n'
                           '\n[[lean_lib]]\nname = "Forbidden"\n')
-        policy_path.write_text(json.dumps({'schema_version': 1, 'libraries': {
-            'EyringKramer': ['EyringKramer', 'Bridge'], 'Bridge': ['Bridge', 'Forbidden'],
-            'Forbidden': ['Forbidden']}}))
+        policy = json.loads(policy_old)
+        policy['libraries']['EyringKramer'].append('Bridge')
+        policy['libraries'].update({'Bridge': ['Bridge', 'Forbidden'], 'Forbidden': ['Forbidden']})
+        policy_path.write_text(json.dumps(policy))
         (self.root / 'Bridge.lean').write_text('module\nimport Forbidden\n')
         (self.root / 'Forbidden.lean').write_text('module\n')
         try:
@@ -175,38 +182,133 @@ class Mutations:
             (self.root / 'Forbidden.lean').unlink()
 
     def comparator(self):
-        config = self.root / 'comparator.json'
-        challenge = self.root / 'EyringKramer/UnusualChallengeName.lean'
-        solution = self.root / 'EyringKramer/Solution.lean'
-        data = {'challenge_module': 'EyringKramer.UnusualChallengeName',
-                'solution_module': 'EyringKramer.Solution', 'theorem_names': ['test'],
-                'enable_nanoda': True, 'permitted_axioms': ['propext']}
-        challenge.write_text('module\npublic theorem test : True := by sorry\n')
-        solution.write_text('module\npublic theorem test : True := by trivial\n')
-        config.write_text(json.dumps(data))
+        install(self.root, self.source)
+        config = self.root / CONFIG
+        challenge = self.root / CHALLENGE
+        solution = self.root / SOLUTION
+        proofs = self.root / PROOFS
+        data = json.loads(config.read_text())
+        surface = challenge.read_text()
+        reset = next(line for line in surface.splitlines() if line.startswith("run_cmd "))
+        imports = solution.read_text()
+        stale = 'stale or missing'
         try:
             checked([sys.executable, str(HERE / 'guard.py'), 'lint', '--root', str(self.root)],
                     'LINT OK', cwd=self.root)
-            print('POSITIVE CONTROL: JSON-named Challenge sorry accepted', flush=True)
-            self.changed_case('Solution sorry', solution, solution.read_text().replace('trivial', 'sorry'),
-                              'frozen', 'unauthorized')
+            checked([sys.executable, str(HERE / 'guard.py'), 'modules', '--root', str(self.root)],
+                    'MODULES OK', cwd=self.root)
+            if ':= by sorry' not in surface or ':= by\n  sorry' not in surface:
+                raise ValueError('Challenge positive control must exercise both proof layouts')
+            print('POSITIVE CONTROL: generated Challenge accepts inline and wrapped theorem holes',
+                  flush=True)
+            self.changed_case('Solution reexports no target', proofs,
+                              proofs.read_text().replace('theorem test ', 'theorem other '),
+                              'modules', 'does not reexport public theorem EyringKramer.test')
+            self.changed_case('Solution sorry', solution, imports + 'theorem bad : True := by sorry\n',
+                              'frozen', stale)
             self.changed_case('Challenge admit', challenge,
-                              challenge.read_text().replace('sorry', 'admit'), 'frozen', 'unauthorized')
-            self.extra_case('Challenge imported', 'module\nimport EyringKramer.UnusualChallengeName\n',
+                              surface.replace('sorry', 'admit'), 'frozen', stale)
+            self.changed_case('stray sorry in a Challenge definition', challenge,
+                              surface + 'def mistaken : Nat := by sorry\n', 'lint', stale)
+            self.changed_case('sorry nested in a Challenge theorem proof', challenge,
+                              surface.replace(':= by sorry', ':= by\n  exact by sorry'),
+                              'lint', stale)
+            self.changed_case('unlisted Challenge theorem hole', challenge,
+                              surface + 'public theorem extra : True := by sorry\n',
+                              'lint', stale)
+            self.extra_case('exact reset in a library file', 'module\n' + reset + '\n',
+                            'lint', 'forbidden construct')
+            for label, altered in (
+                ('modified reset', surface.replace('run_cmd Lean', 'run_cmd  Lean', 1)),
+                ('continued reset', surface.replace(reset, reset + '\n  |> fun _ => env', 1)),
+                ('duplicated reset', surface.replace(reset, reset + '\n' + reset, 1)),
+                ('reset after the last theorem', surface.replace(
+                    'theorem test : True := by sorry\n', 'theorem test : True := by sorry\n\n' + reset + '\n')),
+                ('modified support signature', surface.replace('theorem support ',
+                                                               'theorem support (h : True)\n    ', 1)),
+                ('brace in the generated module comment', surface.replace('The reset', 'The {reset}')),
+                ('changed copied docstring', surface.replace('Copied documentation', 'New documentation')),
+                ('Challenge imports the library', surface.replace('public import Lean',
+                                       'public import Lean\npublic import EyringKramer.ComparatorProofs')),
+            ):
+                if altered == surface:
+                    raise ValueError(f'{label}: fixture was not changed')
+                self.changed_case(label, challenge, altered, 'lint', stale)
+            challenge.write_text(surface + '\n' + reset + '\n')
+            try:
+                result = subprocess.run([sys.executable, str(HERE / 'run.py'),
+                                         '--root', str(self.root), '--no-modules'],
+                                        text=True, capture_output=True)
+                if result.returncode == 0 or stale not in result.stderr:
+                    raise ValueError('guard runner did not reject generator drift: '
+                                     + result.stdout + result.stderr)
+                self.count += 1
+                print('MUTATION CAUGHT [runner] stale Challenge rejected before replay')
+            finally:
+                challenge.write_text(surface)
+            for line in ('public import Lean', 'import all Lean.Meta.Match.Match'):
+                self.extra_case(f'Palomar-only {line} in a library file', 'module\n' + line + '\n',
+                                'lint', 'forbidden Palomar import')
+            self.changed_case('Solution imports a dependency', solution, imports + 'public import Init\n',
+                              'isolation', stale)
+            module = data['challenge_module']
+            self.extra_case('Challenge imported', f'module\nimport {module}\n',
                             'frozen', 'Challenge module')
-            self.extra_case('Challenge imported with multiple names',
-                            'module\nimport Init EyringKramer.UnusualChallengeName\n',
+            self.extra_case('Challenge imported with multiple names', f'module\nimport Init {module}\n',
                             'isolation', 'Challenge imported')
-            self.extra_case('Challenge exception under multiple imports',
-                            'module\nimport Init EyringKramer.UnusualChallengeName\n',
+            self.extra_case('Challenge exception under multiple imports', f'module\nimport Init {module}\n',
                             'lint', 'Challenge imported')
-            data['challenge_module'] = data['solution_module']
-            self.changed_case('Challenge equals Solution', config, json.dumps(data),
+            self.changed_case('Challenge equals Solution', config,
+                              json.dumps(dict(data, challenge_module=data['solution_module'])),
                               'frozen', 'other than solution_module')
+            self.extra.write_text(surface)
+            try:
+                self.changed_case('library module self-enrolls as a Challenge', config,
+                                  json.dumps(dict(data, challenge_module='EyringKramer.Mutation')),
+                                  'lint', 'challenge_module must be under RegistryEntries.Challenge')
+            finally:
+                self.extra.unlink()
+            unlisted = challenge.with_name('Unlisted.lean')
+            unlisted.write_text(surface)
+            try:
+                self.reject('unlisted file within the Challenge root', 'lint', 'forbidden Palomar import')
+            finally:
+                unlisted.unlink()
+            misplaced = self.root / 'comparator.json'
+            config.rename(misplaced)
+            try:
+                self.reject('config outside palomar/', 'lint', 'under palomar/')
+            finally:
+                misplaced.rename(config)
+            lakefile = self.root / 'lakefile.toml'
+            tables = '[[lean_lib]]'
+            original = lakefile.read_text()
+            header, proof_lib, challenge_lib, solution_lib = original.split(tables)
+            reviewed = 'expected the reviewed registry lean_lib tables'
+            self.changed_case('Lake root no longer owns the Challenge', lakefile,
+                              original.replace('roots = ["RegistryEntries.Challenge"]',
+                                               'roots = ["Other"]'), 'lint', reviewed)
+            for glob in (module, 'RegistryEntries.Challenge.+'):
+                modified = proof_lib.replace('"EyringKramer.+"]', f'"EyringKramer.+", "{glob}"]')
+                for position, libraries in (
+                    ('first', [modified, challenge_lib, solution_lib]),
+                    ('last', [challenge_lib, solution_lib, modified]),
+                ):
+                    self.changed_case(f'competing Challenge glob {glob}, proof library {position}',
+                                      lakefile, tables.join([header, *libraries]), 'modules', reviewed)
+            self.changed_case('ancestor root captures Challenge and Solution', lakefile, tables.join(
+                [header, proof_lib + 'roots = ["EyringKramer", "RegistryEntries"]\n',
+                 challenge_lib, solution_lib]), 'modules', reviewed)
+            self.changed_case('competing Solution glob', lakefile,
+                              original.replace('"EyringKramer.+"]',
+                                               f'"EyringKramer.+", "{data["solution_module"]}"]'),
+                              'modules', reviewed)
         finally:
             config.unlink()
             challenge.unlink()
             solution.unlink()
+            proofs.unlink()
+            shutil.rmtree(self.root / 'scripts/palomar')
 
     def audit_negatives(self):
         # Five cases exercise four kinds of changes to frozen declarations.
@@ -390,11 +492,11 @@ class Mutations:
             shutil.copyfile(build / 'Mutation.olean', build / 'Parent/Bad.olean')
             source = build / 'Parent.lean'
             source.write_text('module\npublic theorem good : True := True.intro\n')
-            result = subprocess.run([str(lean), '-o', str(build / 'Parent.olean'), str(source)],
+            result = subprocess.run(['nice', '-n', '5', str(lean), '-o', str(build / 'Parent.olean'), str(source)],
                                     cwd=build, env=env, text=True, capture_output=True)
             if result.returncode:
                 raise ValueError(result.stdout + result.stderr)
-            output = checked([str(lean), '--run', str(HERE / 'KernelReplay.lean'), 'Parent'],
+            output = checked(['nice', '-n', '5', str(lean), '--run', str(HERE / 'KernelReplay.lean'), 'Parent'],
                              'KERNEL-REPLAY OK', cwd=build, env=env)
             if 'KERNEL-MODULE OK Parent constants=' not in output or 'Parent.Bad' in output:
                 raise ValueError('replay did not use an exact module name')
@@ -403,7 +505,7 @@ class Mutations:
             old = private.read_bytes()
             private.unlink()
             try:
-                result = subprocess.run([str(lean), '--run', str(HERE / 'KernelReplay.lean'),
+                result = subprocess.run(['nice', '-n', '5', str(lean), '--run', str(HERE / 'KernelReplay.lean'),
                                          'Parent'], cwd=build, env=env, text=True, capture_output=True)
                 if result.returncode == 0 or 'missing module artifact' not in result.stderr:
                     raise ValueError('missing private proof part was accepted')

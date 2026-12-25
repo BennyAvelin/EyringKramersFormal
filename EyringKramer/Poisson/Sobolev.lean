@@ -35,8 +35,7 @@ Small inward translations of the boundary pieces vanish near the closure of the 
 converge in `H¹`. Localization and an exhaustion by compact sets give local `H¹` convergence.
 
 The partition-of-unity assembly is adapted from the Apache-2.0 Tau Ceti module
-`Analysis.Sobolev.W1p.BoundaryPart.Localization` at the pinned revision
-`1fb0789b2d6f20cffded6f99a9f4739c45dbb791`.
+`Analysis.Sobolev.W1p.BoundaryPart.Localization` at the pinned tag `main-2026-12-02`.
 -/
 
 public noncomputable section

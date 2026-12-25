@@ -30,7 +30,8 @@ def main():
         if args.snapshot_out and args.snapshot_out.resolve().is_relative_to(root):
             raise ValueError('snapshot output must be outside the project tree')
         initial = fingerprint(root)
-        # Invoke the existing frozen-anchor entry point as well as adapter-based checks.
+        # The frozen-anchor entry point invokes the generator check before granting
+        # any Challenge exception. Run it before the other layers and replay.
         print(checked([sys.executable, str(root / 'scripts/check_frozen_anchors.py'),
                        '--root', str(root), '--manifest', str(root / 'formalization/manifest.json')],
                       'FROZEN-ANCHOR GUARD OK', cwd=root), end='', flush=True)

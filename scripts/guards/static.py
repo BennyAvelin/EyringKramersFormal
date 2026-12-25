@@ -40,21 +40,28 @@ def frozen(root):
 
 def lint(root: Path):
     guard = frozen(root)  # exceptions are usable only after exact identity validation
-    challenges = guard.comparator_challenges()
-    check_challenge_imports(root)
+    challenges, solutions = guard.comparator_modules
+    challenge_names = {guard.module_name(path) for path in challenges}
     count = 0
     for path in files(root, '.lean'):
-        code = mask(path.read_text())
+        text = guard.read_utf8(path)
+        code = mask(text)
+        challenge = guard.challenge_exceptions(path, text)
+        guard.check_comparator_imports(path, text, code, challenge is not None, path in solutions,
+                                       challenge_names)
+        allowed_sorry = guard.allowed_sorry.get(path, set())
+        if challenge is not None:
+            allowed_sorry = allowed_sorry | challenge.holes
+        allowed_resets = challenge.resets if challenge is not None else set()
         errors = []
         if path != root / 'scripts/guards/KernelReplay.lean':
             for match in re.finditer(r'\b(?:unsafe|partial)\b', code):
                 errors.append((match.start(), match[0]))
         for match in FORBIDDEN.finditer(code):
-            errors.append((match.start(), match[0]))
+            if match[0] != 'run_cmd' or match.start() not in allowed_resets:
+                errors.append((match.start(), match[0]))
         for match in PLACEHOLDER.finditer(code):
-            allowed = match[0] == 'sorry' and (
-                (match.start(), match.end()) in guard.allowed_sorry.get(path.resolve(), set())
-                or path.resolve() in challenges)
+            allowed = match[0] == 'sorry' and match.span() in allowed_sorry
             if not allowed:
                 errors.append((match.start(), match[0]))
         if errors:
@@ -62,12 +69,16 @@ def lint(root: Path):
                 f'{path.relative_to(root)}:{code.count(chr(10), 0, pos) + 1}: '
                 f'forbidden construct {token!r}' for pos, token in errors))
         count += 1
+    if guard.errors:
+        raise ValueError('\n'.join(guard.errors))
     return f'{count} files; exact draft/Challenge exceptions only'
 
 
 def modules(root: Path):
     checker = module_checker(root)
-    errors, warnings = [], []
+    guard = frozen_checker(root).Guard(root)
+    _ = guard.comparator_config
+    errors, warnings = guard.errors, []
     sources, configs = files(root, '.lean'), files(root, 'comparator.json')
     for path in sources:
         checker.check_file(root, path, checker.MAX_LINES, errors)
@@ -141,20 +152,16 @@ def graph(root: Path):
 
 
 def check_challenge_imports(root: Path):
-    # The bundled frozen checker recognizes single-import lines. Check its
-    # Comparator exception independently with the compiler-validated header grammar.
-    configs = files(root, 'comparator.json')
-    if not configs:
-        return
-    edges = {str(p.relative_to(root)): imports(p) for p in files(root, '.lean')}
-    for config in configs:
-        data = json.loads(config.read_text())
-        challenge = data.get('challenge_module')
-        if not challenge or challenge == data.get('solution_module'):
-            raise ValueError('Challenge must differ from Solution')
-        for path, dependencies in edges.items():
-            if challenge in dependencies:
-                raise ValueError(f'Challenge imported: {path} -> {challenge}')
+    guard = frozen_checker(root).Guard(root)
+    challenges, solutions = guard.comparator_modules
+    names = {guard.module_name(path) for path in challenges}
+    for path in files(root, '.lean'):
+        text = guard.read_utf8(path)
+        challenge = guard.challenge_exceptions(path, text)
+        guard.check_comparator_imports(path, text, mask(text), challenge is not None,
+                                       path in solutions, names)
+    if guard.errors:
+        raise ValueError('\n'.join(guard.errors))
 
 
 def isolation(root: Path):
