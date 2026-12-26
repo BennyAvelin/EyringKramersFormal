@@ -20,15 +20,16 @@ A Lean 4 / Mathlib formalization of sharp Eyring–Kramers asymptotics for the r
 $\mathrm dX_t = -\nabla U(X_t)\ \mathrm dt + \sqrt{2\varepsilon}\ \mathrm dW_t$ on $\mathbb R^d$,
 $d \ge 2$, with a smooth confining potential $U$ that has two nondegenerate minima and one
 index-one saddle. The library proves full asymptotic expansions, to every finite order in the
-noise $\varepsilon$, of the capacity between the two wells and of the mean hitting time of the
-second well, uniformly for starting points in compact subsets of the first well. It also proves
-a relative $O(\varepsilon)$ geometric capacity formula (weighted distance and separating area),
-explicit formulas for the first coefficients (the first-order coefficients also in terms of the
+noise $\varepsilon$, of the capacity between the two wells and of the mean hitting time of a
+fixed terminal in the second well, uniformly for starting points in compact subsets of the
+first well. It also proves a relative $O(\varepsilon)$ geometric capacity formula (weighted
+distance and separating area), explicit formulas for the first coefficients
+(the first-order coefficients also in terms of the
 third and fourth derivatives of $U$), a two-dimensional example showing that the
 $O(\varepsilon)$ error terms are sharp, and a quartic double-well example whose prefactor series
 diverges. A second part treats Morse potentials with many wells whose relevant saddles all have
 the same height: it proves all-orders expansions of the local saddle conductances and of the
-cluster masses, an exact network formula, up to exponentially small relative errors, for the
+cluster masses, an exponentially accurate network formula for the
 mean hitting time of the union of small balls around the minima in a set of target wells, the
 resulting all-orders expansion with an explicit first correction, and the two-cluster case.
 The mean hitting time is characterized analytically through the Poisson equation of the generator.
@@ -55,6 +56,7 @@ on its own; the Lean files linked below are the authoritative statements.
 - [Slow spectrum of multiwell landscapes](#slow-spectrum-of-multiwell-landscapes)
 - [Hierarchy of multiwell landscapes](#hierarchy-of-multiwell-landscapes)
 - [Palomar entries](#palomar-entries)
+- [Relation to the literature](#relation-to-the-literature)
 - [Verification](#verification)
 - [Repository layout](#repository-layout)
 - [Dependencies and attribution](#dependencies-and-attribution)
@@ -382,7 +384,7 @@ Let $K \subseteq \Omega_a$ be compact, let $B_a = B(m_a, r)$ be a mass ball, and
 $T_\varepsilon$ be the mean hitting time of $B$ for every $\varepsilon \in (0,1]$. Then, with all
 estimates uniform in $x \in K$ (one pair $C$, $\varepsilon_0$ for all $x \in K$):
 
-**Exact capacity formula.** There are $C$, $c \gt 0$ and $\varepsilon_0 \gt 0$ with
+**Exponentially accurate capacity formula.** There are $C$, $c \gt 0$ and $\varepsilon_0 \gt 0$ with
 
 $$
 \Bigl|\frac{T_\varepsilon(x)\ \mathrm{ca}\mathrm p_\varepsilon(A,B)}{M_{a,\varepsilon}} - 1\Bigr|
@@ -1453,7 +1455,7 @@ theorem clusterMass_expansion {d : ℕ} {U : MorsePotential d} {L : CommonHeight
 
 #### meanTime_network
 
-**Exact network formula.** `EyringKramer.Multiwell.meanTime_network`,
+**Exponentially accurate network formula.** `EyringKramer.Multiwell.meanTime_network`,
 [EyringKramer/Frozen/Thm/Multiwell/MeanTimeNetwork.lean](
   EyringKramer/Frozen/Thm/Multiwell/MeanTimeNetwork.lean)
 
@@ -2743,18 +2745,19 @@ Lake builds `RegistryEntries.Challenge.<Entry>` through `RegistryChallenges` and
 `EyringKramer` namespace.
 
 - [Two-well](palomar/two-well/comparator.json) checks `capacity_expansion` and
-  `meanTime_expansion`. It has no supporting theorem holes.
+  `meanTime_expansion`. It has no supporting theorem holes. [Literature](#literature-two-well)
 - [Tied-saddle network](palomar/tied-saddle-network/comparator.json) checks `meanTime_network`,
   `networkMeanTime_expansion`, `saddleConductance_expansion`, and `clusterMass_expansion`.
-  It has no supporting theorem holes.
+  It has no supporting theorem holes. [Literature](#literature-tied-saddle-network)
 - [Slow spectrum](palomar/slow-spectrum/comparator.json) checks `networkComparison`,
   `countAndGap`, `spectralExpansion`, and `oneSlowWell`. It has no supporting theorem holes.
+  [Literature](#literature-slow-spectrum)
 - [Global comparison](palomar/global-comparison/comparator.json) checks `globalComparison`.
   Its supporting holes are `finite_critical_sublevel`, `finite_local_minima`, and
-  `sublevel_component_minimum`.
+  `sublevel_component_minimum`. [Literature](#literature-global-comparison)
 - [Absorption and ties](palomar/absorption-and-ties/comparator.json) checks `absorptionAndTies`.
   Its supporting holes are `finite_critical_sublevel`, `finite_local_minima`, and
-  `sublevel_component_minimum`.
+  `sublevel_component_minimum`. [Literature](#literature-absorption-and-ties)
 
 The configs list the fully qualified Lean names. The three supporting theorems establish
 finiteness and minimum attainment for the definitions used in the two hierarchy entries.
@@ -2784,6 +2787,192 @@ Solution exports measured about 1.1 GB per entry. The Comparator job checks for 
 free disk after cleanup to accommodate the toolchain, dependencies, compiled modules and both
 exports. Independent con-ron replay measured about 19 GB peak RAM, above the hosted runner's
 16 GB. It runs separately on machines with sufficient memory.
+
+## Relation to the literature
+
+All results are proved directly from the generator and the Gibbs-weighted Dirichlet form of the
+diffusion, using Poisson equations, capacities, min–max values and conductance–mass pencils. No
+semiclassical analysis is used. The entries assume a smooth Morse potential with a quadratic
+lower bound and exterior confinement; the hypotheses on saddles, depths and targets differ by
+entry. The mean hitting time is defined through the generator's Poisson equation.
+
+- **Two-well.** Reproves the leading capacity and mean hitting time laws of Bovier, Eckhoff,
+  Gayrard and Klein. New: all-orders expansions of the capacity and of the mean hitting time
+  for fixed smooth terminals, pointwise on compact subsets of the well and including equal well
+  energies, with an explicit formula for the first correction in terms of the third and fourth
+  derivatives of the potential at the minimum and the saddle. Earlier all-orders mean-time
+  expansions follow from the spectral results of Helffer, Klein and Nier combined with those of
+  Bovier, Gayrard and Klein, and require strictly separated depths.
+- **Tied-saddle network.** New: an all-orders expansion of the mean hitting time from a cluster
+  of wells through a network of saddles at a common height, uniform on compact sets, with an
+  explicit first correction. Leading-order capacities and Markov chain limits for such networks
+  are due to Avelin and Julin, Rezakhanlou and Seo, and Lee and Seo.
+- **Slow spectrum.** Reproves Dirichlet versions of the leading small-eigenvalue laws and, for
+  simple leading roots, of the all-orders expansions in the presence of ties.
+- **Global comparison.** Reproves the leading and all-orders small-eigenvalue laws of Bovier,
+  Gayrard and Klein and of Helffer, Klein and Nier, and tied expansions of the kind obtained by
+  Michel. Extends them to Dirichlet conditions at chosen minima and to repeated leading roots.
+- **Absorption and ties.** Compares the min–max values with and without Dirichlet conditions at
+  minima, and characterizes when imposing them keeps an unpinned group of values.
+
+### Literature: Two-well
+
+Bovier, Eckhoff, Gayrard and Klein state a relative $O(\sqrt{\varepsilon}|\log\varepsilon|)$
+error for the leading capacity and mean hitting time laws (Theorems 3.1–3.2), under their
+standing $C^3$ regularity, confinement and nondegeneracy assumptions. The closed terminals or
+target must stay a positive distance from the relevant gate saddles, uniformly in the noise.
+The capacity estimate allows several saddles at the gate and requires each terminal to
+contain a closed ball of radius at least $\varepsilon$. The mean hitting time is measured from
+a minimum to a target containing radius-$\varepsilon$ balls around the other minima of no
+greater energy.
+Theorem 6.2 treats a union of minimum balls of radius at least $\varepsilon$, each containing
+no other minimum or saddle, under additional conditions on the non-target minima. Its
+relative error also includes an $O(\varepsilon^{\alpha/2})$ term. Equation (2.27), with the
+Gibbs-weighted equilibrium measure normalized by capacity as in Eq. (2.13), expresses the
+averaged mean time as a committor-weighted Gibbs mass divided by capacity.
+
+The Lean entry independently recovers the leading laws on the common two-well hypotheses
+using direct capacity and Poisson estimates. It treats exactly two minima, one
+nondegenerate index-one saddle above both, and fixed smooth terminals. It gives an
+exponentially accurate pointwise mass-to-capacity formula on compact subsets of the starting
+well and normalized expansions through order $N$ with $O(\varepsilon^{N+1})$ remainders for both
+capacity and mean time, for either ordering of the well energies and for equal energies.
+[Bovier–Eckhoff–Gayrard–Klein (2004)](https://doi.org/10.4171/jems/14)
+
+Helffer, Klein and Nier give full expansions for the small Witten eigenvalues under their
+confinement and generic labelling assumptions, with a unique depth minimizer and a unique
+strict saddle at each relevant step (Theorem 5.1).
+For their common whole-space setting with Bovier, Gayrard and Klein,
+take the Witten potential $f=U/2$ and $h=\varepsilon$ and divide the Witten eigenvalues by $h$
+to obtain the eigenvalues of the nonnegative diffusion operator. Bovier, Gayrard and Klein's
+exponentially accurate reciprocal comparison (Theorem 1.2, Eq. (1.9)) then transfers the
+expansions to the mean times from the specified minima to the union of radius-$\varepsilon$
+balls at earlier minima in the strictly separated hierarchy. This spectral route gives all
+orders without explicit higher mean-time coefficients. With equal well energies the unpinned
+gap has contributions from both directions (Le Peutrec and Michel, Remark 1.10).
+The direct capacity and Poisson argument gives a pointwise expansion on compacts also at
+equal well energies, with the next coefficient explicit.
+[Helffer–Klein–Nier (2004)](https://doi.org/10.21711/231766362004/rmc265) ·
+[Bovier–Gayrard–Klein (2005)](https://doi.org/10.4171/jems/22) ·
+[Le Peutrec–Michel (2020)](https://doi.org/10.2140/pmp.2020.1.3)
+
+Avelin, Julin and Viitasaari prove a leading geometric capacity estimate for radius-$\varepsilon$
+balls about the minima (Theorem 1). Under their structural assumptions, the estimate combines
+local comparisons in series or parallel with relative $o(1)$ error and allows degenerate local
+models. Their separating hypersurfaces may have boundary. The library gives relative
+$O(\varepsilon)$ for the weighted distance and separating area formula with fixed smooth
+terminals and closed embedded separating hypersurfaces in its single-saddle Morse setting.
+Earlier finite-barrier calculations include the first correction for a
+Rayleigh-quotient approximation in a symmetric two-dimensional model (Drozdov and Talkner,
+Section II.B).
+[Avelin–Julin–Viitasaari (2023)](https://arxiv.org/abs/2206.13206) ·
+[Drozdov–Talkner (1996)](https://doi.org/10.1103/PhysRevE.54.6160)
+
+### Literature: Tied-saddle network
+
+Avelin and Julin identify the leading capacity between radius-$\varepsilon$ balls about two
+minima with the effective conductance of their saddle network up to relative $o(1)$ for
+admissible potentials (Definition 1.1 and Theorem 1). Rezakhanlou and Seo obtain a limiting
+chain on the deepest valleys at a common saddle height (Theorem 2.4), with conductances traced
+through the other components. Lee and Seo give the mean time from a specified minimum to the
+union of radius-$\varepsilon$ balls around minima in the other sublevel components. Their
+result allows ties among the lowest minima and gate saddles, with relative error
+$O(\sqrt{\varepsilon}\log(1/\varepsilon))$ (Part I, Theorem 3.5 and Remark 3.6(2)).
+Their Part II gives convergence of the rescaled trace projected onto the deepest-valley
+indices for overdamped elliptic diffusions with a Gibbs invariant measure and a drift perturbation
+that is orthogonal to the potential gradient and divergence-free (Theorem 3.5). The proof uses
+the resolvent approach of Landim, Marcondes and Seo. The chain limits describe rescaled
+dynamics. Estimates for pointwise mean hitting times require control of the killed problem.
+[Avelin–Julin (2024)](https://arxiv.org/abs/2210.08787) ·
+[Rezakhanlou–Seo (2023)](https://doi.org/10.1214/22-aihp1275) ·
+[Lee–Seo I (2022)](https://doi.org/10.1007/s00440-021-01102-z) ·
+[Lee–Seo II (2022)](https://doi.org/10.1007/s10955-022-02986-4) ·
+[Landim–Marcondes–Seo (2025)](https://doi.org/10.4171/JEMS/1398)
+
+The Lean entry has a common index-one saddle height $H$, a starting cluster with bottom $h$,
+and a finite graph including the incident saddles between distinct clusters. It requires the
+free minima to have energy at least $h$ and the free minima at energy $h$ to be represented in
+the graph. For a target consisting of minimum balls it gives an exponentially accurate
+compact-uniform comparison to the grounded Green formula using physical saddle-box
+conductances and cluster masses. Expanding those inputs yields the full scaled time series,
+with an $O(\varepsilon^{N+1})$ truncation error and an explicit first correction in terms of
+the mass and edge coefficients. The exponential error in the diffusion comparison is what
+allows the network's first thermal coefficient to carry over to the pointwise mean time.
+
+### Literature: Slow spectrum
+
+Bovier, Gayrard and Klein compare the unpinned small eigenvalues with capacity divided by
+the squared Gibbs $L^2$ norm of the committor under strict depth separation and unique
+nondegenerate gates (Theorem 1.2). Michel treats ties for the unpinned Witten Laplacian with
+exponentially accurate matrix comparisons and full expansions (Theorems 2.8 and 5.8).
+Le Peutrec and Michel give leading laws for non-reversible Gibbs diffusions under generic
+labelling. Bony, Le Peutrec and Michel treat Fokker–Planck operators satisfying their Gibbs,
+Morse, confinement and resolvent hypotheses (the latter from Harmo and Hypo).
+Theorem 2 gives full expansions with generic labelling. Theorem 3 states the graded
+comparison under weaker labelling hypotheses, with
+the detailed proof and explicit Theorem 6 treating type I minima and Remark 6.10 describing
+the adaptation for type II. For killed operators, Helffer and Nier give full Dirichlet
+expansions under generic hypotheses on a compact manifold with boundary (Theorem 7.1).
+Le Peutrec, Michel and Nectoux give an exponentially accurate comparison of the principal
+killed eigenvalue with the reciprocal mean exit time on compact subsets of the deterministic
+attraction basin in a bounded domain, under their orthogonal-drift and one-well assumptions
+(Theorem 1(b)).
+[Bovier–Gayrard–Klein (2005)](https://doi.org/10.4171/jems/22) ·
+[Michel (2019)](https://arxiv.org/abs/1702.01837) ·
+[Le Peutrec–Michel (2020)](https://doi.org/10.2140/pmp.2020.1.3) ·
+[Bony–Le Peutrec–Michel (2025)](https://doi.org/10.4171/JEMS/1461) ·
+[Helffer–Nier (2006)](https://doi.org/10.24033/msmf.417) ·
+[Le Peutrec–Michel–Nectoux (2024)](https://doi.org/10.1007/s00220-024-05032-4)
+
+At a common saddle height $H$, the Lean entry has a nonempty target and requires every free
+minimum to lie at height $h$ or higher, with the minima at $h$ represented in the graph and the
+fast minima able to reach the target over barriers strictly below $H-h$ measured from their
+own energies. It counts the $n_h$ slow values, identifies the logarithmic scale of the next
+one, and compares the first $n_h$ Dirichlet min–max values with the lowest $n_h$ grounded
+conductance–mass pencil roots to exponential relative accuracy. After scaling, each such
+continuum min–max value differs from its fixed leading reduced-pencil root by
+$O(\varepsilon)$. When that root is simple, the scaled min–max value has a full expansion
+with an explicit first correction. These estimates give Dirichlet analogues of the leading
+small-spectrum laws and Michel's full expansions. Under the starting-cluster and path
+conditions, when the starting cluster is the unique slow vertex, the first Dirichlet value
+agrees with the reciprocal Poisson mean time to exponential relative accuracy, uniformly
+on compact subsets of that cluster.
+
+### Literature: Global comparison
+
+Michel's labelling by separating heights and depths gives graded spectral matrices for the
+unpinned Witten Laplacian, including coincident depths and multiple saddles. Bony, Le Peutrec
+and Michel give a related graded reduction under the Fokker–Planck hypotheses above. With
+the empty pin set, the Lean min–max values are those of the whole-space Gibbs-weighted
+form. On common Euclidean hypotheses the global comparison recovers the leading law of
+Bovier, Gayrard and Klein for separated depths and unique gates, the all-orders law of Helffer,
+Klein and Nier under their generic hypotheses, and Michel's all-orders small-eigenvalue
+asymptotics including ties, with the Witten normalization above.
+
+The Lean result also allows Dirichlet conditions on chosen minimum balls. The proof uses
+merger pencils built from actual saddle-box conductances and minimum-ball masses, at
+possibly different saddle heights. It proves an exponentially accurate relative comparison,
+a count below a fixed threshold and all-orders expansions of the scaled positive values
+indexed by the pool below that threshold, uniformly over pin sets. The first splitting of a
+repeated leading root is given by the spectrum of an explicit matrix on its leading
+eigenspace.
+[Michel (2019)](https://arxiv.org/abs/1702.01837) ·
+[Bony–Le Peutrec–Michel (2025)](https://doi.org/10.4171/JEMS/1461) ·
+[Bovier–Gayrard–Klein (2005)](https://doi.org/10.4171/jems/22) ·
+[Helffer–Klein–Nier (2004)](https://doi.org/10.21711/231766362004/rmc265)
+
+### Literature: Absorption and ties
+
+The reciprocal comparison of Bovier, Gayrard and Klein (Theorem 1.2) relates unpinned
+eigenvalues to mean times to radius-$\varepsilon$ balls around earlier minima in a strictly
+separated hierarchy. Michel's depth blocks describe the unpinned
+case with ties. The Lean entry compares min–max values before and after imposing Dirichlet
+conditions on minimum balls. At a given depth it characterizes when pinning all deeper minima
+preserves the unpinned block to exponential relative accuracy. It also gives the corrected
+pin set and index shift in the presence of merger ties, and identifies the roots preserved by
+pinning below a fixed merger bottom.
+[Bovier–Gayrard–Klein (2005)](https://doi.org/10.4171/jems/22) ·
+[Michel (2019)](https://arxiv.org/abs/1702.01837)
 
 ## Verification
 
